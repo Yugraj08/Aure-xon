@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="aurexonFavGold" x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8895A"/>
+      <stop offset="55%" stop-color="#E5C39C"/>
+      <stop offset="100%" stop-color="#FFF8EE"/>
+    </linearGradient>
+    <linearGradient id="aurexonFavPearl" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF8EE"/>
+      <stop offset="100%" stop-color="#E5C39C"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#050506"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#E5C39C" stroke-opacity="0.28" stroke-width="1"/>
+  <path d="M31.6 13.5C30.4 13.5 29.5 14.1 28.8 15.3L16.5 41.5H23.2L31.8 22.8L41.4 47.5H49.2L34.8 15.3C34.1 14.1 33.1 13.5 31.6 13.5Z" fill="url(#aurexonFavPearl)"/>
+  <path d="M11 45.5C15.5 39.5 27.5 31.2 49.5 21.5C31.5 31.2 19.5 40.8 13.8 47.6C12.1 49.5 9.2 47.8 11 45.5Z" fill="url(#aurexonFavGold)"/>
+  <path d="M51 14L52.1 19.2L57 20.5L52.1 21.8L51 27L49.9 21.8L45 20.5L49.9 19.2L51 14Z" fill="#FFF8EE"/>
+</svg>

@@ -1,0 +1,135 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+
+export function HeroSection() {
+  const [imageFailed, setImageFailed] = useState(false);
+  const textLayerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    let ticking = false;
+
+    const updateParallax = () => {
+      const scrollY = window.scrollY;
+      const offset = Math.max(-36, Math.min(0, -scrollY * 0.08));
+      if (textLayerRef.current) {
+        textLayerRef.current.style.transform = `translate3d(0, ${offset}px, 0)`;
+      }
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateParallax);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <section
+      aria-label="Aurexon Revenue and Operations Engineering"
+      className="relative w-full aspect-[16/9] min-h-[580px] lg:min-h-[82svh] max-h-[920px] overflow-hidden bg-[#050506] hairline-b flex items-center"
+    >
+      {/* Inline Obsidian & Champagne-Gold SVG fallback layer */}
+      <svg
+        width="1920"
+        height="1080"
+        viewBox="0 0 1920 1080"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover pointer-events-none"
+      >
+        <defs>
+          <linearGradient id="heroFallbackBg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#050506" />
+            <stop offset="60%" stopColor="#0E0C0A" />
+            <stop offset="100%" stopColor="#050506" />
+          </linearGradient>
+          <linearGradient id="heroFallbackGold" x1="900" y1="900" x2="1880" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#B8895A" stopOpacity="0.2" />
+            <stop offset="50%" stopColor="#E5C39C" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#FFF8EE" stopOpacity="0.95" />
+          </linearGradient>
+        </defs>
+        <rect width="1920" height="1080" fill="url(#heroFallbackBg)" />
+        <path d="M980 1080L1920 140V220L1060 1080H980Z" fill="#0E0C0A" />
+        <line x1="980" y1="1080" x2="1920" y2="140" stroke="url(#heroFallbackGold)" strokeWidth="2.5" />
+        <line x1="1260" y1="1080" x2="1920" y2="420" stroke="url(#heroFallbackGold)" strokeWidth="1.5" />
+      </svg>
+
+      {/* Primary 16:9 landscape visual */}
+      {!imageFailed ? (
+        <img
+          src="/images/hero-landscape.webp"
+          alt="Aurexon obsidian architectural planes edged with brushed champagne gold"
+          width={1376}
+          height={768}
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
+          onError={() => setImageFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none select-none"
+        />
+      ) : null}
+
+      {/* Seamless edge blending vignettes into #050506 canvas */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#050506] via-[#050506]/75 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#050506]/80 via-transparent to-[#050506]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_72%_48%,transparent_15%,#050506_85%)]"
+      />
+
+      {/* GPU-accelerated parallax editorial overlay */}
+      <div
+        ref={textLayerRef}
+        className="relative z-10 mx-auto w-full max-w-7xl px-6 py-16 md:py-24 will-change-transform"
+      >
+        <div className="max-w-2xl space-y-6">
+          <div className="inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gold-primary">
+            <span className="h-[1px] w-8 bg-gold-primary/60" aria-hidden="true" />
+            <span>Revenue &amp; Operations Engineering</span>
+          </div>
+
+          <h1>
+            One integrated engine to bring customers, convert them &amp; automate operations.
+          </h1>
+
+          <p className="max-w-xl text-pearl/85">
+            Stop losing leads across disconnected ad agencies, slow websites, and manual
+            spreadsheets. Aurexon unifies Meta &amp; Google acquisition, high-speed web
+            engineering, official WhatsApp API bots, and custom ERP &amp; KPI dashboards under one
+            accountable roof.
+          </p>
+
+          <div className="pt-2 flex flex-wrap items-center gap-4">
+            <Link href="/contact" className="btn-primary">
+              <span>Get a quote</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a href="#capabilities" className="btn-secondary">
+              <span>Explore 7 Capabilities</span>
+              <ArrowDownRight className="h-4 w-4 text-gold-primary" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

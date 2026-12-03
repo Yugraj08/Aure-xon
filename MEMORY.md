@@ -12,11 +12,12 @@
 ---
 
 ## 2. Current Build Status
-- **Active Phase:** Phase 0 (Documentation & Spec Lock)
-- **Completed Phases:** None (Fresh empty repository)
-- **Next Action:** User confirms Phase 0 `.md` files → Agent begins Phase 1.
+- **Active Phase:** Phase 1 Complete (Awaiting confirmation for Phase 2)
+- **Completed Phases:** Phase 1 — Next.js 14 Static Shell, Design System & Homepage (`/`)
+- **Next Action:** User confirms Phase 1 Report → Agent begins Phase 2 (`/services/*`).
 
 ---
 
 ## 3. Session Handoff Notes
-- Ensure `public/images/hero-landscape.webp` (`1920×1080`, `< 180 KB`) is placed in `public/images/` (Phase 1 includes a clean obsidian/gold SVG fallback so the build succeeds immediately even before the final raster asset is dropped in).
+- `public/images/hero-landscape.webp` (`1376×768`, `16 KB`) is installed from root `hero-landscape.webp` alongside an inline obsidian/gold SVG fallback in `HeroSection.tsx`.
+- Phase 1 verified: `npx tsc --noEmit` passed (0 errors), `npm run build` generated `out/index.html` (`192 KB` uncompressed, `First Load JS: 99.1 kB`) with full rendered `<h1>`, `Organization` + `FAQPage` JSON-LD, and `<a href>` links to all 7 `/services/*` routes.
