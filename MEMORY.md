@@ -13,14 +13,15 @@
 ---
 
 ## 2. Current Build Status
-- **Active Phase:** Phase 1.5 Complete (Awaiting confirmation for Phase 2)
+- **Active Phase:** Phase 2 Complete (Awaiting confirmation for Phase 3)
 - **Completed Phases:**
   - Phase 1 — Next.js 14 Static Shell, Design System & Homepage (`/`)
   - Phase 1.5 — Three.js Orbital Hero (`HeroOrbitalScene.tsx`), GSAP ScrollTrigger Choreography (`useGsapContext.ts`), and Lenis Smooth Scroll (`SmoothScrollProvider.tsx`)
-- **Next Action:** User confirms Phase 1.5 Report → Agent begins Phase 2 (`/services/*`).
+  - Phase 2 — Seven Dedicated SEO Service Landing Pages (`/services/*`)
+- **Next Action:** User confirms Phase 2 Report → Agent begins Phase 3 (`/case-studies`, `/blog`, `/contact`).
 
 ---
 
 ## 3. Session Handoff Notes
 - `public/images/hero-landscape.webp` (`1376×768`, `16 KB`) is installed from root `hero-landscape.webp` alongside an inline obsidian/gold SVG fallback in `HeroSection.tsx` and the dynamic `HeroOrbitalScene` WebGL layer (`z-0`).
-- Phase 1.5 verified: `npx tsc --noEmit` passed (`0` errors); `npm run build` generated `out/index.html` (`114 KB` uncompressed, `First Load JS: 154 kB`, CSS: `32 KB`, dynamic Three.js chunks: `351 KB` + `241 KB` uncompressed loaded post-hydration via `ssr: false`). Total transfer weight remains well under the `1.5 MB` budget.
+- Phase 2 verified: `npx tsc --noEmit` passed (`0` errors); `npm run build` generated all 7 `out/services/*/index.html` routes (`97–98 KB` uncompressed HTML, `First Load JS: 142 kB` each) with unique `<title>` (`56–59` chars), `<meta name="description">` (`143–153` chars), canonical tags, single `<h1>`, `Service` + `FAQPage` + `BreadcrumbList` JSON-LD, complementary service cross-links, and `/contact?service=<slug>` CTAs.

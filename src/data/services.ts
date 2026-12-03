@@ -83,9 +83,9 @@ export const SERVICES: readonly ServiceDefinition[] = [
     headline: 'Paid acquisition engineered for measurable contribution margin.',
     summary:
       'Meta Ads, Google Search, Shopping, YouTube, and Google My Business campaigns wired to server-side CAPI tracking and instant lead capture.',
-    seoTitle: 'Performance Marketing Agency | Meta & Google Ads | Aurexon',
+    seoTitle: 'Performance Marketing Agency: Meta, Google Ads | Aurexon',
     seoDescription:
-      'Scale qualified leads and D2C ROAS with Meta CAPI, Google Search, Shopping, YouTube & GMB local campaigns engineered for lower CPA and instant WhatsApp conversion.',
+      'Scale qualified leads and D2C ROAS with Meta CAPI, Google Search, Shopping, YouTube & GMB local campaigns built for lower CPA and fast conversion.',
     keywords: [
       'performance marketing agency',
       'Meta ads and Google ads management',
@@ -163,9 +163,9 @@ export const SERVICES: readonly ServiceDefinition[] = [
     headline: 'Consistent brand demand across LinkedIn, Instagram & short-form video.',
     summary:
       'End-to-end monthly social management, executive LinkedIn B2B positioning, Instagram Reels production systems, and creator partnerships.',
-    seoTitle: 'Social Media Marketing Agency | Reels & LinkedIn B2B | Aurexon',
+    seoTitle: 'Social Media Marketing: Reels & LinkedIn B2B | Aurexon',
     seoDescription:
-      'End-to-end social media management, B2B LinkedIn authority, Instagram Reels strategy, content calendars, and creator collaborations built for inbound pipeline.',
+      'End-to-end social media management, B2B LinkedIn authority, Instagram Reels strategy, content calendars, and creator collabs for inbound sales.',
     keywords: [
       'social media marketing agency',
       'Instagram Reels marketing strategy',
@@ -245,7 +245,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       'Category-defining visual guidelines, conversion copy frameworks, high-converting static ads, and UGC video creative built for performance.',
     seoTitle: 'Branding & Creative Studio | UGC Ad Creatives | Aurexon',
     seoDescription:
-      'Complete brand identity systems, UGC ad creative production, static & video ad testing, and conversion messaging frameworks that improve ROAS and trust.',
+      'Complete brand identity systems, UGC ad creative production, static and video ad testing, and conversion messaging frameworks that lift ROAS and trust.',
     keywords: [
       'branding and creative agency',
       'UGC ad creative production',
@@ -325,7 +325,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       'Custom Next.js business platforms, high-converting landing pages, and Shopify or WooCommerce stores engineered to pass Core Web Vitals.',
     seoTitle: 'Custom Website Development & Shopify Agency | Aurexon',
     seoDescription:
-      'Fast SEO-optimized custom websites, Next.js static platforms, Shopify & WooCommerce stores, and high-converting landing pages engineered in Vadodara, India.',
+      'Fast SEO-optimized custom websites, Next.js static builds, Shopify & WooCommerce stores, and high-converting landing pages built in Vadodara, India.',
     keywords: [
       'custom website development agency',
       'Shopify and WooCommerce store development',
@@ -403,7 +403,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
     headline: 'Official WhatsApp Business API bots that qualify, book & sync 24/7.',
     summary:
       'Eliminate slow manual follow-ups with automated lead qualification, instant appointment booking, cart recovery, and ERP webhook sync.',
-    seoTitle: 'WhatsApp Bot for Business & Official API Integration | Aurexon',
+    seoTitle: 'WhatsApp Bot for Business & API Integration | Aurexon',
     seoDescription:
       'Automate lead qualification, appointment booking, abandoned cart recovery, and CRM/ERP webhook sync with official WhatsApp Business API bot engineering.',
     keywords: [
@@ -485,7 +485,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       'Custom ERP setup and management uniting inventory, GST/tax billing, HR workflows, website orders, and WhatsApp leads under strict role access.',
     seoTitle: 'Custom ERP Development & Management Services | Aurexon',
     seoDescription:
-      'Custom ERP setup and management for growing SMEs: inventory, billing, HR modules, website & WhatsApp lead-to-ERP sync, data migration, and staff onboarding.',
+      'Custom ERP setup and management for SMEs: inventory, billing, HR modules, website & WhatsApp lead-to-ERP sync, data migration, and staff onboarding.',
     keywords: [
       'ERP implementation and management services',
       'custom ERP development for SMEs',
