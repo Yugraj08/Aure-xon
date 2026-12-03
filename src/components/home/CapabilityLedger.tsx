@@ -1,10 +1,36 @@
+'use client';
+
+import { useRef } from 'react';
 import Link from 'next/link';
+import gsap from 'gsap';
 import { ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '@/data/services';
+import { useGsapContext } from '@/hooks/useGsapContext';
 
 export function CapabilityLedger() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGsapContext(sectionRef, () => {
+    const rows = sectionRef.current?.querySelectorAll('[data-capability-row]');
+    if (!rows || rows.length === 0) return;
+
+    gsap.from(rows, {
+      y: 24,
+      opacity: 0,
+      duration: 0.7,
+      stagger: 0.08,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: 'top 80%',
+        once: true,
+      },
+    });
+  }, []);
+
   return (
-    <section id="capabilities" className="mx-auto max-w-7xl px-6 py-24">
+    <section ref={sectionRef} id="capabilities" className="mx-auto max-w-7xl px-6 py-24">
       <div className="pb-10 hairline-b flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
           <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">
@@ -23,8 +49,14 @@ export function CapabilityLedger() {
           <Link
             key={service.slug}
             href={service.href}
-            className="group block border-b border-[#E5C39C]/[0.14] hover:border-[#E5C39C]/[0.45] hover:bg-[#14110E] focus-visible:bg-[#14110E] focus-visible:border-[#E5C39C]/[0.45] focus:outline-none transition-colors duration-300"
+            data-capability-row
+            className="group relative block border-b border-[#E5C39C]/[0.14] hover:bg-[#14110E] focus-visible:bg-[#14110E] focus:outline-none transition-colors duration-300"
           >
+            {/* Smooth 1px champagne-gold bottom hairline sweep on hover/focus */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 right-0 -bottom-px h-px bg-[#E5C39C]/[0.65] scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 origin-left transition-transform duration-500 ease-out"
+            />
             <div className="py-7 px-2 sm:px-4">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-baseline gap-4 lg:gap-8">
                 <div className="lg:col-span-4 flex items-baseline gap-5">

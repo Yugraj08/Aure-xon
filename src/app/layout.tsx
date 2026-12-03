@@ -4,6 +4,7 @@ import './globals.css';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { SITE_CONFIG } from '@/data/navigation';
 
@@ -101,12 +102,14 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col bg-canvas text-pearl antialiased">
         <JsonLd data={ORGANIZATION_SCHEMA} />
-        <AnnouncementBar />
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <SmoothScrollProvider>
+          <AnnouncementBar />
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

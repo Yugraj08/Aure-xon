@@ -8,16 +8,19 @@
 - **ADR-003 (Obsidian & Champagne-Gold Theme):** Aligned color palette (`#050506`, `#E5C39C`, `#B8895A`, `#F5F2ED`) and SVG logo mark (`Λ U R E X O N` / `BUILD · INNOVATE · GROW`) with official brand assets.
 - **ADR-004 (Anti-Box Layout):** Prohibited `2×2` and `3×2` card grids; enforced `1px` champagne-gold hairlines and interactive full-width ledger rows.
 - **ADR-005 (7 Dedicated Service URLs):** Split services into 7 standalone SEO routes (`/services/performance-marketing`, `/services/social-media-marketing`, `/services/branding-creative`, `/services/website-development`, `/services/whatsapp-bot-for-business`, `/services/erp-management`, `/services/custom-dashboards`) for targeted search ranking.
+- **ADR-006 (Controlled Three.js + GSAP ScrollTrigger + Lenis Upgrade):** Authorized `three`, `gsap`, and `lenis` in Phase 1.5 under strict Core Web Vitals guardrails: `HeroOrbitalScene` loads via `next/dynamic(..., { ssr: false })` behind static LCP text/hero image, clamps pixelRatio `<= 1.5`, pauses `rAF` off-screen via `IntersectionObserver`, disposes all WebGL resources on unmount, and respects `prefers-reduced-motion`.
 
 ---
 
 ## 2. Current Build Status
-- **Active Phase:** Phase 1 Complete (Awaiting confirmation for Phase 2)
-- **Completed Phases:** Phase 1 — Next.js 14 Static Shell, Design System & Homepage (`/`)
-- **Next Action:** User confirms Phase 1 Report → Agent begins Phase 2 (`/services/*`).
+- **Active Phase:** Phase 1.5 Complete (Awaiting confirmation for Phase 2)
+- **Completed Phases:**
+  - Phase 1 — Next.js 14 Static Shell, Design System & Homepage (`/`)
+  - Phase 1.5 — Three.js Orbital Hero (`HeroOrbitalScene.tsx`), GSAP ScrollTrigger Choreography (`useGsapContext.ts`), and Lenis Smooth Scroll (`SmoothScrollProvider.tsx`)
+- **Next Action:** User confirms Phase 1.5 Report → Agent begins Phase 2 (`/services/*`).
 
 ---
 
 ## 3. Session Handoff Notes
-- `public/images/hero-landscape.webp` (`1376×768`, `16 KB`) is installed from root `hero-landscape.webp` alongside an inline obsidian/gold SVG fallback in `HeroSection.tsx`.
-- Phase 1 verified: `npx tsc --noEmit` passed (0 errors), `npm run build` generated `out/index.html` (`192 KB` uncompressed, `First Load JS: 99.1 kB`) with full rendered `<h1>`, `Organization` + `FAQPage` JSON-LD, and `<a href>` links to all 7 `/services/*` routes.
+- `public/images/hero-landscape.webp` (`1376×768`, `16 KB`) is installed from root `hero-landscape.webp` alongside an inline obsidian/gold SVG fallback in `HeroSection.tsx` and the dynamic `HeroOrbitalScene` WebGL layer (`z-0`).
+- Phase 1.5 verified: `npx tsc --noEmit` passed (`0` errors); `npm run build` generated `out/index.html` (`114 KB` uncompressed, `First Load JS: 154 kB`, CSS: `32 KB`, dynamic Three.js chunks: `351 KB` + `241 KB` uncompressed loaded post-hydration via `ssr: false`). Total transfer weight remains well under the `1.5 MB` budget.

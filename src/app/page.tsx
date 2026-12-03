@@ -5,6 +5,7 @@ import { HeroSection } from '@/components/home/HeroSection';
 import { KpiLedger } from '@/components/home/KpiLedger';
 import { CapabilityLedger } from '@/components/home/CapabilityLedger';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
+import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
 import { JsonLd } from '@/components/ui/JsonLd';
 import {
   getServiceBySlug,
@@ -62,10 +63,11 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="divide-y divide-[#E5C39C]/[0.14]">
+        <ScrollRevealGroup className="divide-y divide-[#E5C39C]/[0.14]">
           {HOME_CASE_PREVIEWS.map((study) => (
             <article
               key={study.index}
+              data-scroll-item
               className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
             >
               <div className="lg:col-span-4 space-y-2">
@@ -98,7 +100,7 @@ export default function HomePage() {
               </div>
             </article>
           ))}
-        </div>
+        </ScrollRevealGroup>
       </section>
 
       {/* Insights & Technical Guides Hairline Ledger */}
@@ -119,10 +121,11 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="divide-y divide-[#E5C39C]/[0.14]">
+        <ScrollRevealGroup className="divide-y divide-[#E5C39C]/[0.14]">
           {HOME_BLOG_PREVIEWS.map((post) => (
             <div
               key={post.slug}
+              data-scroll-item
               className="py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline"
             >
               <div className="lg:col-span-2 flex items-center gap-3 text-[11px] uppercase tracking-[0.14em] text-taupe">
@@ -149,7 +152,7 @@ export default function HomePage() {
               </div>
             </div>
           ))}
-        </div>
+        </ScrollRevealGroup>
       </section>
 
       <div className="hairline-t">

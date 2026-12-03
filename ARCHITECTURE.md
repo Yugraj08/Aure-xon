@@ -7,7 +7,7 @@
 
 ## 1. Core Architectural Decisions
 1. **Static Site Generation (`output: 'export'`):** Every page compiles at build time into pure `.html` files. Search crawlers (Googlebot, Bingbot, AI engines) receive full semantic HTML (`<h1>`, `<h2>`, `<p>`, `<nav>`, `<a href>`, and `<script type="application/ld+json">`) on the initial HTTP response with zero client-side rendering delay.
-2. **Zero-Bloat Motion Engine:** Uses CSS hardware-accelerated transitions (`transform: translate3d`, `opacity`) and a lightweight IntersectionObserver / passive scroll parallax hook (`< 2 KB`) instead of heavy animation runtimes, keeping **TBT < 200ms**.
+2. **Controlled Motion & 3D Engine (ADR-006):** Combines **Lenis** smooth scrolling (`lerp: 0.08`), **GSAP ScrollTrigger** (GPU-composited `transform`, `opacity`, `scaleY` choreography via `useGsapContext`), and a dynamically loaded (`ssr: false`) procedural **Three.js** orbital hero (`HeroOrbitalScene.tsx`) paused off-screen via `IntersectionObserver` with `pixelRatio <= 1.5` and full WebGL resource disposal, preserving **LCP < 2.5s**, **TBT < 200ms**, and **≤ 1.5 MB** page weight.
 3. **Single-Source Typed Data Layer (`src/data/`):** All 7 services, case studies, blog articles, FAQs, and navigation links live in strongly typed TypeScript modules so internal cross-links are verified at compile time.
 4. **Internal Linking & Crawl Graph:** Every page reinforces domain authority through bidirectional semantic `<Link>` pathways:
 • Header & Footer: Link directly to all 7 `/services/*` pages, `/case-studies`, `/blog`, and `/contact`.
@@ -26,7 +26,7 @@ aurexon/
 ├── PHASES.md
 ├── MEMORY.md
 ├── TEST_PLAN.md
-├── next.config.mjs                  # output: 'export', trailingSlash: true, images: { unoptimized: true }
+├── next.config.mjs                  # output: 'export', trailingSlash: true, transpilePackages: ['three'], images: { unoptimized: true }
 ├── package.json
 ├── tsconfig.json                    # strict: true, noImplicitAny: true
 ├── tailwind.config.ts
@@ -61,7 +61,13 @@ aurexon/
     │   ├── caseStudies.ts           # Transformation blueprints linked to service slugs
     │   ├── blogPosts.ts             # Full Markdown/structured SEO articles + relatedServiceSlugs
     │   └── navigation.ts            # Header, Footer, Global Hubs (Vadodara, Dubai, London, NY)
+    ├── hooks/
+    │   └── useGsapContext.ts        # Reusable gsap.context() wrapper with automatic ctx.revert()
     ├── components/
+    │   ├── providers/
+    │   │   └── SmoothScrollProvider.tsx # Lenis + GSAP ScrollTrigger unified ticker & reduced-motion guard
+    │   ├── three/
+    │   │   └── HeroOrbitalScene.tsx # Procedural Three.js obsidian core, gold orbital arc & starlight glint
     │   ├── layout/
     │   │   ├── AnnouncementBar.tsx  # 12px top announcement strip
     │   │   ├── Header.tsx           # Sticky backdrop-blur nav with direct <Link> service menu

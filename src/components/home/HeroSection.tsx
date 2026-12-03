@@ -1,41 +1,50 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import gsap from 'gsap';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { useGsapContext } from '@/hooks/useGsapContext';
+
+const HeroOrbitalScene = dynamic(() => import('@/components/three/HeroOrbitalScene'), {
+  ssr: false,
+});
 
 export function HeroSection() {
   const [imageFailed, setImageFailed] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const textLayerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+  useGsapContext(sectionRef, () => {
+    const revealTargets = sectionRef.current?.querySelectorAll('[data-hero-reveal]');
+    if (revealTargets && revealTargets.length > 0) {
+      gsap.from(revealTargets, {
+        yPercent: 105,
+        duration: 0.9,
+        ease: 'power4.out',
+        stagger: 0.12,
+        clearProps: 'transform',
+      });
+    }
 
-    let ticking = false;
-
-    const updateParallax = () => {
-      const scrollY = window.scrollY;
-      const offset = Math.max(-36, Math.min(0, -scrollY * 0.08));
-      if (textLayerRef.current) {
-        textLayerRef.current.style.transform = `translate3d(0, ${offset}px, 0)`;
-      }
-      ticking = false;
-    };
-
-    const handleScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateParallax);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    if (textLayerRef.current && sectionRef.current) {
+      gsap.to(textLayerRef.current, {
+        y: -32,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+    }
   }, []);
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Aurexon Revenue and Operations Engineering"
       className="relative w-full aspect-[16/9] min-h-[580px] lg:min-h-[82svh] max-h-[920px] overflow-hidden bg-[#050506] hairline-b flex items-center"
     >
@@ -67,7 +76,7 @@ export function HeroSection() {
         <line x1="1260" y1="1080" x2="1920" y2="420" stroke="url(#heroFallbackGold)" strokeWidth="1.5" />
       </svg>
 
-      {/* Primary 16:9 landscape visual */}
+      {/* Primary 16:9 landscape visual rendered immediately for LCP */}
       {!imageFailed ? (
         <img
           src="/images/hero-landscape.webp"
@@ -78,55 +87,69 @@ export function HeroSection() {
           fetchPriority="high"
           decoding="sync"
           onError={() => setImageFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none select-none"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-70 pointer-events-none select-none"
         />
       ) : null}
+
+      {/* Procedural Three.js Orbital Scene mounted dynamically after hydration at z-0 */}
+      <HeroOrbitalScene />
 
       {/* Seamless edge blending vignettes into #050506 canvas */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#050506] via-[#050506]/75 to-transparent"
+        className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-[#050506] via-[#050506]/78 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#050506]/80 via-transparent to-[#050506]"
+        className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-[#050506]/80 via-transparent to-[#050506]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_72%_48%,transparent_15%,#050506_85%)]"
+        className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(ellipse_at_72%_48%,transparent_15%,#050506_85%)]"
       />
 
-      {/* GPU-accelerated parallax editorial overlay */}
+      {/* Static HTML editorial copy + masked line entrance reveal */}
       <div
         ref={textLayerRef}
         className="relative z-10 mx-auto w-full max-w-7xl px-6 py-16 md:py-24 will-change-transform"
       >
         <div className="max-w-2xl space-y-6">
-          <div className="inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gold-primary">
-            <span className="h-[1px] w-8 bg-gold-primary/60" aria-hidden="true" />
-            <span>Revenue &amp; Operations Engineering</span>
+          <div className="overflow-hidden">
+            <div
+              data-hero-reveal
+              className="inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gold-primary"
+            >
+              <span className="h-[1px] w-8 bg-gold-primary/60" aria-hidden="true" />
+              <span>Revenue &amp; Operations Engineering</span>
+            </div>
           </div>
 
-          <h1>
-            One integrated engine to bring customers, convert them &amp; automate operations.
-          </h1>
+          <div className="overflow-hidden">
+            <h1 data-hero-reveal>
+              One integrated engine to bring customers, convert them &amp; automate operations.
+            </h1>
+          </div>
 
-          <p className="max-w-xl text-pearl/85">
-            Stop losing leads across disconnected ad agencies, slow websites, and manual
-            spreadsheets. Aurexon unifies Meta &amp; Google acquisition, high-speed web
-            engineering, official WhatsApp API bots, and custom ERP &amp; KPI dashboards under one
-            accountable roof.
-          </p>
+          <div className="overflow-hidden">
+            <p data-hero-reveal className="max-w-xl text-pearl/85">
+              Stop losing leads across disconnected ad agencies, slow websites, and manual
+              spreadsheets. Aurexon unifies Meta &amp; Google acquisition, high-speed web
+              engineering, official WhatsApp API bots, and custom ERP &amp; KPI dashboards under one
+              accountable roof.
+            </p>
+          </div>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4">
-            <Link href="/contact" className="btn-primary">
-              <span>Get a quote</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a href="#capabilities" className="btn-secondary">
-              <span>Explore 7 Capabilities</span>
-              <ArrowDownRight className="h-4 w-4 text-gold-primary" aria-hidden="true" />
-            </a>
+          <div className="overflow-hidden pt-2">
+            <div data-hero-reveal className="flex flex-wrap items-center gap-4">
+              <Link href="/contact" className="btn-primary">
+                <span>Get a quote</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <a href="#capabilities" className="btn-secondary">
+                <span>Explore 7 Capabilities</span>
+                <ArrowDownRight className="h-4 w-4 text-gold-primary" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

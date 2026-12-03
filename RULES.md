@@ -27,15 +27,15 @@
 ---
 
 ## 3. Libraries: Allowed vs. Banned
-- **ALLOWED:** `next` (v14), `react` (v18), `typescript`, `tailwindcss`, `lucide-react` (tree-shaken icons only).
-- **BANNED:** `three`, `@react-three/fiber`, `gsap` (heavy scroll-pinning plugins), `locomotive-scroll`, `aos`, `lottie-web`, or any library that adds `> 30 KB` gzipped JS or causes main-thread blocking (`TBT > 200ms`).
+- **ALLOWED:** `next` (v14), `react` (v18), `typescript`, `tailwindcss`, `lucide-react` (tree-shaken icons only), `three` (`ssr: false` dynamic import + `IntersectionObserver` pause + pixelRatio `<= 1.5` + full WebGL disposal), `gsap` (`ScrollTrigger` GPU-only `transform`/`opacity`/`scale` choreography), `lenis` (`lerp: 0.08`, `syncTouch: false`, `prefers-reduced-motion` guarded).
+- **BANNED:** `@react-three/fiber`, `locomotive-scroll`, `aos`, `lottie-web`, multi-frame scroll image sequences, or unguarded continuous `requestAnimationFrame` loops that violate `TBT < 200ms` or `≤ 1.5 MB` page weight.
 
 ---
 
 ## 4. Non-Negotiable Performance & SEO Rules
 - **Total Page Weight:** `≤ 1.5 MB` per route.
-- **LCP:** `< 2.5s` (Hero image must use `priority`, `fetchPriority="high"`, `loading="eager"`, and `< 180 KB` WebP/AVIF).
-- **TBT:** `< 200ms` (Zero continuous `requestAnimationFrame` loops).
+- **LCP:** `< 2.5s` (Hero image must use `priority`, `fetchPriority="high"`, `loading="eager"`, and `< 180 KB` WebP/AVIF; 3D Three.js canvas mounts asynchronously via `next/dynamic` with `ssr: false` at `z-0` behind LCP content).
+- **TBT:** `< 200ms` (Pause WebGL `requestAnimationFrame` via `IntersectionObserver` when hero is off-screen; respect `prefers-reduced-motion`).
 - **CLS:** `< 0.1` (Every `<img>` or `<svg>` must declare explicit `width` and `height`).
 - **Crawlable Links:** Always use Next.js `<Link href="...">` (`<a href>`) for navigation—never `onClick={() => router.push(...)}` for site links.
 
