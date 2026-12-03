@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
@@ -78,14 +79,14 @@ export function HeroSection() {
 
       {/* Primary 16:9 landscape visual rendered immediately for LCP */}
       {!imageFailed ? (
-        <img
+        <Image
           src="/images/hero-landscape.webp"
           alt="Aurexon obsidian architectural planes edged with brushed champagne gold"
           width={1376}
           height={768}
-          loading="eager"
+          priority
+          unoptimized
           fetchPriority="high"
-          decoding="sync"
           onError={() => setImageFailed(true)}
           className="absolute inset-0 h-full w-full object-cover object-center opacity-70 pointer-events-none select-none"
         />
