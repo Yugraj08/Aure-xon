@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { BLOG_POSTS } from '@/data/blogPosts';
+import { BLOG_LIST_FAQS } from '@/data/pageFaqs';
 import { getServiceBySlug, HOME_BLOG_PREVIEWS } from '@/data/services';
 
 export function BlogListView() {
@@ -136,6 +138,14 @@ export function BlogListView() {
           ))}
         </ScrollRevealGroup>
       </section>
+
+      <div className="hairline-t">
+        <FaqAccordion
+          eyebrow="FAQs · Insights"
+          heading="Common questions about our engineering and growth guides."
+          items={BLOG_LIST_FAQS}
+        />
+      </div>
     </>
   );
 }

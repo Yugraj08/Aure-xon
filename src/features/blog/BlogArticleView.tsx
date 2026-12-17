@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import type { BlogPost } from '@/data/blogPosts';
+import { BLOG_ARTICLE_FAQS } from '@/data/pageFaqs';
 import type { ServiceDefinition } from '@/data/services';
 
 interface BlogArticleViewProps {
@@ -114,6 +116,14 @@ export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps)
             </Button>
           </div>
         </section>
+      </div>
+
+      <div className="hairline-t">
+        <FaqAccordion
+          eyebrow="FAQs · Implementation"
+          heading="Applying this playbook to your growth and operations stack."
+          items={BLOG_ARTICLE_FAQS}
+        />
       </div>
     </article>
   );

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
@@ -7,6 +8,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { HIRING_PROCESS, OPEN_ROLES } from '@/data/company';
 import { SITE_CONFIG } from '@/data/navigation';
+import { CAREERS_FAQS } from '@/data/pageFaqs';
 
 export function CareersView() {
   return (
@@ -119,6 +121,14 @@ export function CareersView() {
         </ScrollRevealGroup>
       </section>
 
+      <div className="hairline-t">
+        <FaqAccordion
+          eyebrow="FAQs · Careers"
+          heading="Common questions about hiring, ownership, and roles at Aurexon."
+          items={CAREERS_FAQS}
+        />
+      </div>
+
       <CtaBand
         eyebrow="Don't See Your Role?"
         title="Send your portfolio or GitHub directly to our team."
@@ -127,7 +137,7 @@ export function CareersView() {
         primaryHref={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent('General Application — Aurexon')}`}
         secondaryLabel="Learn About Us"
         secondaryHref="/about"
-        borderedTop={false}
+        borderedTop={true}
       />
     </>
   );

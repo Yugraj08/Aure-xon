@@ -1,10 +1,11 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
+import { JsonLd } from '@/components/ui/JsonLd';
 import type { ServiceFaqItem } from '@/data/services';
 import { useGsapContext } from '@/hooks/useGsapContext';
 
@@ -13,16 +14,19 @@ interface FaqAccordionProps {
   heading: string;
   items: readonly ServiceFaqItem[];
   variant?: 'default' | 'editorial';
+  includeSchema?: boolean;
 }
 
 export function FaqAccordion({
-  eyebrow = 'Buyer Architecture FAQ',
+  eyebrow = 'FAQs',
   heading,
   items,
   variant = 'default',
+  includeSchema = true,
 }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const sectionRef = useRef<HTMLElement>(null);
+  const baseId = useId();
 
   useGsapContext(sectionRef, () => {
     const rows = sectionRef.current?.querySelectorAll('[data-faq-row]');
@@ -52,15 +56,31 @@ export function FaqAccordion({
 
   const isEditorial = variant === 'editorial';
 
+  const faqSchema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <section
+      id="faqs"
       ref={sectionRef}
+      aria-label="Frequently Asked Questions"
       className={
         isEditorial
           ? 'w-full bg-[#E3E4DB] text-[#111111] border-b border-[#111111]/[0.12]'
           : 'mx-auto max-w-7xl px-6 py-20'
       }
     >
+      {includeSchema ? <JsonLd data={faqSchema} /> : null}
       <div className={isEditorial ? 'mx-auto max-w-7xl px-6 py-20' : ''}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-3">
@@ -94,8 +114,10 @@ export function FaqAccordion({
                   }`}
                 >
                   <button
+                    id={`${baseId}-q-${index}`}
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={`${baseId}-a-${index}`}
                     onClick={() => handleToggle(index)}
                     className={`w-full py-6 flex items-start justify-between gap-6 text-left group focus:outline-none ${
                       isEditorial
@@ -126,25 +148,25 @@ export function FaqAccordion({
                     </motion.span>
                   </button>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen ? (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden"
+                  {/* Keep all answers in static HTML DOM so AI & search crawlers can always read them */}
+                  <div
+                    id={`${baseId}-a-${index}`}
+                    role="region"
+                    aria-labelledby={`${baseId}-q-${index}`}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p
+                        className={`pb-6 pr-8 ${
+                          isEditorial ? '!text-[#111111]/80' : ''
+                        }`}
                       >
-                        <p
-                          className={`pb-6 pr-8 ${
-                            isEditorial ? '!text-[#111111]/80' : ''
-                          }`}
-                        >
-                          {item.answer}
-                        </p>
-                      </motion.div>
-                    ) : null}
-                  </AnimatePresence>
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               );
             })}

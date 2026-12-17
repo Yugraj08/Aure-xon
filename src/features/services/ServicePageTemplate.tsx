@@ -45,19 +45,6 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
     },
   };
 
-  const faqSchema: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: service.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
   const breadcrumbSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -80,7 +67,6 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
   return (
     <>
       <JsonLd data={serviceSchema} />
-      <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumbSchema} />
 
       {/* Compact Editorial Service Header */}
@@ -265,7 +251,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       {/* Buyer Architecture FAQ */}
       <div className="hairline-t">
         <FaqAccordion
-          eyebrow={`${service.name} FAQ`}
+          eyebrow={`FAQs · ${service.name}`}
           heading="Key implementation and ROI questions answered."
           items={service.faqs}
         />

@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import { JsonLd } from '@/components/ui/JsonLd';
-import { HOME_FAQS } from '@/data/services';
 import { HomeView } from '@/features/home/HomeView';
 
 export const metadata: Metadata = {
@@ -12,24 +10,6 @@ export const metadata: Metadata = {
   },
 };
 
-const HOME_FAQ_SCHEMA: Record<string, unknown> = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: HOME_FAQS.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
-};
-
 export default function HomePage() {
-  return (
-    <>
-      <JsonLd data={HOME_FAQ_SCHEMA} />
-      <HomeView />
-    </>
-  );
+  return <HomeView />;
 }

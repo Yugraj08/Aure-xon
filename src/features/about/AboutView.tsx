@@ -1,9 +1,11 @@
+import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ABOUT_METRICS, COMPANY_PRINCIPLES } from '@/data/company';
+import { ABOUT_FAQS } from '@/data/pageFaqs';
 
 export function AboutView() {
   return (
@@ -83,6 +85,14 @@ export function AboutView() {
         </ScrollRevealGroup>
       </section>
 
+      <div className="hairline-t">
+        <FaqAccordion
+          eyebrow="FAQs · About Aurexon"
+          heading="Common questions about working with our engineering and growth teams."
+          items={ABOUT_FAQS}
+        />
+      </div>
+
       <CtaBand
         eyebrow="Work With Us"
         title="Ready to connect your acquisition, website, and operations?"
@@ -91,7 +101,7 @@ export function AboutView() {
         primaryHref="/contact"
         secondaryLabel="View Careers"
         secondaryHref="/careers"
-        borderedTop={false}
+        borderedTop={true}
       />
     </>
   );

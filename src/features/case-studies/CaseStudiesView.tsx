@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { CASE_STUDIES } from '@/data/caseStudies';
+import { CASE_STUDIES_FAQS } from '@/data/pageFaqs';
 import { getServiceBySlug, HOME_CASE_PREVIEWS } from '@/data/services';
 
 export function CaseStudiesView() {
@@ -185,6 +187,14 @@ export function CaseStudiesView() {
           ))}
         </ScrollRevealGroup>
       </section>
+
+      <div className="hairline-t">
+        <FaqAccordion
+          eyebrow="FAQs · Blueprints"
+          heading="Common questions about our verified client deployments."
+          items={CASE_STUDIES_FAQS}
+        />
+      </div>
 
       <CtaBand
         eyebrow="Your Roadmap"

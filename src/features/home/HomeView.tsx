@@ -10,7 +10,7 @@ export function HomeView() {
       <CapabilityLedger />
 
       <FaqAccordion
-        eyebrow="Decision Clarity"
+        eyebrow="FAQs"
         heading="Common questions before consolidating your growth & operations stack."
         items={HOME_FAQS}
         variant="editorial"

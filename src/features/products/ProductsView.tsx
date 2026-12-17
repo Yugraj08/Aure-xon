@@ -1,7 +1,9 @@
 import { ArrowUpRight } from 'lucide-react';
+import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { PRODUCTS_FAQS } from '@/data/pageFaqs';
 import { ProductCard, type ProductItem } from '@/features/products/ProductCard';
 
 // Add released products here; ProductCard grid renders automatically once populated.
@@ -99,6 +101,14 @@ export function ProductsView() {
           </div>
         )}
       </section>
+
+      <div className="hairline-t">
+        <FaqAccordion
+          eyebrow="FAQs · Products"
+          heading="Common questions about Aurexon software products and early access."
+          items={PRODUCTS_FAQS}
+        />
+      </div>
     </>
   );
 }

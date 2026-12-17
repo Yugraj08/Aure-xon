@@ -1,7 +1,9 @@
 import { Suspense } from 'react';
+import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SITE_CONFIG } from '@/data/navigation';
+import { CONTACT_FAQS } from '@/data/pageFaqs';
 import { QuoteForm } from '@/features/contact/QuoteForm';
 
 function QuoteFormFallback() {
@@ -92,6 +94,14 @@ export function ContactView() {
           </div>
         </div>
       </section>
+
+      <div className="hairline-t">
+        <FaqAccordion
+          eyebrow="FAQs · Scoping &amp; Audit"
+          heading="Common questions before submitting your project brief."
+          items={CONTACT_FAQS}
+        />
+      </div>
     </>
   );
 }
