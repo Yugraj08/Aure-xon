@@ -359,11 +359,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                 data-about-reveal
                 className="group py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center overflow-hidden"
               >
-                <div className="lg:col-span-1 font-mono text-[12px] text-[#CC6B32]">
-                  {pillar.index}
-                </div>
-
-                <div className="lg:col-span-6 overflow-hidden">
+                <div className="lg:col-span-7 overflow-hidden">
                   <div
                     data-philosophy-word
                     style={SERIF_STYLE}
@@ -411,16 +407,8 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                   idx % 2 === 0 ? 'md:pr-10 md:border-r md:border-[#111111]/12' : 'md:pl-10'
                 }`}
               >
-                <div className="flex items-baseline justify-between gap-4">
-                  <span
-                    style={SERIF_STYLE}
-                    className="text-[42px] leading-none text-[#CC6B32] italic"
-                  >
-                    {item.index}
-                  </span>
-                  <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#111111]/55">
-                    {item.summary}
-                  </span>
+                <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#CC6B32]">
+                  {item.summary}
                 </div>
                 <h3
                   style={SERIF_STYLE}
@@ -473,10 +461,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
               {WORK_STEPS.map((step) => (
                 <div key={step.index} data-work-step className="space-y-3">
-                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#CC6B32]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#CC6B32]" aria-hidden="true" />
-                    <span>{step.index}</span>
-                  </div>
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#CC6B32]" aria-hidden="true" />
                   <h3
                     style={SERIF_STYLE}
                     className="font-normal text-[30px] leading-none text-[#111111]"

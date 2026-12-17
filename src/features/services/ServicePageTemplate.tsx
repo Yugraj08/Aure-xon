@@ -103,14 +103,13 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       <section aria-label="Target operational benchmarks" className="bg-canvas">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gold-primary/20 hairline-b">
-            {service.outcomes.map((outcome, index) => (
+            {service.outcomes.map((outcome) => (
               <div
                 key={outcome.label}
                 className="py-8 sm:px-8 first:sm:pl-0 last:sm:pr-0 space-y-2"
               >
-                <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-taupe">
+                <div className="text-[11px] uppercase tracking-[0.16em] text-taupe">
                   <span>{outcome.label}</span>
-                  <span className="font-mono">0{index + 1}</span>
                 </div>
                 <div className="font-display text-[28px] font-bold tracking-tight text-gold-primary tabular-nums">
                   {outcome.value}
@@ -137,7 +136,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         </div>
 
         <ScrollRevealGroup className="divide-y divide-gold-primary/20">
-          {service.deliverables.map((item, idx) => (
+          {service.deliverables.map((item) => (
             <div
               key={item.title}
               data-scroll-item
@@ -148,10 +147,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                 className="pointer-events-none absolute left-0 right-0 -bottom-px h-px bg-gold-primary/55 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"
               />
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline">
-                <div className="lg:col-span-5 flex items-baseline gap-5">
-                  <span className="font-mono text-[13px] text-taupe group-hover:text-gold-primary transition-colors">
-                    0{idx + 1}
-                  </span>
+                <div className="lg:col-span-5">
                   <h3 className="font-display text-[20px] font-bold text-pearl group-hover:text-gold-starlight transition-colors">
                     {item.title}
                   </h3>
@@ -183,9 +179,6 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
               data-scroll-item
               className="py-10 md:px-8 first:md:pl-0 last:md:pr-0 space-y-3"
             >
-              <div className="font-mono text-[12px] uppercase tracking-[0.16em] text-gold-primary">
-                Phase {step.step}
-              </div>
               <h3 className="font-display text-[20px] font-bold text-pearl">{step.title}</h3>
               <p>{step.summary}</p>
             </div>
@@ -227,14 +220,9 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                   className="group py-6 px-2 flex items-start justify-between gap-6 hover:bg-elevated transition-colors"
                 >
                   <div className="space-y-1.5">
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-[12px] text-taupe group-hover:text-gold-primary">
-                        {comp.index}
-                      </span>
-                      <span className="font-display text-[19px] font-bold text-pearl group-hover:text-gold-starlight">
-                        {comp.name}
-                      </span>
-                    </div>
+                    <span className="font-display text-[19px] font-bold text-pearl group-hover:text-gold-starlight">
+                      {comp.name}
+                    </span>
                     <p className="text-[14px]">{comp.summary}</p>
                   </div>
                   <ArrowUpRight

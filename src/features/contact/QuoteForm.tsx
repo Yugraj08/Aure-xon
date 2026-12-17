@@ -192,7 +192,7 @@ export function QuoteForm() {
             id="capabilities-group-label"
             className="text-[11px] uppercase tracking-[0.18em] text-gold-primary"
           >
-            01 · Select Capabilities to Scope *
+            Select Capabilities to Scope *
           </span>
           <span className="text-[12px] text-taupe">{selectedServices.length} selected</span>
         </div>
@@ -216,10 +216,7 @@ export function QuoteForm() {
                     : 'bg-transparent text-pearl hover:bg-fold'
                 }`}
               >
-                <span className="flex items-baseline gap-4">
-                  <span className="font-mono text-[12px] text-gold-primary">{service.index}</span>
-                  <span className="service-title">{service.name}</span>
-                </span>
+                <span className="service-title">{service.name}</span>
                 <span
                   className={`h-5 w-5 border flex items-center justify-center transition-colors ${
                     isSelected
@@ -245,7 +242,7 @@ export function QuoteForm() {
       {/* Step 2: Contact & Company Fields */}
       <div className="space-y-6">
         <div className="text-[11px] uppercase tracking-[0.18em] text-gold-primary">
-          02 · Decision-Maker Details
+          Decision-Maker Details
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -346,7 +343,7 @@ export function QuoteForm() {
       <div className="space-y-2">
         <div className="flex items-baseline justify-between gap-4">
           <label htmlFor="projectBrief" className="block text-[12px] uppercase tracking-[0.12em] text-stone">
-            03 · Current Bottlenecks &amp; Goals *
+            Current Bottlenecks &amp; Goals *
           </label>
           <span className="font-mono text-[11px] text-taupe tabular-nums">
             {projectBrief.length} / {MAX_BRIEF_LENGTH}

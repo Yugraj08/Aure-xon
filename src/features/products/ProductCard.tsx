@@ -42,9 +42,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <article className="group flex flex-col justify-between rounded-xl border border-black/[0.08] bg-canvas p-7 transition-colors duration-200 hover:border-gold-primary/45">
       <div className="space-y-5">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.16em]">
-            <span className="font-mono text-gold-primary">{product.index}</span>
-            <span className="text-taupe">·</span>
+          <div className="text-[11px] uppercase tracking-[0.16em]">
             <span className="text-stone">{product.category}</span>
           </div>
           <span

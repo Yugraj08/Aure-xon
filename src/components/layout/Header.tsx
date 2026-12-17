@@ -275,7 +275,7 @@ export function Header() {
                           >
                               <div className="flex items-center justify-between gap-3">
                                 <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#CF7743] leading-snug">
-                                  {activeService.eyebrow}
+                                  {activeService.eyebrow.replace(/^\d+\s*·\s*/, '')}
                                 </span>
                                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.08] border border-white/[0.10] text-[#CF7743]">
                                   <ActiveIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -415,17 +415,14 @@ export function Header() {
                   Services
                 </div>
                 <ul className="divide-y divide-black/[0.06]">
-                  {SERVICE_NAV_LINKS.map((item, idx) => (
+                  {SERVICE_NAV_LINKS.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
                         className="flex items-center justify-between py-3 text-[14px] text-pearl hover:text-gold-primary transition-colors"
                       >
-                        <span className="flex items-center gap-3">
-                          <span className="font-mono text-[11px] text-gold-primary">0{idx + 1}</span>
-                          <span>{item.label}</span>
-                        </span>
+                        <span>{item.label}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 text-taupe" aria-hidden="true" />
                       </Link>
                     </li>

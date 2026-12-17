@@ -82,7 +82,6 @@ export function ProductsView() {
                   key={item.index}
                   className="py-7 md:px-8 first:md:pl-0 last:md:pr-0 space-y-2"
                 >
-                  <div className="font-mono text-[12px] text-gold-primary">{item.index}</div>
                   <h3 className="font-display text-[18px] font-bold text-pearl">{item.title}</h3>
                   <p className="text-[14px]">{item.detail}</p>
                 </div>

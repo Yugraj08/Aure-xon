@@ -179,8 +179,7 @@ export function CaseStudiesGrid() {
               />
 
               <div className="relative z-10 space-y-3">
-                <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.16em] text-taupe">
-                  <span className="text-[#DB5801] font-semibold">{study.index}</span>
+                <div className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">
                   <span>{study.clientSector}</span>
                 </div>
 
@@ -240,21 +239,21 @@ export function CaseStudiesGrid() {
               <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div className="space-y-1.5">
                   <div className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">
-                    01 · Bottleneck
+                    Bottleneck
                   </div>
                   <p className="text-[13.5px] leading-relaxed">{study.bottleneck}</p>
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">
-                    02 · Architecture
+                    Architecture
                   </div>
                   <p className="text-[13.5px] leading-relaxed">{study.architecture}</p>
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">
-                    03 · Outcome
+                    Outcome
                   </div>
                   <p className="text-[13.5px] leading-relaxed text-[#111111]">
                     {study.outcome}

@@ -95,10 +95,7 @@ export function CareersRoleExplorer() {
 
                 <div className="relative z-10 flex items-center justify-between gap-3">
                   <div className="space-y-1 min-w-0">
-                    <div className="flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.14em]">
-                      <span className={isSelected ? 'text-[#DB5801] font-semibold' : 'text-taupe'}>
-                        {role.index}
-                      </span>
+                    <div className="text-[10.5px] font-mono uppercase tracking-[0.14em]">
                       <span className={isSelected ? 'text-[#DB5801]' : 'text-taupe'}>
                         {role.department}
                       </span>
@@ -155,9 +152,7 @@ export function CareersRoleExplorer() {
             className="space-y-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#111111]/[0.08]">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#FBF4EC] border border-[#DB5801]/25 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#DB5801]">
-                <span>{activeRole.index}</span>
-                <span>·</span>
+              <span className="inline-flex items-center rounded-full bg-[#FBF4EC] border border-[#DB5801]/25 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#DB5801]">
                 <span>{activeRole.department}</span>
               </span>
 

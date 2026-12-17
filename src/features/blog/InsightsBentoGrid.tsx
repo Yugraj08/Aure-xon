@@ -189,7 +189,6 @@ export function InsightsBentoGrid() {
               <div className="relative z-10 space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.15em]">
-                    <span className="text-[#DB5801] font-semibold">{post.index}</span>
                     <span className="text-[#DB5801]">{post.category}</span>
                     <span className="text-taupe">· {post.readTime}</span>
                   </div>

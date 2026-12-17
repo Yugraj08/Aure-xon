@@ -453,8 +453,7 @@ export function CapabilityLedger() {
 
             <div className="space-y-2.5 pt-2">
               <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em]">
-                <span className={theme.accentColor}>{service.index}</span>
-                <span className={`opacity-70 ${theme.titleColor}`}>{service.shortTitle}</span>
+                <span className={`opacity-75 ${theme.titleColor}`}>{service.shortTitle}</span>
               </div>
 
               <h3

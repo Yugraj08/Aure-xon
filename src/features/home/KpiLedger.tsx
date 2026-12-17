@@ -82,9 +82,8 @@ export function KpiLedger() {
               key={item.index}
               className="relative py-8 sm:px-6 first:sm:pl-0 last:sm:pr-0 flex flex-col gap-2"
             >
-              <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-taupe">
+              <div className="text-[11px] uppercase tracking-[0.16em] text-taupe">
                 <span>{item.label}</span>
-                <span className="font-mono">{item.index}</span>
               </div>
               <div
                 data-kpi-figure

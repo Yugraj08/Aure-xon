@@ -51,7 +51,6 @@ export function CareersView() {
               data-scroll-item
               className="py-8 md:px-8 first:md:pl-0 last:md:pr-0 space-y-3"
             >
-              <div className="font-mono text-[12px] text-gold-primary">{step.index}</div>
               <h3 className="font-display text-[19px] font-bold text-pearl">{step.title}</h3>
               <p className="text-[14px]">{step.detail}</p>
             </div>

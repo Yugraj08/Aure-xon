@@ -84,14 +84,9 @@ export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps)
                 className="group py-6 px-2 flex items-start justify-between gap-6 hover:bg-elevated transition-colors"
               >
                 <div className="space-y-1">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-[12px] text-taupe group-hover:text-gold-primary">
-                      {service.index}
-                    </span>
                     <span className="font-display text-[19px] font-bold text-pearl group-hover:text-gold-starlight">
                       {service.name}
                     </span>
-                  </div>
                   <p className="text-[14px]">{service.summary}</p>
                 </div>
                 <ArrowUpRight
