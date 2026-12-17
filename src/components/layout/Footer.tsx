@@ -6,7 +6,46 @@ import {
   PRIMARY_NAV_LINKS,
   SERVICE_NAV_LINKS,
   SITE_CONFIG,
+  type NavLinkItem,
 } from '@/data/navigation';
+
+function FooterColumnHeading({ title }: { title: string }) {
+  return (
+    <div className="flex pb-3 border-b border-black/[0.08]">
+      <h3 className="group relative inline-flex items-center cursor-default">
+        <span className="inline-block origin-left text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-primary transition-[color,transform] duration-300 ease-out group-hover:text-pearl group-hover:scale-[1.06]">
+          {title}
+        </span>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 right-0 -bottom-[13px] h-[1.5px] origin-left scale-x-0 bg-gold-primary transition-transform duration-300 ease-out group-hover:scale-x-100"
+        />
+      </h3>
+    </div>
+  );
+}
+
+function FooterNavLink({ item }: { item: NavLinkItem }) {
+  return (
+    <li>
+      <Link
+        href={item.href}
+        className="group nav-link text-stone hover:text-pearl transition-colors duration-200 leading-snug inline-flex items-start gap-1.5"
+      >
+        <span>{item.label}</span>
+        <ArrowUpRight
+          className="h-3 w-3 mt-1 shrink-0 text-gold-primary opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+          aria-hidden="true"
+        />
+      </Link>
+    </li>
+  );
+}
+
+const COMPANY_LINKS: readonly NavLinkItem[] = [
+  { label: 'Overview', href: '/' },
+  ...PRIMARY_NAV_LINKS,
+];
 
 export function Footer() {
   return (
@@ -25,9 +64,11 @@ export function Footer() {
             </p>
 
             <div className="pt-5 border-t border-black/[0.08] space-y-2.5 text-[13px]">
-              <div className="flex items-start gap-2.5 text-stone">
+              <div className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-gold-primary" aria-hidden="true" />
-                <span>{SITE_CONFIG.headquarters}</span>
+                <span className="font-medium text-pearl leading-snug">
+                  {SITE_CONFIG.headquarters}
+                </span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-gold-primary" aria-hidden="true" />
@@ -55,77 +96,35 @@ export function Footer() {
           {/* Directory Columns */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-10">
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-primary pb-3 border-b border-black/[0.08]">
-                Capabilities
-              </h3>
+              <FooterColumnHeading title="Capabilities" />
               <ul className="mt-4 space-y-2.5">
                 {SERVICE_NAV_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="nav-link text-stone hover:text-pearl transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
+                  <FooterNavLink key={item.href} item={item} />
                 ))}
               </ul>
             </div>
 
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-primary pb-3 border-b border-black/[0.08]">
-                Insights
-              </h3>
-              <ul className="mt-4 space-y-3">
-                {FOOTER_INSIGHT_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="group nav-link text-stone hover:text-pearl transition-colors leading-snug inline-flex items-start gap-1.5"
-                    >
-                      <span>{item.label}</span>
-                      <ArrowUpRight
-                        className="h-3 w-3 mt-1 shrink-0 text-gold-primary opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-primary pb-3 border-b border-black/[0.08]">
-                Company
-              </h3>
+              <FooterColumnHeading title="Insights" />
               <ul className="mt-4 space-y-2.5">
-                <li>
-                  <Link href="/" className="nav-link text-stone hover:text-pearl transition-colors">
-                    Overview
-                  </Link>
-                </li>
-                {PRIMARY_NAV_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="group nav-link text-stone hover:text-pearl transition-colors inline-flex items-center gap-1"
-                    >
-                      <span>{item.label}</span>
-                      {item.href === '/contact' ? (
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5 text-gold-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      ) : null}
-                    </Link>
-                  </li>
+                {FOOTER_INSIGHT_LINKS.map((item) => (
+                  <FooterNavLink key={item.href} item={item} />
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <FooterColumnHeading title="Company" />
+              <ul className="mt-4 space-y-2.5">
+                {COMPANY_LINKS.map((item) => (
+                  <FooterNavLink key={item.href} item={item} />
                 ))}
               </ul>
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright & Action Strip */}
+        {/* Bottom Copyright Strip */}
         <div className="pt-8 border-t border-black/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px] text-taupe">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-medium text-pearl">
@@ -134,15 +133,8 @@ export function Footer() {
             <span aria-hidden="true">·</span>
             <span className="tracking-[0.14em] uppercase text-[11px]">{SITE_CONFIG.tagline}</span>
           </div>
-          <div className="flex items-center gap-5">
+          <div>
             <span>Vadodara · India &amp; Global Delivery</span>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1 rounded-full bg-canvas border border-black/[0.1] px-3.5 py-1.5 text-[12px] font-semibold text-gold-primary hover:bg-elevated hover:border-gold-primary/40 transition-colors"
-            >
-              <span>Start an Audit</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </div>
