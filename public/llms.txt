@@ -1,0 +1,34 @@
+# Aurexon Technologies
+
+> Aurexon Technologies is a revenue, web, and operations engineering firm headquartered in Vadodara, India, serving B2B and D2C businesses across India, UAE, UK, and North America. We unify Meta & Google performance marketing, sub-2-second websites, official WhatsApp Business API bots, custom ERP systems, and live executive KPI dashboards under one accountable roof.
+
+- Website: https://www.aurexon.tech/
+- Sitemap: https://www.aurexon.tech/sitemap.xml
+- Email: info@aurexon.tech
+- WhatsApp: +91 8271735190
+- Headquarters: 401, Shreeji, 4th Floor, Vasna Road, Vadodara - 391410, Gujarat, India
+
+## Core Services
+
+- [Performance Marketing](https://www.aurexon.tech/services/performance-marketing/): Meta Ads, Google Search & Shopping, YouTube, and GMB local lead pipelines wired to server-side CAPI tracking.
+- [Social Media Marketing](https://www.aurexon.tech/services/social-media-marketing/): LinkedIn B2B demand generation, Instagram Reels, and short-form content engines.
+- [Branding & Creative](https://www.aurexon.tech/services/branding-creative/): Identity systems, UGC ad creatives, and conversion-focused messaging.
+- [Website Development](https://www.aurexon.tech/services/website-development/): Custom Next.js web applications, Shopify/WooCommerce builds, and sub-2-second SEO architecture.
+- [WhatsApp Bot for Business](https://www.aurexon.tech/services/whatsapp-bot-for-business/): Official WhatsApp Cloud API lead qualification, appointment booking, cart recovery, and CRM/ERP webhook sync.
+- [ERP Management](https://www.aurexon.tech/services/erp-management/): Custom inventory, billing, HR, and website-to-ERP automation.
+- [Custom Dashboards](https://www.aurexon.tech/services/custom-dashboards/): Live executive KPI, ROAS, and sales pipeline intelligence portals.
+
+## Company & Proof
+
+- [Case Studies](https://www.aurexon.tech/case-studies/): Verified Bottleneck -> Architecture -> Outcome transformation blueprints.
+- [About Us](https://www.aurexon.tech/about/): Operating philosophy, engineering standards, and company overview.
+- [Careers](https://www.aurexon.tech/careers/): Open roles across Next.js engineering, performance marketing, WhatsApp API automation, and creative strategy.
+- [Get a Quote & Audit](https://www.aurexon.tech/contact/): 72-hour technical and funnel scoping request.
+
+## Insights & Guides
+
+- [Insights Index](https://www.aurexon.tech/blog/): Engineering and growth playbooks for founders.
+- [WhatsApp Business App vs. Official API Bot](https://www.aurexon.tech/blog/whatsapp-business-api-vs-app-2026/): Technical and operational guide to scaling WhatsApp automation.
+- [How Sub-2s Speed Lowers Ad Costs](https://www.aurexon.tech/blog/page-speed-core-web-vitals-ad-roas/): Core Web Vitals and landing-page speed impact on paid ROAS.
+- [5 Signs You Need Custom ERP](https://www.aurexon.tech/blog/signs-business-needs-custom-erp/): When to replace spreadsheets with unified ERP workflows.
+- [Why UGC Creatives Outperform Agency Ads](https://www.aurexon.tech/blog/ugc-creatives-and-social-funnels/): Short-form creative strategy for paid social funnels.
