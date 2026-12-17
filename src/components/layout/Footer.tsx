@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { BrandMark } from '@/components/ui/BrandMark';
 import {
   FOOTER_INSIGHT_LINKS,
@@ -10,26 +10,26 @@ import {
 
 export function Footer() {
   return (
-    <footer className="bg-fold/70 border-t border-black/[0.08] mt-20">
-      <div className="mx-auto max-w-7xl px-6 py-16 space-y-14">
+    <footer className="bg-fold/70 border-t border-black/[0.08] mt-16">
+      <div className="mx-auto max-w-7xl px-6 py-14 space-y-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Brand Summary & Direct Contact Card */}
-          <div className="lg:col-span-4 space-y-6">
+          {/* Brand Summary & Clean Architectural Contact Rows */}
+          <div className="lg:col-span-5 lg:pr-8 space-y-5">
             <Link href="/" className="inline-block">
               <BrandMark variant="lockup" size="md" />
             </Link>
 
-            <p className="max-w-sm text-[14px] text-stone leading-relaxed">
+            <p className="max-w-md text-[14px] text-stone leading-relaxed">
               End-to-end growth engineering, bespoke websites, WhatsApp Business API bots, ERP
               systems, and executive KPI dashboards built under one accountable roof.
             </p>
 
-            <div className="rounded-xl bg-canvas border border-black/[0.08] p-4 space-y-3 shadow-[0_2px_10px_rgba(13,13,15,0.03)]">
-              <div className="flex items-start gap-2.5 text-[13px] text-stone">
+            <div className="pt-5 border-t border-black/[0.08] space-y-2.5 text-[13px]">
+              <div className="flex items-start gap-2.5 text-stone">
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-gold-primary" aria-hidden="true" />
                 <span>{SITE_CONFIG.headquarters}</span>
               </div>
-              <div className="flex items-center gap-2.5 text-[13px]">
+              <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-gold-primary" aria-hidden="true" />
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
@@ -38,11 +38,22 @@ export function Footer() {
                   {SITE_CONFIG.email}
                 </a>
               </div>
+              <div className="flex items-center gap-2.5">
+                <MessageCircle className="h-4 w-4 shrink-0 text-gold-primary" aria-hidden="true" />
+                <a
+                  href={SITE_CONFIG.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-pearl hover:text-gold-primary transition-colors"
+                >
+                  {SITE_CONFIG.whatsappDisplay}
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Directory Columns */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-10">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-10">
             <div>
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-primary pb-3 border-b border-black/[0.08]">
                 Capabilities
