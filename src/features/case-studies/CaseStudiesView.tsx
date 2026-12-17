@@ -1,6 +1,5 @@
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { CtaBand } from '@/components/ui/CtaBand';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { CASE_STUDIES_FAQS } from '@/data/pageFaqs';
 import { CaseStudiesGrid } from '@/features/case-studies/CaseStudiesGrid';
@@ -32,12 +31,6 @@ export function CaseStudiesView() {
           items={CASE_STUDIES_FAQS}
         />
       </div>
-
-      <CtaBand
-        eyebrow="Your Roadmap"
-        title="Need an integrated growth and automation blueprint?"
-        description="Select the capabilities your business needs and receive a structured technical scope within 72 hours."
-      />
     </>
   );
 }

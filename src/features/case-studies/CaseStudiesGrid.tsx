@@ -168,10 +168,8 @@ export function CaseStudiesGrid() {
               data-side={isFlipped ? 'right' : 'left'}
               onPointerMove={handleBoxMove}
               onPointerLeave={handleBoxLeave}
-              className={`relative overflow-hidden lg:col-span-4 rounded-2xl border p-6 sm:p-7 flex flex-col justify-between gap-6 will-change-transform transition-shadow duration-300 hover:shadow-[0_22px_48px_rgba(17,17,17,0.12)] ${
-                isFlipped
-                  ? 'lg:order-2 bg-[#111111] text-[#F4F4EE] border-white/10'
-                  : 'lg:order-1 bg-white/85 text-[#111111] border-[#111111]/[0.10]'
+              className={`relative overflow-hidden lg:col-span-4 rounded-2xl border border-[#111111]/[0.10] text-[#111111] p-6 sm:p-7 flex flex-col justify-between gap-6 will-change-transform transition-shadow duration-300 hover:shadow-[0_22px_48px_rgba(17,17,17,0.10)] ${
+                isFlipped ? 'lg:order-2 bg-[#E3E4DB]/80' : 'lg:order-1 bg-white/90'
               }`}
             >
               <span
@@ -181,45 +179,27 @@ export function CaseStudiesGrid() {
               />
 
               <div className="relative z-10 space-y-3">
-                <div
-                  className={`flex flex-wrap items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.16em] ${
-                    isFlipped ? 'text-white/60' : 'text-taupe'
-                  }`}
-                >
-                  <span className="text-[#CF7743] font-semibold">{study.index}</span>
+                <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.16em] text-taupe">
+                  <span className="text-[#DB5801] font-semibold">{study.index}</span>
                   <span>{study.clientSector}</span>
                 </div>
 
-                <h2
-                  className={`!text-[clamp(22px,2.1vw,26px)] !leading-[1.2] ${
-                    isFlipped ? '!text-[#F4F4EE]' : '!text-[#111111]'
-                  }`}
-                >
+                <h2 className="!text-[clamp(22px,2.1vw,26px)] !leading-[1.2] !text-[#111111]">
                   {study.title}
                 </h2>
 
-                <div className={`text-[12px] ${isFlipped ? 'text-white/60' : 'text-stone'}`}>
-                  {study.region}
-                </div>
+                <div className="text-[12px] text-stone">{study.region}</div>
               </div>
 
-              <div
-                className={`relative z-10 grid grid-cols-3 gap-3 pt-4 border-t ${
-                  isFlipped ? 'border-white/10' : 'border-[#111111]/[0.08]'
-                }`}
-              >
+              <div className="relative z-10 grid grid-cols-3 gap-3 pt-4 border-t border-[#111111]/[0.08]">
                 {study.metrics.map((metric) => (
                   <div key={metric.label} className="space-y-1">
-                    <div
-                      className={`text-[10px] uppercase tracking-[0.1em] leading-tight ${
-                        isFlipped ? 'text-white/55' : 'text-taupe'
-                      }`}
-                    >
+                    <div className="text-[10px] uppercase tracking-[0.1em] leading-tight text-taupe">
                       {metric.label}
                     </div>
                     <div
                       data-case-metric={metric.value}
-                      className="font-display text-[19px] sm:text-[21px] font-bold text-[#CF7743] tabular-nums"
+                      className="font-display text-[19px] sm:text-[21px] font-bold text-[#DB5801] tabular-nums"
                     >
                       {metric.value}
                     </div>
@@ -227,22 +207,14 @@ export function CaseStudiesGrid() {
                 ))}
               </div>
 
-              <div
-                className={`relative z-10 pt-4 border-t flex items-center justify-between ${
-                  isFlipped ? 'border-white/10' : 'border-[#111111]/[0.08]'
-                }`}
-              >
+              <div className="relative z-10 pt-4 border-t border-[#111111]/[0.08] flex items-center justify-between">
                 <Link
                   href={`/contact?service=${study.serviceSlugs[0]}`}
-                  className={`group inline-flex items-center gap-1.5 text-[12.5px] font-semibold transition-colors ${
-                    isFlipped
-                      ? 'text-white hover:text-[#CF7743]'
-                      : 'text-[#111111] hover:text-[#DB5801]'
-                  }`}
+                  className="group inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#111111] hover:text-[#DB5801] transition-colors"
                 >
                   <span>Scope a similar build</span>
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 text-[#CF7743] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="h-3.5 w-3.5 text-[#DB5801] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </Link>
