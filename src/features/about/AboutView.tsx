@@ -4,9 +4,10 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ArrowUpRight } from 'lucide-react';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { COMPANY_PRINCIPLES } from '@/data/company';
 import { SITE_CONFIG } from '@/data/navigation';
-import { AboutHero } from '@/features/about/AboutHero';
 import { useGsapContext } from '@/hooks/useGsapContext';
 
 const SERIF_STYLE = {
@@ -205,17 +206,23 @@ export function AboutView({ serifClassName }: AboutViewProps) {
 
   return (
     <div ref={containerRef} className={`${serifClassName} bg-[#E3E4DB] text-[#111111]`}>
-      {/* 1. Layered Editorial Hero */}
-      <AboutHero />
+      {/* 1. Compact Case-Studies-Aligned Intro */}
+      <PageHeader
+        title="Engineering unified growth and software systems."
+        description="Aurexon Technologies unifies performance marketing, high-speed web engineering, official WhatsApp Business API automation, custom ERPs, and executive KPI dashboards under one roof."
+        meta={
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'About Us' },
+            ]}
+          />
+        }
+      />
 
       {/* 2. Who We Are & Our Story */}
       <section aria-label="Who we are and our story" className="bg-[#F4F4EE] border-b border-[#111111]/12 py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6 space-y-14">
-          <div data-about-reveal className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.22em] text-[#CC6B32]">
-            <span className="h-1.5 w-1.5 bg-[#CC6B32]" aria-hidden="true" />
-            <span>01 · Who We Are &amp; Our Story</span>
-          </div>
-
+        <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div data-about-reveal className="lg:col-span-7">
               <h2
@@ -251,17 +258,12 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       <section aria-label="Mission and Vision" className="bg-[#E3E4DB] py-24 sm:py-32 border-b border-[#111111]/12">
         <div className="mx-auto max-w-7xl px-6 space-y-12">
           <div data-about-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-3">
-              <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#CC6B32]">
-                02 · Purpose &amp; Direction
-              </div>
-              <h2
-                style={SERIF_STYLE}
-                className="font-normal text-[clamp(2.4rem,5vw,4.25rem)] leading-[0.95] tracking-[-0.02em] !text-[#111111]"
-              >
-                Mission <span className="italic text-[#CC6B32]">&amp;</span> Vision
-              </h2>
-            </div>
+            <h2
+              style={SERIF_STYLE}
+              className="font-normal text-[clamp(2.4rem,5vw,4.25rem)] leading-[0.95] tracking-[-0.02em] !text-[#111111]"
+            >
+              Mission <span className="italic text-[#CC6B32]">&amp;</span> Vision
+            </h2>
             <p className="max-w-sm text-[14px] !text-[#111111]/72">
               Two anchors guiding every line of code, creative sprint, and automation pipeline we
               ship.
@@ -349,17 +351,8 @@ export function AboutView({ serifClassName }: AboutViewProps) {
 
       {/* 4. Our Philosophy — BUILD. INNOVATE. GROW. */}
       <section aria-label="Our Philosophy" className="bg-[#111111] text-[#F4F4EE] py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6 space-y-12">
-          <div data-about-reveal className="flex items-center justify-between border-b border-white/12 pb-6">
-            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#CC6B32]">
-              03 · Our Philosophy
-            </span>
-            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#F4F4EE]/55">
-              Three Compounding Principles
-            </span>
-          </div>
-
-          <div className="divide-y divide-white/12 border-b border-white/12">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="divide-y divide-white/12 border-y border-white/12">
             {PHILOSOPHY_PILLARS.map((pillar) => (
               <div
                 key={pillar.word}
@@ -395,10 +388,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       <section aria-label="What makes Aurexon different" className="bg-[#E3E4DB] py-24 sm:py-32 border-b border-[#111111]/12">
         <div className="mx-auto max-w-7xl px-6 space-y-14">
           <div data-about-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-7 space-y-3">
-              <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#CC6B32]">
-                04 · What Makes Us Different
-              </div>
+            <div className="lg:col-span-7">
               <h2
                 style={SERIF_STYLE}
                 className="font-normal text-[clamp(2.4rem,5.2vw,4.4rem)] leading-[0.95] tracking-[-0.02em] !text-[#111111]"
@@ -449,10 +439,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       <section aria-label="How we work" className="bg-[#F4F4EE] py-24 sm:py-32 border-b border-[#111111]/12">
         <div className="mx-auto max-w-7xl px-6 space-y-14">
           <div data-about-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-2xl">
-              <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#CC6B32]">
-                05 · How We Work
-              </div>
+            <div className="max-w-2xl">
               <h2
                 style={SERIF_STYLE}
                 className="font-normal text-[clamp(2.4rem,5vw,4.25rem)] leading-[0.95] tracking-[-0.02em] !text-[#111111]"
@@ -509,9 +496,6 @@ export function AboutView({ serifClassName }: AboutViewProps) {
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div data-about-reveal className="lg:col-span-8 space-y-5">
-              <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#CC6B32]">
-                06 · Next Step
-              </div>
               <h2
                 style={SERIF_STYLE}
                 className="font-normal text-[clamp(2.8rem,7vw,6.25rem)] leading-[0.9] tracking-[-0.03em] !text-[#111111]"
