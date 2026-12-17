@@ -13,14 +13,8 @@ export function BlogListView() {
   return (
     <>
       <PageHeader
-        eyebrow={
-          <span className="inline-flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-gold-primary/60" aria-hidden="true" />
-            <span>Insights · Field Notes</span>
-          </span>
-        }
-        title="Engineering & growth playbooks without agency fluff."
-        description="Technical buyer guides written for founders, marketing leaders, and operations teams building durable revenue and ERP systems."
+        title="Engineering & growth playbooks."
+        description="Practical field notes on WhatsApp Cloud API, sub-2s web performance, custom ERPs, and UGC creative strategy."
         meta={
           <Breadcrumbs
             items={[
@@ -34,7 +28,7 @@ export function BlogListView() {
       {/* Field Notes Quick Index (moved from Homepage) */}
       <section
         aria-label="Technical and growth insights"
-        className="mx-auto max-w-7xl px-6 pt-16 pb-12 hairline-b"
+        className="mx-auto max-w-7xl px-6 pt-12 pb-8 hairline-b"
       >
         <SectionHeader
           eyebrow="Insights · Field Notes"
@@ -77,13 +71,13 @@ export function BlogListView() {
         </ScrollRevealGroup>
       </section>
 
-      <section id="articles" className="mx-auto max-w-7xl px-6 py-20">
+      <section id="articles" className="mx-auto max-w-7xl px-6 py-14">
         <ScrollRevealGroup className="divide-y divide-gold-primary/20 hairline-b">
           {BLOG_POSTS.map((post) => (
             <article
               key={post.slug}
               data-scroll-item
-              className="group relative py-10 px-2 sm:px-4 hover:bg-elevated transition-colors duration-300"
+              className="group relative py-8 px-2 sm:px-4 hover:bg-elevated transition-colors duration-300"
             >
               <span
                 aria-hidden="true"

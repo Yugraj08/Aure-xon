@@ -12,21 +12,18 @@ export const PRODUCTS: readonly ProductItem[] = [];
 const RELEASE_STANDARDS = [
   {
     index: '01',
-    title: 'Built from Production',
-    detail:
-      'Every product originates from recurring workflows we have already engineered and validated across live client operations.',
+    title: 'Production-Proven',
+    detail: 'Extracted directly from live client workflows across WhatsApp API, ERP sync, and BI.',
   },
   {
     index: '02',
-    title: 'Focused & Fast',
-    detail:
-      'Clean interfaces, zero feature bloat, and strict performance standards designed for daily operator reliability.',
+    title: 'Zero Bloat',
+    detail: 'Lean interfaces and strict Core Web Vitals built for daily operator speed.',
   },
   {
     index: '03',
-    title: 'Early Access Desk',
-    detail:
-      'Founders and operations leads can request early beta access or discuss bespoke internal tooling ahead of public launch.',
+    title: 'Early Access',
+    detail: 'Request beta onboarding or commission custom internal modules ahead of public launch.',
   },
 ] as const;
 
@@ -34,14 +31,8 @@ export function ProductsView() {
   return (
     <>
       <PageHeader
-        eyebrow={
-          <span className="inline-flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-gold-primary/60" aria-hidden="true" />
-            <span>Aurexon Product Studio</span>
-          </span>
-        }
-        title="Our Products"
-        description="Purpose-built software tools, automation modules, and operational systems crafted from our real-world engineering work—preparing for public release."
+        title="Software products built from live operations."
+        description="Standalone AI, automation, and telemetry modules extracted from our engineering work—currently in production verification."
         meta={
           <Breadcrumbs
             items={[
@@ -52,7 +43,7 @@ export function ProductsView() {
         }
       />
 
-      <section aria-label="Product catalog status" className="mx-auto max-w-7xl px-6 py-20">
+      <section aria-label="Product catalog status" className="mx-auto max-w-7xl px-6 py-14">
         {PRODUCTS.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PRODUCTS.map((product) => (
@@ -60,18 +51,17 @@ export function ProductsView() {
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-black/[0.08] bg-fold/55 p-8 sm:p-12 lg:p-14 space-y-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-              <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-primary">
+          <div className="space-y-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-8 hairline-b">
+              <div className="lg:col-span-7 space-y-3">
+                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-primary">
                   <span className="h-1.5 w-1.5 rounded-full bg-gold-primary" aria-hidden="true" />
-                  <span>Coming Soon · Product Suite In Preparation</span>
+                  <span>Coming Soon · Product Suite</span>
                 </div>
-                <h2>Software products engineered from real operational workflows.</h2>
-                <p className="max-w-2xl">
-                  We are currently packaging our battle-tested internal automation, messaging, and
-                  reporting utilities into standalone products for founders and operations teams.
-                  Public launches will appear here as each tool clears production verification.
+                <h2>Autonomous tools for acquisition, messaging, and ops.</h2>
+                <p className="max-w-xl">
+                  Each module is being packaged for self-serve teams after passing production
+                  reliability benchmarks.
                 </p>
               </div>
 
@@ -86,11 +76,11 @@ export function ProductsView() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-black/[0.08] border-t border-black/[0.08]">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gold-primary/20 hairline-b">
               {RELEASE_STANDARDS.map((item) => (
                 <div
                   key={item.index}
-                  className="pt-7 md:pt-8 md:px-8 first:md:pl-0 last:md:pr-0 space-y-2.5"
+                  className="py-7 md:px-8 first:md:pl-0 last:md:pr-0 space-y-2"
                 >
                   <div className="font-mono text-[12px] text-gold-primary">{item.index}</div>
                   <h3 className="font-display text-[18px] font-bold text-pearl">{item.title}</h3>

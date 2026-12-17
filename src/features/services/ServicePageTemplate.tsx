@@ -122,8 +122,8 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       </section>
 
       {/* Deliverables Hairline Ledger */}
-      <section id="deliverables" className="mx-auto max-w-7xl px-6 py-24">
-        <div className="pb-10 hairline-b flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <section id="deliverables" className="mx-auto max-w-7xl px-6 py-14">
+        <div className="pb-8 hairline-b flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">
               Scope &amp; Deliverables · {service.name}
@@ -168,8 +168,8 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       </section>
 
       {/* Execution Architecture (3-Step Open Hairline Row) */}
-      <section className="mx-auto max-w-7xl px-6 py-20 hairline-t">
-        <div className="pb-10 hairline-b space-y-3 max-w-2xl">
+      <section className="mx-auto max-w-7xl px-6 py-14 hairline-t">
+        <div className="pb-8 hairline-b space-y-3 max-w-2xl">
           <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">
             Execution Cadence
           </div>
@@ -194,7 +194,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       </section>
 
       {/* Connected Case Study & Complementary Capabilities */}
-      <section className="mx-auto max-w-7xl px-6 py-20 hairline-t">
+      <section className="mx-auto max-w-7xl px-6 py-14 hairline-t">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Linked Case Study */}
           <div className="lg:col-span-5 space-y-4">
@@ -258,8 +258,8 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       </div>
 
       {/* Bottom Pre-Selected Quote CTA */}
-      <section aria-label="Request a scoped quote" className="mx-auto max-w-7xl px-6 pt-6">
-        <div className="py-16 hairline-y flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <section aria-label="Request a scoped quote" className="mx-auto max-w-7xl px-6 pt-2">
+        <div className="py-12 hairline-t flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-2xl space-y-3">
             <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">
               Scope Your Deployment

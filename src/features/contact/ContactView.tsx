@@ -18,14 +18,8 @@ export function ContactView() {
   return (
     <>
       <PageHeader
-        eyebrow={
-          <span className="inline-flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-gold-primary/60" aria-hidden="true" />
-            <span>Project Scoping &amp; Audit</span>
-          </span>
-        }
-        title="Scope your unified growth, web & automation build."
-        description="Select one or multiple capabilities below. We audit your current acquisition funnel, site speed, and operational workflow—and return an actionable quote within 72 hours."
+        title="Scope your growth & automation build."
+        description="Select the capabilities you need below and receive a technical audit and scoped quote within 72 hours."
         meta={
           <Breadcrumbs
             items={[
@@ -36,7 +30,7 @@ export function ContactView() {
         }
       />
 
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-6 py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
           {/* Left architectural details column */}
           <aside className="lg:col-span-4 space-y-8">

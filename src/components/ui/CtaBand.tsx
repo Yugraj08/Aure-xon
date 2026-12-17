@@ -24,7 +24,7 @@ export function CtaBand({
 }: CtaBandProps) {
   return (
     <section
-      className={`mx-auto max-w-7xl px-6 py-20 ${borderedTop ? 'hairline-t' : ''}`.trim()}
+      className={`mx-auto max-w-7xl px-6 py-14 ${borderedTop ? 'hairline-t' : ''}`.trim()}
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div className="space-y-3 max-w-2xl">

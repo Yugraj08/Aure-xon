@@ -14,14 +14,8 @@ export function CaseStudiesView() {
   return (
     <>
       <PageHeader
-        eyebrow={
-          <span className="inline-flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-gold-primary/60" aria-hidden="true" />
-            <span>Transformation Blueprints</span>
-          </span>
-        }
-        title="From fragmented tools to measurable revenue and ERP velocity."
-        description="Every blueprint follows a strict architectural sequence: isolate the commercial bottleneck, deploy connected acquisition and automation infrastructure, and verify results in live metrics."
+        title="Verified revenue and ERP deployments."
+        description="Real client bottlenecks solved with connected ad tracking, sub-2s storefronts, WhatsApp automation, and custom ERPs."
         meta={
           <Breadcrumbs
             items={[
@@ -35,7 +29,7 @@ export function CaseStudiesView() {
       {/* Verified Deployments Summary Ledger (moved from Homepage) */}
       <section
         aria-label="Selected transformation blueprints"
-        className="mx-auto max-w-7xl px-6 pt-16 pb-12 hairline-b"
+        className="mx-auto max-w-7xl px-6 pt-12 pb-8 hairline-b"
       >
         <SectionHeader
           eyebrow="Verified Deployments · Bottleneck → Outcome"
@@ -96,14 +90,14 @@ export function CaseStudiesView() {
         </ScrollRevealGroup>
       </section>
 
-      <section id="blueprints" className="mx-auto max-w-7xl px-6 py-20">
+      <section id="blueprints" className="mx-auto max-w-7xl px-6 py-14">
         <ScrollRevealGroup className="divide-y divide-gold-primary/20 hairline-b">
           {CASE_STUDIES.map((study) => (
             <article
               key={study.slug}
               id={study.slug}
               data-scroll-item
-              className="py-14 first:pt-4 space-y-10"
+              className="py-10 first:pt-2 space-y-8"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-5 space-y-3">

@@ -14,14 +14,8 @@ export function CareersView() {
   return (
     <>
       <PageHeader
-        eyebrow={
-          <span className="inline-flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-gold-primary/60" aria-hidden="true" />
-            <span>Careers at Aurexon</span>
-          </span>
-        }
-        title="Build systems that turn ad spend and operations into measurable scale."
-        description="We are a lean, high-ownership team of engineers, performance marketers, automation builders, and creative strategists. No bloat layers—direct collaboration and shipped impact."
+        title="Build systems that scale."
+        description="A lean team of engineers, performance marketers, automation builders, and creative strategists shipping measurable impact."
         meta={
           <Breadcrumbs
             items={[
@@ -39,7 +33,7 @@ export function CareersView() {
       />
 
       {/* Open Roles Ledger */}
-      <section id="open-roles" aria-label="Open positions" className="mx-auto max-w-7xl px-6 py-20">
+      <section id="open-roles" aria-label="Open positions" className="mx-auto max-w-7xl px-6 py-14">
         <SectionHeader
           eyebrow={`Open Positions · ${OPEN_ROLES.length} Active Roles`}
           title="Join the engineering, automation, and growth teams."
@@ -54,7 +48,7 @@ export function CareersView() {
               <article
                 key={role.slug}
                 data-scroll-item
-                className="group relative py-10 px-2 sm:px-4 hover:bg-elevated/60 transition-colors duration-300"
+                className="group relative py-8 px-2 sm:px-4 hover:bg-elevated/60 transition-colors duration-300"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                   <div className="lg:col-span-4 space-y-2.5">

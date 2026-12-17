@@ -37,9 +37,9 @@ export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps)
         </div>
       </header>
 
-      <div className="mx-auto max-w-4xl px-6 py-14 space-y-12">
+      <div className="mx-auto max-w-4xl px-6 py-10 space-y-9">
         {post.sections.map((section) => (
-          <section key={section.heading} className="space-y-5 pb-10 hairline-b last:border-b-0">
+          <section key={section.heading} className="space-y-4 pb-8 hairline-b last:border-b-0">
             <h2>{section.heading}</h2>
 
             {section.paragraphs.map((paragraph) => (

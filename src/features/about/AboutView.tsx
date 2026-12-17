@@ -1,7 +1,6 @@
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { CtaBand } from '@/components/ui/CtaBand';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ABOUT_METRICS, COMPANY_PRINCIPLES } from '@/data/company';
@@ -11,14 +10,8 @@ export function AboutView() {
   return (
     <>
       <PageHeader
-        eyebrow={
-          <span className="inline-flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-gold-primary/60" aria-hidden="true" />
-            <span>About Aurexon Technologies</span>
-          </span>
-        }
-        title="One engineering & growth partner built to eliminate agency silos."
-        description="Aurexon Technologies unifies performance marketing, high-speed web engineering, official WhatsApp Business API automation, custom ERPs, and executive KPI dashboards into a single accountable revenue system."
+        title="One engineering & growth partner."
+        description="We unify performance marketing, sub-2s websites, WhatsApp Business API bots, custom ERPs, and live KPI dashboards under one accountable roof."
         meta={
           <Breadcrumbs
             items={[
@@ -53,7 +46,7 @@ export function AboutView() {
       </section>
 
       {/* Operating Principles Ledger */}
-      <section aria-label="How we engineer growth" className="mx-auto max-w-7xl px-6 py-20">
+      <section aria-label="How we engineer growth" className="mx-auto max-w-7xl px-6 py-14">
         <SectionHeader
           eyebrow="Operating Philosophy"
           title="Why founders consolidate marketing and software with Aurexon."
@@ -66,7 +59,7 @@ export function AboutView() {
             <article
               key={item.index}
               data-scroll-item
-              className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+              className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
             >
               <div className="lg:col-span-4 space-y-2">
                 <span className="font-mono text-[12px] text-gold-primary">{item.index}</span>
@@ -92,17 +85,6 @@ export function AboutView() {
           items={ABOUT_FAQS}
         />
       </div>
-
-      <CtaBand
-        eyebrow="Work With Us"
-        title="Ready to connect your acquisition, website, and operations?"
-        description="Request a 72-hour technical & funnel audit or explore open roles on our engineering and growth teams."
-        primaryLabel="Get a quote"
-        primaryHref="/contact"
-        secondaryLabel="View Careers"
-        secondaryHref="/careers"
-        borderedTop={true}
-      />
     </>
   );
 }

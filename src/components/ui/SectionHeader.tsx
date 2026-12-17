@@ -18,7 +18,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div
-      className={`pb-10 hairline-b flex flex-col md:flex-row md:items-end justify-between gap-6 ${className}`.trim()}
+      className={`pb-8 hairline-b flex flex-col md:flex-row md:items-end justify-between gap-6 ${className}`.trim()}
     >
       <div className="space-y-3 max-w-2xl">
         <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">
