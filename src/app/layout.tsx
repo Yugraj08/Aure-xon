@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Archivo, Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -19,6 +19,13 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-sans',
+  display: 'swap',
+});
+
+const archivoHeavy = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-hero-heavy',
   display: 'swap',
 });
 
@@ -104,7 +111,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${archivoHeavy.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-canvas text-pearl antialiased">
         <JsonLd data={ORGANIZATION_SCHEMA} />
