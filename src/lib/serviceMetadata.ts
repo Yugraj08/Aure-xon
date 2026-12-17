@@ -21,9 +21,9 @@ export function buildServiceMetadata(slug: ServiceSlug): Metadata {
       siteName: SITE_CONFIG.brandName,
       images: [
         {
-          url: '/images/hero-landscape.webp',
-          width: 1376,
-          height: 768,
+          url: '/images/og-image.png',
+          width: 1200,
+          height: 630,
           alt: `${service.name} — ${SITE_CONFIG.brandName}`,
         },
       ],
@@ -32,7 +32,7 @@ export function buildServiceMetadata(slug: ServiceSlug): Metadata {
       card: 'summary_large_image',
       title: service.seoTitle,
       description: service.seoDescription,
-      images: ['/images/hero-landscape.webp'],
+      images: ['/images/og-image.png'],
     },
   };
 }

@@ -35,9 +35,9 @@ export function generateMetadata({ params }: BlogArticlePageProps): Metadata {
       siteName: SITE_CONFIG.brandName,
       images: [
         {
-          url: '/images/hero-landscape.webp',
-          width: 1376,
-          height: 768,
+          url: '/images/og-image.png',
+          width: 1200,
+          height: 630,
           alt: post.title,
         },
       ],
@@ -46,7 +46,7 @@ export function generateMetadata({ params }: BlogArticlePageProps): Metadata {
       card: 'summary_large_image',
       title: post.seoTitle,
       description: post.seoDescription,
-      images: ['/images/hero-landscape.webp'],
+      images: ['/images/og-image.png'],
     },
   };
 }

@@ -45,10 +45,10 @@ export const metadata: Metadata = {
       'End-to-end growth engineering, bespoke websites, WhatsApp Business API bots, ERP management, and executive KPI dashboards.',
     images: [
       {
-        url: '/images/hero-landscape.webp',
-        width: 1376,
-        height: 768,
-        alt: 'Aurexon Technologies obsidian and champagne-gold architectural emblem',
+        url: '/images/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Aurexon Technologies — Growth, Web & ERP Engineering',
       },
     ],
   },
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: 'Aurexon Technologies | Growth, Web & ERP Engineering',
     description:
       'Unified performance marketing, web engineering, WhatsApp API automation, and custom ERP systems.',
-    images: ['/images/hero-landscape.webp'],
+    images: ['/images/og-image.png'],
   },
   robots: {
     index: true,

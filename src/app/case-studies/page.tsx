@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.brandName,
     images: [
       {
-        url: '/images/hero-landscape.webp',
-        width: 1376,
-        height: 768,
+        url: '/images/og-image.png',
+        width: 1200,
+        height: 630,
         alt: 'Aurexon Technologies Case Studies',
       },
     ],

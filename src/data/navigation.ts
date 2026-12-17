@@ -31,10 +31,10 @@ export const SITE_CONFIG: SiteConfig = {
   brandName: 'Aurexon Technologies',
   legalName: 'Aurexon Technologies',
   tagline: 'BUILD · INNOVATE · GROW',
-  siteUrl: 'https://aurexon.tech',
+  siteUrl: 'https://www.aurexon.tech',
   email: 'info@aurexon.tech',
-  whatsappDisplay: '+91 98250 00000',
-  whatsappHref: 'https://wa.me/919825000000',
+  whatsappDisplay: '+91 8271735190',
+  whatsappHref: 'https://wa.me/918271735190',
   headquarters: '401, Shreeji, 4th Floor, Vasna Road, Vadodara - 391410',
   announcement: {
     text: 'Unified Growth, Web Engineering & Business Automation Under One Roof',

@@ -88,6 +88,17 @@ export function QuoteForm() {
 
   if (submission && submission.ok) {
     const isFallback = submission.mode === 'fallback';
+    const prefilledSummary = [
+      `Reference: ${submission.referenceId}`,
+      `Name: ${fullName.trim()}`,
+      companyName.trim() ? `Company: ${companyName.trim()}` : null,
+      `Email: ${workEmail.trim()}`,
+      `Phone: ${phone.trim()}`,
+      `Services: ${selectedServices.join(', ')}`,
+      `Brief: ${projectBrief.trim()}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     return (
       <div className="py-10 border-y border-gold-primary/35 space-y-6">
@@ -116,7 +127,7 @@ export function QuoteForm() {
             <a
               href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
                 `Quote Request ${submission.referenceId}`
-              )}`}
+              )}&body=${encodeURIComponent(prefilledSummary)}`}
               className="text-[15px] font-medium text-gold-primary hover:text-gold-starlight inline-flex items-center gap-1"
             >
               <span>{SITE_CONFIG.email}</span>
@@ -128,7 +139,7 @@ export function QuoteForm() {
               WhatsApp Desk
             </div>
             <a
-              href={SITE_CONFIG.whatsappHref}
+              href={`${SITE_CONFIG.whatsappHref}?text=${encodeURIComponent(prefilledSummary)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[15px] font-medium text-gold-primary hover:text-gold-starlight inline-flex items-center gap-1"
@@ -296,7 +307,7 @@ export function QuoteForm() {
                 setPhone(e.target.value);
                 if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
               }}
-              placeholder="+91 98250 00000"
+              placeholder="+91 8271735190"
               className="w-full bg-transparent border-b border-gold-primary/25 focus:border-gold-primary py-3 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors"
             />
             {errors.phone ? (
