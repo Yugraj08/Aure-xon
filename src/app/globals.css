@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #050506;
-  --bg-fold: #0E0C0A;
-  --bg-elevated: #14110E;
-  --gold-primary: #E5C39C;
-  --gold-bronze: #B8895A;
-  --starlight: #FFF8EE;
-  --text-primary: #F5F2ED;
-  --text-secondary: #9E9890;
-  --text-muted: #635E58;
-  --hairline: rgba(229, 195, 156, 0.14);
-  --hairline-active: rgba(229, 195, 156, 0.45);
+  --bg-canvas: #FFFFFF;
+  --bg-fold: #F7F6F4;
+  --bg-elevated: #FFF3EB;
+  --gold-primary: #DB5801;
+  --gold-bronze: #B84700;
+  --starlight: #9E3B00;
+  --text-primary: #0D0D0F;
+  --text-secondary: #4B4B53;
+  --text-muted: #767680;
+  --hairline: rgba(13, 13, 15, 0.10);
+  --hairline-active: rgba(219, 88, 1, 0.48);
 }
 
 html {
@@ -32,8 +32,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(229, 195, 156, 0.24);
-  color: var(--starlight);
+  background-color: rgba(219, 88, 1, 0.16);
+  color: var(--text-primary);
 }
 
 /* Main Hero Headings (48–64px, Bold geometric sans-serif) */
@@ -103,15 +103,18 @@ button,
   justify-content: center;
   gap: 0.5rem;
   padding: 0.875rem 1.75rem;
-  background: linear-gradient(135deg, #B8895A 0%, #E5C39C 55%, #FFF8EE 100%);
-  color: #050506;
-  border: 1px solid rgba(255, 248, 238, 0.35);
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #DB5801 0%, #EA6A15 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(219, 88, 1, 0.25);
+  box-shadow: 0 4px 14px rgba(219, 88, 1, 0.22);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease;
 }
 
 .btn-primary:hover {
   transform: translate3d(0, -1px, 0);
-  opacity: 0.94;
+  background: linear-gradient(135deg, #C24D00 0%, #DB5801 100%);
+  box-shadow: 0 6px 20px rgba(219, 88, 1, 0.30);
 }
 
 .btn-secondary {
@@ -120,9 +123,10 @@ button,
   justify-content: center;
   gap: 0.5rem;
   padding: 0.875rem 1.75rem;
-  background: transparent;
+  border-radius: 6px;
+  background: var(--bg-canvas);
   color: var(--text-primary);
-  border: 1px solid var(--hairline-active);
+  border: 1px solid rgba(13, 13, 15, 0.18);
   transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease;
 }
 

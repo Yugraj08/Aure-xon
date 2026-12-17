@@ -27,7 +27,7 @@ export function LiveClocks() {
 
   return (
     <div
-      className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E5C39C]/[0.14] hairline-y"
+      className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gold-primary/20 hairline-y"
       aria-label="Global operational hub clocks"
     >
       {GLOBAL_HUBS.map((hub, index) => (

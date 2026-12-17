@@ -90,7 +90,7 @@ export function QuoteForm() {
     const isFallback = submission.mode === 'fallback';
 
     return (
-      <div className="py-10 border-y border-[#E5C39C]/[0.35] space-y-6">
+      <div className="py-10 border-y border-gold-primary/35 space-y-6">
         <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-gold-primary">
           <span className="inline-flex h-6 w-6 items-center justify-center border border-gold-primary text-gold-primary">
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -110,7 +110,7 @@ export function QuoteForm() {
             : 'We have logged your capability selection and brief. A senior growth and systems architect will reply with your 72-hour scope roadmap.'}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#E5C39C]/[0.14] hairline-y">
+        <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gold-primary/20 hairline-y">
           <div className="py-5 sm:pr-6 space-y-1">
             <div className="text-[11px] uppercase tracking-[0.14em] text-taupe">Direct Email</div>
             <a
@@ -183,7 +183,7 @@ export function QuoteForm() {
           <span className="text-[12px] text-taupe">{selectedServices.length} selected</span>
         </div>
 
-        <div className="divide-y divide-[#E5C39C]/[0.14] hairline-y">
+        <div className="divide-y divide-gold-primary/20 hairline-y">
           {SERVICES.map((service) => {
             const isSelected = selectedServices.includes(service.slug);
             return (
@@ -194,8 +194,8 @@ export function QuoteForm() {
                 onClick={() => toggleService(service.slug)}
                 className={`w-full py-4 px-3 flex items-center justify-between gap-4 text-left transition-colors ${
                   isSelected
-                    ? 'bg-[#14110E] text-gold-starlight'
-                    : 'bg-transparent text-pearl hover:bg-[#0E0C0A]'
+                    ? 'bg-elevated text-gold-starlight'
+                    : 'bg-transparent text-pearl hover:bg-fold'
                 }`}
               >
                 <span className="flex items-baseline gap-4">
@@ -205,8 +205,8 @@ export function QuoteForm() {
                 <span
                   className={`h-5 w-5 border flex items-center justify-center transition-colors ${
                     isSelected
-                      ? 'border-gold-primary bg-gold-primary text-[#050506]'
-                      : 'border-[#E5C39C]/[0.28] text-transparent'
+                      ? 'border-gold-primary bg-gold-primary text-canvas'
+                      : 'border-gold-primary/30 text-transparent'
                   }`}
                   aria-hidden="true"
                 >
@@ -247,7 +247,7 @@ export function QuoteForm() {
                 if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
               }}
               placeholder="e.g. Aarav Patel"
-              className="w-full bg-transparent border-b border-[#E5C39C]/[0.25] focus:border-gold-primary py-3 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors"
+              className="w-full bg-transparent border-b border-gold-primary/25 focus:border-gold-primary py-3 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors"
             />
             {errors.fullName ? (
               <p role="alert" className="text-[12px] text-gold-primary">
@@ -272,7 +272,7 @@ export function QuoteForm() {
                 if (errors.workEmail) setErrors((prev) => ({ ...prev, workEmail: undefined }));
               }}
               placeholder="founder@company.com"
-              className="w-full bg-transparent border-b border-[#E5C39C]/[0.25] focus:border-gold-primary py-3 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors"
+              className="w-full bg-transparent border-b border-gold-primary/25 focus:border-gold-primary py-3 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors"
             />
             {errors.workEmail ? (
               <p role="alert" className="text-[12px] text-gold-primary">
@@ -297,7 +297,7 @@ export function QuoteForm() {
                 if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
               }}
               placeholder="+91 98250 00000"
-              className="w-full bg-transparent border-b border-[#E5C39C]/[0.25] focus:border-gold-primary py-3 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors"
+              className="w-full bg-transparent border-b border-gold-primary/25 focus:border-gold-primary py-3 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors"
             />
             {errors.phone ? (
               <p role="alert" className="text-[12px] text-gold-primary">
@@ -318,7 +318,7 @@ export function QuoteForm() {
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="Optional"
-              className="w-full bg-transparent border-b border-[#E5C39C]/[0.25] focus:border-gold-primary py-3 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors"
+              className="w-full bg-transparent border-b border-gold-primary/25 focus:border-gold-primary py-3 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors"
             />
           </div>
         </div>
@@ -346,7 +346,7 @@ export function QuoteForm() {
             if (errors.projectBrief) setErrors((prev) => ({ ...prev, projectBrief: undefined }));
           }}
           placeholder="Tell us about your current ad spend, website/store stack, WhatsApp follow-up volume, or spreadsheet/ERP bottlenecks..."
-          className="w-full bg-[#0E0C0A] border border-[#E5C39C]/[0.2] focus:border-gold-primary p-4 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors resize-y"
+          className="w-full bg-fold border border-gold-primary/25 focus:border-gold-primary p-4 text-[15px] text-pearl placeholder:text-taupe focus:outline-none transition-colors resize-y"
         />
         {errors.projectBrief ? (
           <p role="alert" className="text-[12px] text-gold-primary">

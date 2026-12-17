@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '@/data/navigation';
 
 export function AnnouncementBar() {
   return (
-    <div className="bg-[#0E0C0A] hairline-b">
+    <div className="bg-fold hairline-b">
       <div className="mx-auto max-w-7xl px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <div className="announcement-bar flex items-center gap-2.5 text-stone uppercase">
           <span

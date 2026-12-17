@@ -83,7 +83,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       <JsonLd data={breadcrumbSchema} />
 
       {/* Editorial Service Header */}
-      <section className="relative bg-[#050506] hairline-b overflow-hidden">
+      <section className="relative bg-canvas hairline-b overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(229,195,156,0.08),transparent_60%)]"
@@ -126,9 +126,9 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       </section>
 
       {/* Open Horizontal Outcome Metrics Strip */}
-      <section aria-label="Target operational benchmarks" className="bg-[#050506]">
+      <section aria-label="Target operational benchmarks" className="bg-canvas">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E5C39C]/[0.14] hairline-b">
+          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gold-primary/20 hairline-b">
             {service.outcomes.map((outcome, index) => (
               <div
                 key={outcome.label}
@@ -162,16 +162,16 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
           </p>
         </div>
 
-        <ScrollRevealGroup className="divide-y divide-[#E5C39C]/[0.14]">
+        <ScrollRevealGroup className="divide-y divide-gold-primary/20">
           {service.deliverables.map((item, idx) => (
             <div
               key={item.title}
               data-scroll-item
-              className="group relative py-8 px-2 sm:px-4 hover:bg-[#14110E] transition-colors duration-300"
+              className="group relative py-8 px-2 sm:px-4 hover:bg-elevated transition-colors duration-300"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 right-0 -bottom-px h-px bg-[#E5C39C]/[0.55] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"
+                className="pointer-events-none absolute left-0 right-0 -bottom-px h-px bg-gold-primary/55 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"
               />
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline">
                 <div className="lg:col-span-5 flex items-baseline gap-5">
@@ -202,7 +202,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
           <h2>From audit to live production in structured sprints.</h2>
         </div>
 
-        <ScrollRevealGroup className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E5C39C]/[0.14] hairline-b">
+        <ScrollRevealGroup className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gold-primary/20 hairline-b">
           {service.process.map((step) => (
             <div
               key={step.step}
@@ -245,12 +245,12 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary pb-4 hairline-b">
               Complementary Pillars Often Paired Together
             </div>
-            <div className="divide-y divide-[#E5C39C]/[0.14] hairline-b">
+            <div className="divide-y divide-gold-primary/20 hairline-b">
               {complementaryServices.map((comp) => (
                 <Link
                   key={comp.slug}
                   href={comp.href}
-                  className="group py-6 px-2 flex items-start justify-between gap-6 hover:bg-[#14110E] transition-colors"
+                  className="group py-6 px-2 flex items-start justify-between gap-6 hover:bg-elevated transition-colors"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-3">

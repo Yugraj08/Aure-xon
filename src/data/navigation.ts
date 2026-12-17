@@ -32,10 +32,10 @@ export const SITE_CONFIG: SiteConfig = {
   legalName: 'Aurexon Technologies',
   tagline: 'BUILD · INNOVATE · GROW',
   siteUrl: 'https://aurexon.tech',
-  email: 'hello@aurexon.tech',
+  email: 'info@aurexon.tech',
   whatsappDisplay: '+91 98250 00000',
   whatsappHref: 'https://wa.me/919825000000',
-  headquarters: 'Vadodara, Gujarat, India',
+  headquarters: '401, Shreeji, 4th Floor, Vasna Road, Vadodara - 391410',
   announcement: {
     text: 'Unified Growth, Web Engineering & Business Automation Under One Roof',
     ctaLabel: 'Get a quote',
@@ -84,6 +84,8 @@ export const SERVICE_NAV_LINKS: readonly NavLinkItem[] = [
 export const PRIMARY_NAV_LINKS: readonly NavLinkItem[] = [
   { label: 'Case Studies', href: '/case-studies' },
   { label: 'Insights', href: '/blog' },
+  { label: 'About', href: '/about' },
+  { label: 'Careers', href: '/careers' },
   { label: 'Get a quote', href: '/contact' },
 ];
 

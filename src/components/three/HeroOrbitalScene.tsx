@@ -110,7 +110,7 @@ export function HeroOrbitalScene() {
     rimLight.position.set(-3.5, -2.5, 2.8);
     scene.add(rimLight);
 
-    const bronzeBackLight = new THREE.PointLight(0xb8895a, 4.0, 12);
+    const bronzeBackLight = new THREE.PointLight(0xdb5801, 4.2, 12);
     bronzeBackLight.position.set(1.5, -1.8, -2.2);
     scene.add(bronzeBackLight);
 
@@ -132,9 +132,9 @@ export function HeroOrbitalScene() {
     disposables.geometries.push(coreGeometry);
 
     const obsidianMaterial = new THREE.MeshStandardMaterial({
-      color: 0x0b0a09,
-      roughness: 0.18,
-      metalness: 0.88,
+      color: 0x16161a,
+      roughness: 0.22,
+      metalness: 0.85,
     });
     disposables.materials.push(obsidianMaterial);
 
@@ -147,11 +147,11 @@ export function HeroOrbitalScene() {
     disposables.geometries.push(primaryTorusGeo);
 
     const goldMaterial = new THREE.MeshStandardMaterial({
-      color: 0xe5c39c,
-      emissive: 0xb8895a,
-      emissiveIntensity: 0.26,
-      metalness: 0.92,
-      roughness: 0.22,
+      color: 0xdb5801,
+      emissive: 0xb84700,
+      emissiveIntensity: 0.34,
+      metalness: 0.78,
+      roughness: 0.24,
     });
     disposables.materials.push(goldMaterial);
 
@@ -164,13 +164,13 @@ export function HeroOrbitalScene() {
     disposables.geometries.push(hairlineTorusGeo);
 
     const hairlineMaterial = new THREE.MeshStandardMaterial({
-      color: 0xb8895a,
-      emissive: 0xb8895a,
-      emissiveIntensity: 0.16,
-      metalness: 0.85,
+      color: 0xea6a15,
+      emissive: 0xdb5801,
+      emissiveIntensity: 0.2,
+      metalness: 0.75,
       roughness: 0.3,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.45,
     });
     disposables.materials.push(hairlineMaterial);
 
@@ -184,7 +184,7 @@ export function HeroOrbitalScene() {
     starPivot.rotation.set(0.45, -0.28, 0.48);
     orbitalGroup.add(starPivot);
 
-    const starLight = new THREE.PointLight(0xfff8ee, 3.8, 7.5);
+    const starLight = new THREE.PointLight(0xff8a3d, 3.8, 7.5);
     starLight.position.set(1.75 * 1.18, 0, 0);
     starPivot.add(starLight);
 
@@ -193,7 +193,7 @@ export function HeroOrbitalScene() {
       disposables.textures.push(starTexture);
       const spriteMat = new THREE.SpriteMaterial({
         map: starTexture,
-        color: 0xfff8ee,
+        color: 0xff8a3d,
         transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
@@ -222,10 +222,10 @@ export function HeroOrbitalScene() {
     disposables.geometries.push(particlesGeo);
 
     const particlesMat = new THREE.PointsMaterial({
-      color: 0xe5c39c,
-      size: 0.015,
+      color: 0xdb5801,
+      size: 0.016,
       transparent: true,
-      opacity: 0.58,
+      opacity: 0.48,
       depthWrite: false,
     });
     disposables.materials.push(particlesMat);

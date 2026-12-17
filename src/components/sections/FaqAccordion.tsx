@@ -3,7 +3,8 @@
 import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Plus, Minus } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Plus } from 'lucide-react';
 import type { ServiceFaqItem } from '@/data/services';
 import { useGsapContext } from '@/hooks/useGsapContext';
 
@@ -42,10 +43,9 @@ export function FaqAccordion({
 
   const handleToggle = (index: number) => {
     setOpenIndex((prev) => (prev === index ? null : index));
-    // Refresh ScrollTrigger coordinates after CSS grid-row height transition settles
     window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 320);
+    }, 340);
   };
 
   return (
@@ -63,7 +63,7 @@ export function FaqAccordion({
               <div
                 key={item.question}
                 data-faq-row
-                className="border-b border-[#E5C39C]/[0.14] transition-colors"
+                className="border-b border-gold-primary/20 transition-colors"
               >
                 <button
                   type="button"
@@ -74,20 +74,29 @@ export function FaqAccordion({
                   <span className="font-display text-[17px] font-semibold text-pearl group-hover:text-gold-starlight transition-colors">
                     {item.question}
                   </span>
-                  <span className="mt-1 shrink-0 text-gold-primary" aria-hidden="true">
-                    {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                  </span>
+                  <motion.span
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 28 }}
+                    className="mt-1 shrink-0 text-gold-primary"
+                    aria-hidden="true"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </motion.span>
                 </button>
 
-                <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="pb-6 pr-8">{item.answer}</p>
-                  </div>
-                </div>
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="pb-6 pr-8">{item.answer}</p>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
               </div>
             );
           })}

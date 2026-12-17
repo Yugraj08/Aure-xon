@@ -1,4 +1,4 @@
-import { ServicePageTemplate } from '@/components/sections/ServicePageTemplate';
+import { ServicePageTemplate } from '@/features/services/ServicePageTemplate';
 import { getServiceBySlug } from '@/data/services';
 import { buildServiceMetadata } from '@/lib/serviceMetadata';
 

@@ -73,7 +73,7 @@ export function KpiLedger() {
     <section
       ref={sectionRef}
       aria-label="Engineering and performance standards"
-      className="bg-[#050506]"
+      className="bg-canvas"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 hairline-b">
@@ -88,7 +88,7 @@ export function KpiLedger() {
                   data-kpi-hairline
                   className={`hidden ${
                     idx === 1 ? 'lg:block' : 'sm:block'
-                  } absolute right-0 top-0 bottom-0 w-px bg-[#E5C39C]/[0.14] will-change-transform`}
+                  } absolute right-0 top-0 bottom-0 w-px bg-gold-primary/20 will-change-transform`}
                 />
               ) : null}
               <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-taupe">

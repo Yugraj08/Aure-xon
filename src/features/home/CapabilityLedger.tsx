@@ -50,12 +50,12 @@ export function CapabilityLedger() {
             key={service.slug}
             href={service.href}
             data-capability-row
-            className="group relative block border-b border-[#E5C39C]/[0.14] hover:bg-[#14110E] focus-visible:bg-[#14110E] focus:outline-none transition-colors duration-300"
+            className="group relative block border-b border-gold-primary/20 hover:bg-elevated focus-visible:bg-elevated focus:outline-none transition-colors duration-300"
           >
             {/* Smooth 1px champagne-gold bottom hairline sweep on hover/focus */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 right-0 -bottom-px h-px bg-[#E5C39C]/[0.65] scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 origin-left transition-transform duration-500 ease-out"
+              className="pointer-events-none absolute left-0 right-0 -bottom-px h-px bg-gold-primary/65 scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 origin-left transition-transform duration-500 ease-out"
             />
             <div className="py-7 px-2 sm:px-4">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-baseline gap-4 lg:gap-8">

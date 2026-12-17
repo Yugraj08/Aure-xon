@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
-import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { JsonLd } from '@/components/ui/JsonLd';
+import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import { SITE_CONFIG } from '@/data/navigation';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -31,8 +31,9 @@ export const metadata: Metadata = {
   description:
     'Aurexon Technologies unifies Meta & Google performance marketing, custom websites, WhatsApp Business API bots, ERP management, and live KPI dashboards.',
   icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
+    icon: '/icon.png',
+    shortcut: '/icon.png',
+    apple: '/icon.png',
   },
   openGraph: {
     type: 'website',
@@ -74,8 +75,10 @@ const ORGANIZATION_SCHEMA: Record<string, unknown> = {
   slogan: SITE_CONFIG.tagline,
   address: {
     '@type': 'PostalAddress',
+    streetAddress: '401, Shreeji, 4th Floor, Vasna Road',
     addressLocality: 'Vadodara',
     addressRegion: 'Gujarat',
+    postalCode: '391410',
     addressCountry: 'IN',
   },
   areaServed: ['IN', 'AE', 'GB', 'US'],
@@ -103,7 +106,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-canvas text-pearl antialiased">
         <JsonLd data={ORGANIZATION_SCHEMA} />
         <SmoothScrollProvider>
-          <AnnouncementBar />
+          <ScrollProgress />
           <Header />
           <main id="main-content" className="flex-1">
             {children}
