@@ -12,7 +12,7 @@ interface BlogArticleViewProps {
 export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps) {
   return (
     <article className="bg-canvas">
-      <header className="mx-auto max-w-4xl px-6 pt-28 pb-12 hairline-b space-y-8">
+      <header className="mx-auto max-w-4xl px-6 pt-24 pb-8 hairline-b space-y-5">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-taupe">
           <Link href="/" className="hover:text-pearl transition-colors">
             Home
@@ -32,7 +32,7 @@ export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps)
             <span className="text-taupe">· {post.readTime}</span>
           </div>
 
-          <h1>{post.title}</h1>
+          <h1 className="!text-[clamp(30px,3.4vw,42px)]">{post.title}</h1>
 
           <p className="text-pearl/85">{post.excerpt}</p>
         </div>

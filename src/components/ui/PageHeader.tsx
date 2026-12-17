@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 interface PageHeaderProps {
-  eyebrow: ReactNode;
+  eyebrow?: ReactNode;
   title: string;
   description: string;
   actions?: ReactNode;
@@ -11,7 +11,6 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({
-  eyebrow,
   title,
   description,
   actions,
@@ -21,16 +20,13 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <section className={`relative bg-canvas hairline-b overflow-hidden ${className}`.trim()}>
-      <div className="mx-auto max-w-7xl px-6 pt-28 pb-20 md:pt-32 md:pb-24 space-y-6">
-        <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">
-          {eyebrow}
-        </div>
-        <h1 className={maxWidthClass}>{title}</h1>
-        <p className="max-w-2xl text-[16px] text-pearl/85 leading-relaxed">
+      <div className="mx-auto max-w-7xl px-6 pt-24 pb-10 md:pt-28 md:pb-12 space-y-3.5">
+        {meta ? <div>{meta}</div> : null}
+        <h1 className={`${maxWidthClass} !text-[clamp(32px,3.6vw,44px)]`}>{title}</h1>
+        <p className="max-w-2xl text-[15px] text-stone leading-relaxed">
           {description}
         </p>
-        {meta ? <div>{meta}</div> : null}
-        {actions ? <div className="flex flex-wrap items-center gap-4 pt-2">{actions}</div> : null}
+        {actions ? <div className="flex flex-wrap items-center gap-3 pt-2">{actions}</div> : null}
       </div>
     </section>
   );

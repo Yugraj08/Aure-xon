@@ -82,13 +82,9 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumbSchema} />
 
-      {/* Editorial Service Header */}
+      {/* Compact Editorial Service Header */}
       <section className="relative bg-canvas hairline-b overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(229,195,156,0.08),transparent_60%)]"
-        />
-        <div className="relative mx-auto max-w-7xl px-6 pt-14 pb-20 space-y-10">
+        <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-10 md:pt-28 md:pb-12 space-y-4">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-taupe">
             <Link href="/" className="hover:text-pearl transition-colors">
               Home
@@ -101,17 +97,12 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             <span className="text-gold-primary">{service.name}</span>
           </nav>
 
-          <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gold-primary">
-              <span className="h-[1px] w-8 bg-gold-primary/60" aria-hidden="true" />
-              <span>{service.eyebrow}</span>
-            </div>
+          <div className="max-w-3xl space-y-3.5">
+            <h1 className="!text-[clamp(32px,3.6vw,44px)]">{service.headline}</h1>
 
-            <h1>{service.headline}</h1>
+            <p className="max-w-2xl text-[15px] text-stone leading-relaxed">{service.summary}</p>
 
-            <p className="max-w-2xl text-pearl/85">{service.summary}</p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <Link href={`/contact?service=${service.slug}`} className="btn-primary">
                 <span>Get a quote</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
