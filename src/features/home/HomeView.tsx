@@ -9,13 +9,12 @@ export function HomeView() {
       <HeroSection />
       <CapabilityLedger />
 
-      <div className="hairline-t">
-        <FaqAccordion
-          eyebrow="Decision Clarity"
-          heading="Common questions before consolidating your growth & operations stack."
-          items={HOME_FAQS}
-        />
-      </div>
+      <FaqAccordion
+        eyebrow="Decision Clarity"
+        heading="Common questions before consolidating your growth & operations stack."
+        items={HOME_FAQS}
+        variant="editorial"
+      />
     </>
   );
 }
