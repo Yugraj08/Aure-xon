@@ -76,8 +76,8 @@ export function FaqAccordion({
       aria-label="Frequently Asked Questions"
       className={
         isEditorial
-          ? 'w-full bg-[#E3E4DB] text-[#111111] border-b border-[#111111]/[0.12]'
-          : 'mx-auto max-w-7xl px-6 py-20'
+          ? 'scroll-mt-24 w-full bg-[#E3E4DB] text-[#111111] border-b border-[#111111]/[0.12]'
+          : 'scroll-mt-24 mx-auto max-w-7xl px-6 py-20'
       }
     >
       {includeSchema ? <JsonLd data={faqSchema} /> : null}
