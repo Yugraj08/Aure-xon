@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #FFFFFF;
-  --bg-fold: #F7F6F4;
-  --bg-elevated: #FFF3EB;
+  --bg-canvas: #F3F3EC;
+  --bg-fold: #EAEAE0;
+  --bg-elevated: #FBF4EC;
   --gold-primary: #DB5801;
   --gold-bronze: #B84700;
   --starlight: #9E3B00;
-  --text-primary: #0D0D0F;
-  --text-secondary: #4B4B53;
-  --text-muted: #767680;
-  --hairline: rgba(13, 13, 15, 0.10);
+  --text-primary: #111111;
+  --text-secondary: #454840;
+  --text-muted: #6E7167;
+  --hairline: rgba(17, 17, 17, 0.10);
   --hairline-active: rgba(219, 88, 1, 0.48);
 }
 

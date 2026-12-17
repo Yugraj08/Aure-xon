@@ -188,13 +188,20 @@ export function QuoteForm() {
       {/* Step 1: Multi-Select Service Ledger */}
       <div className="space-y-4">
         <div className="flex items-baseline justify-between gap-4">
-          <label className="text-[11px] uppercase tracking-[0.18em] text-gold-primary">
+          <span
+            id="capabilities-group-label"
+            className="text-[11px] uppercase tracking-[0.18em] text-gold-primary"
+          >
             01 · Select Capabilities to Scope *
-          </label>
+          </span>
           <span className="text-[12px] text-taupe">{selectedServices.length} selected</span>
         </div>
 
-        <div className="divide-y divide-gold-primary/20 hairline-y">
+        <div
+          role="group"
+          aria-labelledby="capabilities-group-label"
+          className="divide-y divide-gold-primary/20 hairline-y"
+        >
           {SERVICES.map((service) => {
             const isSelected = selectedServices.includes(service.slug);
             return (

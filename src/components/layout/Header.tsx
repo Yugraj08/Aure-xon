@@ -55,6 +55,23 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    setServicesOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!servicesOpen && !mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setServicesOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [servicesOpen, mobileOpen]);
+
   const isServicesActive = pathname?.startsWith('/services');
   const isElevated = scrolled || mobileOpen;
 
@@ -149,7 +166,6 @@ export function Header() {
                         <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#DB5801]">
                           Engineering &amp; Growth Stack
                         </span>
-                        <span className="font-mono text-[10.5px] text-[#767680]">01 — 07</span>
                       </div>
 
                       <ul className="space-y-0.5">
@@ -193,23 +209,14 @@ export function Header() {
                                   </span>
 
                                   <div className="min-w-0">
-                                    <div className="flex items-center gap-2">
-                                      <span
-                                        className={`font-mono text-[10px] ${
-                                          isPreviewed ? 'text-[#DB5801]' : 'text-[#767680]'
-                                        }`}
-                                      >
-                                        {service.index}
-                                      </span>
-                                      <span
-                                        className={`text-[13px] font-semibold truncate transition-colors ${
-                                          isPreviewed || active
-                                            ? 'text-[#111111]'
-                                            : 'text-[#2C2C32]'
-                                        }`}
-                                      >
-                                        {service.name}
-                                      </span>
+                                    <div
+                                      className={`text-[13px] font-semibold truncate transition-colors ${
+                                        isPreviewed || active
+                                          ? 'text-[#111111]'
+                                          : 'text-[#2C2C32]'
+                                      }`}
+                                    >
+                                      {service.name}
                                     </div>
                                     <p className="!text-[11.5px] !leading-tight text-[#666960] truncate mt-0.5">
                                       {service.shortTitle} · {service.outcomes[0]?.label}:{' '}

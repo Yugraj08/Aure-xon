@@ -30,7 +30,7 @@ const DARK_THEME: CardTheme = {
   surface: 'bg-[#111111]',
   border: 'border-white/10',
   titleColor: 'text-[#F4F4EE]',
-  bodyColor: 'text-[#F4F4EE]/75',
+  bodyColor: 'text-[#F4F4EE]/80',
   accentColor: 'text-[#CC6B32]',
   pinColor: 'bg-[#CC6B32]',
   linkColor: 'text-[#F4F4EE] hover:text-[#CC6B32]',
@@ -38,9 +38,9 @@ const DARK_THEME: CardTheme = {
 
 const LIGHT_THEME: CardTheme = {
   surface: 'bg-[#F4F4EE]',
-  border: 'border-[#111111]/12',
+  border: 'border-[#111111]/[0.12]',
   titleColor: 'text-[#111111]',
-  bodyColor: 'text-[#111111]/72',
+  bodyColor: 'text-[#111111]/75',
   accentColor: 'text-[#CC6B32]',
   pinColor: 'bg-[#111111]',
   linkColor: 'text-[#111111] hover:text-[#CC6B32]',
@@ -48,19 +48,19 @@ const LIGHT_THEME: CardTheme = {
 
 const ORANGE_THEME: CardTheme = {
   surface: 'bg-[#CC6B32]',
-  border: 'border-[#111111]/12',
-  titleColor: 'text-[#F4F4EE]',
-  bodyColor: 'text-[#F4F4EE]/88',
+  border: 'border-[#111111]/[0.12]',
+  titleColor: 'text-white',
+  bodyColor: 'text-white/95',
   accentColor: 'text-[#111111]',
   pinColor: 'bg-[#111111]',
-  linkColor: 'text-[#F4F4EE] hover:text-[#111111]',
+  linkColor: 'text-white hover:text-[#111111]',
 };
 
 const SAGE_THEME: CardTheme = {
   surface: 'bg-[#D6D8CD]',
-  border: 'border-[#111111]/12',
+  border: 'border-[#111111]/[0.12]',
   titleColor: 'text-[#111111]',
-  bodyColor: 'text-[#111111]/75',
+  bodyColor: 'text-[#111111]/80',
   accentColor: 'text-[#CC6B32]',
   pinColor: 'bg-[#111111]',
   linkColor: 'text-[#111111] hover:text-[#CC6B32]',
@@ -508,7 +508,7 @@ export function CapabilityLedger() {
       ref={sectionRef}
       id="capabilities"
       aria-label="What We Do — Seven Capabilities"
-      className="relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/12 py-8 sm:py-10 lg:py-12 overflow-hidden"
+      className="relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/[0.12] py-8 sm:py-10 lg:py-12 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-6 space-y-5 lg:space-y-6">
         {/* Swiss Editorial Section Header */}
@@ -527,7 +527,7 @@ export function CapabilityLedger() {
             </h2>
           </div>
 
-          <p className="max-w-xl text-[14px] sm:text-[15px] text-[#111111]/72">
+          <p className="max-w-xl text-[14px] sm:text-[15px] text-[#111111]/75">
             Seven specialized engineering, automation, and growth disciplines—click any board to
             bring it forward or explore its full roadmap.
           </p>
