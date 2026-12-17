@@ -57,7 +57,7 @@ export function FaqAccordion({
       ref={sectionRef}
       className={
         isEditorial
-          ? 'w-full bg-[#E3E4DB] text-[#111111] border-b border-[#111111]/12'
+          ? 'w-full bg-[#E3E4DB] text-[#111111] border-b border-[#111111]/[0.12]'
           : 'mx-auto max-w-7xl px-6 py-20'
       }
     >
@@ -76,7 +76,7 @@ export function FaqAccordion({
 
           <div
             className={`lg:col-span-8 ${
-              isEditorial ? 'border-t border-[#111111]/12' : 'hairline-t'
+              isEditorial ? 'border-t border-[#111111]/[0.12]' : 'hairline-t'
             }`}
           >
             {items.map((item, index) => {
@@ -89,7 +89,7 @@ export function FaqAccordion({
                     isEditorial
                       ? isOpen
                         ? 'border-[#CC6B32]/40 bg-[#111111]/[0.03] px-3 sm:px-4'
-                        : 'border-[#111111]/12 hover:bg-[#111111]/[0.025] px-3 sm:px-4'
+                        : 'border-[#111111]/[0.12] hover:bg-[#111111]/[0.025] px-3 sm:px-4'
                       : 'border-gold-primary/20'
                   }`}
                 >

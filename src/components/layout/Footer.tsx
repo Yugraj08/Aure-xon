@@ -49,7 +49,7 @@ const COMPANY_LINKS: readonly NavLinkItem[] = [
 
 export function Footer() {
   return (
-    <footer className="bg-fold/70 border-t border-black/[0.08] mt-16">
+    <footer className="bg-fold border-t border-black/[0.08]">
       <div className="mx-auto max-w-7xl px-6 py-14 space-y-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Brand Summary & Clean Architectural Contact Rows */}
