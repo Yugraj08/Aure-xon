@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ArrowUpRight } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { COMPANY_PRINCIPLES } from '@/data/company';
-import { SITE_CONFIG } from '@/data/navigation';
 import { useGsapContext } from '@/hooks/useGsapContext';
 
 const SERIF_STYLE = {
@@ -16,19 +15,16 @@ const SERIF_STYLE = {
 
 const PHILOSOPHY_PILLARS = [
   {
-    index: '01',
     word: 'BUILD.',
     meaning:
       'Durable technical foundations first—pre-rendered Next.js storefronts, clean schemas, and custom ERP cores engineered for sub-2-second speed.',
   },
   {
-    index: '02',
     word: 'INNOVATE.',
     meaning:
       'Eliminate manual bottlenecks with official WhatsApp Business API automation, server-side CAPI attribution, and real-time executive KPI telemetry.',
   },
   {
-    index: '03',
     word: 'GROW.',
     meaning:
       'Compound measurable contribution margin through hook-tested creatives, full-funnel Meta & Google acquisition, and zero-silo accountability.',
@@ -37,31 +33,26 @@ const PHILOSOPHY_PILLARS = [
 
 const WORK_STEPS = [
   {
-    index: '01',
     title: 'Discover',
     detail:
       'Audit historical ad spend, pixel loss, website speed, WhatsApp handling, and spreadsheet bottlenecks within 72 hours.',
   },
   {
-    index: '02',
     title: 'Strategise',
     detail:
       'Map one connected architecture linking customer acquisition, conversion pages, conversational routing, and ERP data models.',
   },
   {
-    index: '03',
     title: 'Engineer',
     detail:
       'Build in strict TypeScript sprints—crafting custom web platforms, official WhatsApp API flows, and tailored ERP/BI modules.',
   },
   {
-    index: '04',
     title: 'Deploy',
     detail:
       'Launch into production with server-side CAPI verification, Core Web Vitals checks, role-based access control, and staff onboarding.',
   },
   {
-    index: '05',
     title: 'Evolve',
     detail:
       'Iterate weekly on live dashboard telemetry—scaling winning creative hooks, funnel conversion rates, and operational automation.',
@@ -75,7 +66,6 @@ interface AboutViewProps {
 export function AboutView({ serifClassName }: AboutViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const processLineRef = useRef<HTMLSpanElement>(null);
-  const closingCtaRef = useRef<HTMLDivElement>(null);
 
   useGsapContext(containerRef, () => {
     const scope = containerRef.current;
@@ -172,38 +162,6 @@ export function AboutView({ serifClassName }: AboutViewProps) {
     }
   }, []);
 
-  // Magnetic attraction on closing circular CTA
-  useEffect(() => {
-    const el = closingCtaRef.current;
-    if (!el) return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-    if (prefersReducedMotion || !isFinePointer) return;
-
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.45, ease: 'power3.out' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.45, ease: 'power3.out' });
-
-    const onMove = (event: PointerEvent) => {
-      const rect = el.getBoundingClientRect();
-      xTo((event.clientX - (rect.left + rect.width / 2)) * 0.3);
-      yTo((event.clientY - (rect.top + rect.height / 2)) * 0.3);
-    };
-
-    const onLeave = () => {
-      xTo(0);
-      yTo(0);
-    };
-
-    el.addEventListener('pointermove', onMove, { passive: true });
-    el.addEventListener('pointerleave', onLeave);
-
-    return () => {
-      el.removeEventListener('pointermove', onMove);
-      el.removeEventListener('pointerleave', onLeave);
-    };
-  }, []);
-
   return (
     <div ref={containerRef} className={`${serifClassName} bg-[#E3E4DB] text-[#111111]`}>
       {/* 1. Compact Case-Studies-Aligned Intro */}
@@ -220,41 +178,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
         }
       />
 
-      {/* 2. Who We Are & Our Story */}
-      <section aria-label="Who we are and our story" className="bg-[#F4F4EE] border-b border-[#111111]/12 py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div data-about-reveal className="lg:col-span-7">
-              <h2
-                style={SERIF_STYLE}
-                className="font-normal text-[clamp(2.5rem,5.8vw,5rem)] leading-[0.95] tracking-[-0.025em] !text-[#111111]"
-              >
-                One unified partner replacing disconnected agencies with{' '}
-                <span className="italic text-[#CC6B32]">engineered systems.</span>
-              </h2>
-            </div>
-
-            <div data-about-reveal className="lg:col-start-9 lg:col-span-4 space-y-5 lg:pt-3">
-              <p className="text-[15px] leading-relaxed !text-[#111111]/80">
-                Most growing businesses hire one vendor for paid ads, another for their website,
-                and spreadsheets to hold daily operations together. Leads fall through the cracks,
-                page speed slows down campaigns, and founders lack live financial visibility.
-              </p>
-              <p className="text-[15px] leading-relaxed !text-[#111111]/80">
-                From our headquarters in Vadodara, Aurexon Technologies bridges growth and
-                software—uniting Meta &amp; Google acquisition, high-speed web products, official
-                WhatsApp Business API bots, custom ERPs, and live KPI dashboards under one
-                product-driven engineering roof.
-              </p>
-              <div className="pt-2 border-t border-[#111111]/12 text-[11px] font-mono uppercase tracking-[0.16em] text-[#111111]/60">
-                {SITE_CONFIG.headquarters}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Mission & Vision — Modular Artistic Panels */}
+      {/* 2. Mission & Vision — Modular Artistic Panels */}
       <section aria-label="Mission and Vision" className="bg-[#E3E4DB] py-24 sm:py-32 border-b border-[#111111]/12">
         <div className="mx-auto max-w-7xl px-6 space-y-12">
           <div data-about-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -401,9 +325,9 @@ export function AboutView({ serifClassName }: AboutViewProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 border-t border-[#111111]/12">
             {COMPANY_PRINCIPLES.map((item, idx) => (
               <article
-                key={item.index}
+                key={item.title}
                 data-about-reveal
-                className={`py-10 sm:py-12 border-b border-[#111111]/12 space-y-4 ${
+                className={`py-10 sm:py-12 border-b border-[#111111]/12 space-y-3 ${
                   idx % 2 === 0 ? 'md:pr-10 md:border-r md:border-[#111111]/12' : 'md:pl-10'
                 }`}
               >
@@ -460,8 +384,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
               {WORK_STEPS.map((step) => (
-                <div key={step.index} data-work-step className="space-y-3">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#CC6B32]" aria-hidden="true" />
+                <div key={step.title} data-work-step className="space-y-3">
                   <h3
                     style={SERIF_STYLE}
                     className="font-normal text-[30px] leading-none text-[#111111]"
@@ -471,51 +394,6 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                   <p className="text-[14px] leading-relaxed !text-[#111111]/75">{step.detail}</p>
                 </div>
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Closing Editorial CTA */}
-      <section aria-label="Start a conversation" className="bg-[#E3E4DB] py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div data-about-reveal className="lg:col-span-8 space-y-5">
-              <h2
-                style={SERIF_STYLE}
-                className="font-normal text-[clamp(2.8rem,7vw,6.25rem)] leading-[0.9] tracking-[-0.03em] !text-[#111111]"
-              >
-                Let&apos;s build something{' '}
-                <span className="italic text-[#CC6B32]">meaningful.</span>
-              </h2>
-              <p className="max-w-xl text-[15px] !text-[#111111]/78">
-                Share your acquisition, website, WhatsApp automation, or ERP goals—we will return a
-                scoped technical &amp; growth blueprint within 72 hours.
-              </p>
-            </div>
-
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-5">
-              <div ref={closingCtaRef} className="inline-flex will-change-transform">
-                <Link
-                  href="/contact"
-                  className="group flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full bg-[#111111] text-[#F4F4EE] transition-colors duration-300 hover:bg-[#CC6B32] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CC6B32]"
-                >
-                  <span className="inline-flex flex-col items-center text-center text-[12px] font-medium uppercase tracking-[0.08em]">
-                    <span>Get a</span>
-                    <span className="inline-flex items-center gap-0.5">
-                      <span>Quote</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                  </span>
-                </Link>
-              </div>
-
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="text-[13px] font-mono text-[#111111]/75 hover:text-[#CC6B32] border-b border-[#111111]/25 pb-0.5 transition-colors"
-              >
-                {SITE_CONFIG.email}
-              </a>
             </div>
           </div>
         </div>
