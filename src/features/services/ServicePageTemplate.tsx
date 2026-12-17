@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { SITE_CONFIG } from '@/data/navigation';
 import { getServiceBySlug, HOME_CASE_PREVIEWS, type ServiceDefinition } from '@/data/services';
@@ -85,17 +86,13 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       {/* Compact Editorial Service Header */}
       <section className="relative bg-canvas hairline-b overflow-hidden">
         <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-10 md:pt-28 md:pb-12 space-y-4">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-taupe">
-            <Link href="/" className="hover:text-pearl transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/#capabilities" className="hover:text-pearl transition-colors">
-              Capabilities
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-gold-primary">{service.name}</span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Capabilities', href: '/#capabilities' },
+              { label: service.name },
+            ]}
+          />
 
           <div className="max-w-3xl space-y-3.5">
             <h1 className="!text-[clamp(32px,3.6vw,44px)]">{service.headline}</h1>

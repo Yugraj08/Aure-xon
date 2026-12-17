@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { BLOG_POSTS } from '@/data/blogPosts';
@@ -19,13 +20,12 @@ export function BlogListView() {
         title="Engineering & growth playbooks without agency fluff."
         description="Technical buyer guides written for founders, marketing leaders, and operations teams building durable revenue and ERP systems."
         meta={
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-taupe">
-            <Link href="/" className="hover:text-pearl transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-gold-primary">Insights</span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Insights' },
+            ]}
+          />
         }
       />
 

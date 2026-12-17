@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SectionHeader } from '@/components/ui/SectionHeader';
@@ -18,13 +18,12 @@ export function AboutView() {
         title="One engineering & growth partner built to eliminate agency silos."
         description="Aurexon Technologies unifies performance marketing, high-speed web engineering, official WhatsApp Business API automation, custom ERPs, and executive KPI dashboards into a single accountable revenue system."
         meta={
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-taupe">
-            <Link href="/" className="hover:text-pearl transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-gold-primary">About Us</span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'About Us' },
+            ]}
+          />
         }
       />
 

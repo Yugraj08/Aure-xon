@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { ProductCard, type ProductItem } from '@/features/products/ProductCard';
@@ -41,13 +41,12 @@ export function ProductsView() {
         title="Our Products"
         description="Purpose-built software tools, automation modules, and operational systems crafted from our real-world engineering work—preparing for public release."
         meta={
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-taupe">
-            <Link href="/" className="hover:text-pearl transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-gold-primary">Products</span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Products' },
+            ]}
+          />
         }
       />
 

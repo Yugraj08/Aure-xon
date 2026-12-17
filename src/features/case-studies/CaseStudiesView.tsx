@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SectionHeader } from '@/components/ui/SectionHeader';
@@ -20,13 +21,12 @@ export function CaseStudiesView() {
         title="From fragmented tools to measurable revenue and ERP velocity."
         description="Every blueprint follows a strict architectural sequence: isolate the commercial bottleneck, deploy connected acquisition and automation infrastructure, and verify results in live metrics."
         meta={
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-taupe">
-            <Link href="/" className="hover:text-pearl transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-gold-primary">Case Studies</span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Case Studies' },
+            ]}
+          />
         }
       />
 

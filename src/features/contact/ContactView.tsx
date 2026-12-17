@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SITE_CONFIG } from '@/data/navigation';
 import { QuoteForm } from '@/features/contact/QuoteForm';
@@ -25,13 +25,12 @@ export function ContactView() {
         title="Scope your unified growth, web & automation build."
         description="Select one or multiple capabilities below. We audit your current acquisition funnel, site speed, and operational workflow—and return an actionable quote within 72 hours."
         meta={
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-taupe">
-            <Link href="/" className="hover:text-pearl transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-gold-primary">Get a quote</span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Get a quote' },
+            ]}
+          />
         }
       />
 

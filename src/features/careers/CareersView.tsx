@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -21,13 +21,12 @@ export function CareersView() {
         title="Build systems that turn ad spend and operations into measurable scale."
         description="We are a lean, high-ownership team of engineers, performance marketers, automation builders, and creative strategists. No bloat layers—direct collaboration and shipped impact."
         meta={
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-taupe">
-            <Link href="/" className="hover:text-pearl transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-gold-primary">Careers</span>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Careers' },
+            ]}
+          />
         }
         actions={
           <Button href="#open-roles" variant="primary">

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import type { BlogPost } from '@/data/blogPosts';
 import type { ServiceDefinition } from '@/data/services';
@@ -13,17 +14,13 @@ export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps)
   return (
     <article className="bg-canvas">
       <header className="mx-auto max-w-4xl px-6 pt-24 pb-8 hairline-b space-y-5">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-taupe">
-          <Link href="/" className="hover:text-pearl transition-colors">
-            Home
-          </Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/blog" className="hover:text-pearl transition-colors">
-            Insights
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-gold-primary">{post.category}</span>
-        </nav>
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Insights', href: '/blog' },
+            { label: post.category },
+          ]}
+        />
 
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-gold-primary">
