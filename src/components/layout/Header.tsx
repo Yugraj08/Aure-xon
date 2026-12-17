@@ -7,7 +7,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { Button } from '@/components/ui/Button';
-import { PRIMARY_NAV_LINKS, SERVICE_NAV_LINKS } from '@/data/navigation';
+import { PRIMARY_NAV_LINKS, SERVICE_NAV_LINKS, type NavLinkItem } from '@/data/navigation';
+
+const HEADER_PRIMARY_LINKS: readonly NavLinkItem[] = [
+  { label: 'Products', href: '/products' },
+  ...PRIMARY_NAV_LINKS,
+];
 
 export function Header() {
   const pathname = usePathname();
@@ -32,7 +37,7 @@ export function Header() {
   const activeRouteHref =
     isServicesActive
       ? '/services'
-      : PRIMARY_NAV_LINKS.find(
+      : HEADER_PRIMARY_LINKS.find(
           (l) =>
             l.href !== '/contact' &&
             (pathname === l.href || pathname === `${l.href}/` || pathname?.startsWith(`${l.href}/`))
@@ -182,7 +187,7 @@ export function Header() {
             </AnimatePresence>
           </div>
 
-          {PRIMARY_NAV_LINKS.filter((link) => link.href !== '/contact').map((link) => {
+          {HEADER_PRIMARY_LINKS.filter((link) => link.href !== '/contact').map((link) => {
             const isSelected = pillTarget === link.href;
             return (
               <Link
@@ -265,17 +270,25 @@ export function Header() {
               </div>
 
               <div className="flex flex-col divide-y divide-black/[0.06] border-t border-black/[0.08]">
-                {PRIMARY_NAV_LINKS.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="py-3 text-[14px] font-medium text-pearl hover:text-gold-primary flex items-center justify-between transition-colors"
-                  >
-                    <span>{link.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-gold-primary" aria-hidden="true" />
-                  </Link>
-                ))}
+                {HEADER_PRIMARY_LINKS.map((link) => {
+                  const active =
+                    pathname === link.href ||
+                    pathname === `${link.href}/` ||
+                    (link.href !== '/' && pathname?.startsWith(`${link.href}/`));
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`py-3 text-[14px] font-medium flex items-center justify-between transition-colors ${
+                        active ? 'text-gold-primary' : 'text-pearl hover:text-gold-primary'
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-gold-primary" aria-hidden="true" />
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </motion.div>
