@@ -63,6 +63,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: 'EeqLucmNQdvThq4E716fBg644uGDXwR8Jus9My2NNcQ',
+  },
 };
 
 const ORGANIZATION_SCHEMA: Record<string, unknown> = {
@@ -70,7 +73,7 @@ const ORGANIZATION_SCHEMA: Record<string, unknown> = {
   '@type': 'Organization',
   name: SITE_CONFIG.brandName,
   url: SITE_CONFIG.siteUrl,
-  logo: `${SITE_CONFIG.siteUrl}/favicon.svg`,
+  logo: `${SITE_CONFIG.siteUrl}/icon.png`,
   email: SITE_CONFIG.email,
   slogan: SITE_CONFIG.tagline,
   address: {
