@@ -2,8 +2,9 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { SectionHeader } from '@/components/ui/SectionHeader';
 import { BLOG_POSTS } from '@/data/blogPosts';
-import { getServiceBySlug } from '@/data/services';
+import { getServiceBySlug, HOME_BLOG_PREVIEWS } from '@/data/services';
 
 export function BlogListView() {
   return (
@@ -28,7 +29,53 @@ export function BlogListView() {
         }
       />
 
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      {/* Field Notes Quick Index (moved from Homepage) */}
+      <section
+        aria-label="Technical and growth insights"
+        className="mx-auto max-w-7xl px-6 pt-16 pb-12 hairline-b"
+      >
+        <SectionHeader
+          eyebrow="Insights · Field Notes"
+          title="Practical playbooks for founders scaling revenue and systems."
+          actionLabel="All articles"
+          actionHref="#articles"
+        />
+
+        <ScrollRevealGroup className="divide-y divide-gold-primary/20">
+          {HOME_BLOG_PREVIEWS.map((post) => (
+            <div
+              key={post.slug}
+              data-scroll-item
+              className="py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline"
+            >
+              <div className="lg:col-span-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] uppercase tracking-[0.14em] text-taupe">
+                <span className="text-gold-primary whitespace-nowrap">{post.category}</span>
+                <span className="whitespace-nowrap">· {post.readTime}</span>
+              </div>
+
+              <div className="lg:col-span-6">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="font-display text-[18px] font-semibold text-pearl hover:text-gold-starlight transition-colors"
+                >
+                  {post.title}
+                </Link>
+              </div>
+
+              <div className="lg:col-span-3 lg:text-right">
+                <Link
+                  href={post.targetServiceHref}
+                  className="text-[12px] text-stone hover:text-gold-primary transition-colors"
+                >
+                  Related: {post.targetServiceLabel} →
+                </Link>
+              </div>
+            </div>
+          ))}
+        </ScrollRevealGroup>
+      </section>
+
+      <section id="articles" className="mx-auto max-w-7xl px-6 py-20">
         <ScrollRevealGroup className="divide-y divide-gold-primary/20 hairline-b">
           {BLOG_POSTS.map((post) => (
             <article

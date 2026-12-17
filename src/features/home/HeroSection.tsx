@@ -544,7 +544,7 @@ export function HeroSection() {
             {/* Floating WhatsApp Lead Qualified Card (Left margin on xl+ — clean gap) */}
             <div
               data-float-entrance
-              className="hidden xl:block absolute -left-52 top-28 z-20 will-change-transform"
+              className="hidden xl:block absolute right-full mr-4 top-28 z-20 will-change-transform"
             >
               <div ref={floatLeftParallaxRef} className="will-change-transform">
                 <div
@@ -567,7 +567,7 @@ export function HeroSection() {
             {/* Floating ERP Order Synced Pill (Right margin on xl+ — clean gap) */}
             <div
               data-float-entrance
-              className="hidden xl:block absolute -right-44 bottom-20 z-20 will-change-transform"
+              className="hidden xl:block absolute left-full ml-4 bottom-20 z-20 will-change-transform"
             >
               <div ref={floatRightParallaxRef} className="will-change-transform">
                 <div

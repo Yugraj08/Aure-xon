@@ -508,15 +508,11 @@ export function CapabilityLedger() {
       ref={sectionRef}
       id="capabilities"
       aria-label="What We Do — Seven Capabilities"
-      className="relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/12 py-20 sm:py-24 lg:py-28 overflow-hidden"
+      className="relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/12 py-8 sm:py-10 lg:py-12 overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-6 space-y-12 lg:space-y-16">
+      <div className="mx-auto max-w-7xl px-6 space-y-5 lg:space-y-6">
         {/* Swiss Editorial Section Header */}
         <div className="flex flex-col items-center text-center space-y-4">
-          <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#111111]/65">
-            01 — 07 · Capabilities
-          </div>
-
           <div className="overflow-hidden">
             <h2
               data-cap-heading
@@ -538,7 +534,7 @@ export function CapabilityLedger() {
         </div>
 
         {/* Organic Overlapping Suspended Cluster (single unified DOM tree across breakpoints) */}
-        <div className="pt-4 pb-6">
+        <div className="pt-1 pb-2">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-start lg:justify-center gap-4 sm:gap-5 lg:gap-0">
             {rowOneServices.map((service, idx) =>
               renderCard(service, idx > 0 ? '-mt-2 sm:mt-0 lg:-ml-5 xl:-ml-6' : '')

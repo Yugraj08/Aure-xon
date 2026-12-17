@@ -3,8 +3,9 @@ import { ArrowUpRight } from 'lucide-react';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
 import { CtaBand } from '@/components/ui/CtaBand';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { SectionHeader } from '@/components/ui/SectionHeader';
 import { CASE_STUDIES } from '@/data/caseStudies';
-import { getServiceBySlug } from '@/data/services';
+import { getServiceBySlug, HOME_CASE_PREVIEWS } from '@/data/services';
 
 export function CaseStudiesView() {
   return (
@@ -29,7 +30,71 @@ export function CaseStudiesView() {
         }
       />
 
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      {/* Verified Deployments Summary Ledger (moved from Homepage) */}
+      <section
+        aria-label="Selected transformation blueprints"
+        className="mx-auto max-w-7xl px-6 pt-16 pb-12 hairline-b"
+      >
+        <SectionHeader
+          eyebrow="Verified Deployments · Bottleneck → Outcome"
+          title="Built to connect ad spend directly to operational truth."
+          actionLabel="Full blueprints"
+          actionHref="#blueprints"
+        />
+
+        <ScrollRevealGroup className="divide-y divide-gold-primary/20">
+          {HOME_CASE_PREVIEWS.map((study) => {
+            const matchedStudy = CASE_STUDIES.find((item) => item.index === study.index);
+            return (
+              <article
+                key={study.index}
+                data-scroll-item
+                className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+              >
+                <div className="lg:col-span-4 space-y-2">
+                  <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.14em] text-taupe">
+                    <span className="font-mono text-gold-primary">{study.index}</span>
+                    <span>{study.sector}</span>
+                  </div>
+                  <h3 className="font-display text-[20px] font-bold text-pearl leading-snug">
+                    {matchedStudy ? (
+                      <Link
+                        href={`#${matchedStudy.slug}`}
+                        className="hover:text-gold-primary transition-colors"
+                      >
+                        {study.title}
+                      </Link>
+                    ) : (
+                      study.title
+                    )}
+                  </h3>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <p>{study.outcome}</p>
+                </div>
+
+                <div className="lg:col-span-3 flex flex-wrap lg:justify-end gap-x-4 gap-y-2">
+                  {study.serviceSlugs.map((slug) => {
+                    const service = getServiceBySlug(slug);
+                    return (
+                      <Link
+                        key={slug}
+                        href={service.href}
+                        className="text-[12px] font-medium text-gold-primary hover:text-gold-starlight border-b border-gold-primary/30 pb-0.5 transition-colors"
+                      >
+                        {service.shortTitle}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </article>
+            );
+          })}
+        </ScrollRevealGroup>
+      </section>
+
+      <section id="blueprints" className="mx-auto max-w-7xl px-6 py-20">
         <ScrollRevealGroup className="divide-y divide-gold-primary/20 hairline-b">
           {CASE_STUDIES.map((study) => (
             <article
