@@ -17,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/products/`,
+      lastModified: staticUpdated,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/case-studies/`,
       lastModified: staticUpdated,
       changeFrequency: 'monthly',
