@@ -11,13 +11,11 @@ import {
 } from '@/data/services';
 import { CapabilityLedger } from '@/features/home/CapabilityLedger';
 import { HeroSection } from '@/features/home/HeroSection';
-import { KpiLedger } from '@/features/home/KpiLedger';
 
 export function HomeView() {
   return (
     <>
       <HeroSection />
-      <KpiLedger />
       <CapabilityLedger />
 
       {/* Featured Case Studies Hairline Ledger */}
