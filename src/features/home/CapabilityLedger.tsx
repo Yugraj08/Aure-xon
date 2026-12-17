@@ -11,27 +11,49 @@ export function CapabilityLedger() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useGsapContext(sectionRef, () => {
-    const rows = sectionRef.current?.querySelectorAll('[data-capability-row]');
-    if (!rows || rows.length === 0) return;
+    const scope = sectionRef.current;
+    if (!scope) return;
 
-    gsap.from(rows, {
-      y: 24,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.08,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 80%',
-        once: true,
-      },
-    });
+    const header = scope.querySelector('[data-capability-header]');
+    if (header) {
+      gsap.from(header, {
+        y: 18,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: scope,
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    }
+
+    const rows = scope.querySelectorAll('[data-capability-row]');
+    if (rows.length > 0) {
+      gsap.from(rows, {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.06,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: scope,
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    }
   }, []);
 
   return (
     <section ref={sectionRef} id="capabilities" className="mx-auto max-w-7xl px-6 py-24">
-      <div className="pb-10 hairline-b flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div
+        data-capability-header
+        className="pb-10 hairline-b flex flex-col md:flex-row md:items-end justify-between gap-6"
+      >
         <div className="space-y-3 max-w-2xl">
           <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">
             01 — 07 · Capability Ledger

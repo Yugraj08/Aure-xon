@@ -17,15 +17,15 @@ export function ScrollRevealGroup({ children, className = '' }: ScrollRevealGrou
     if (!items || items.length === 0) return;
 
     gsap.from(items, {
-      y: 22,
+      y: 20,
       opacity: 0,
-      duration: 0.68,
-      stagger: 0.08,
+      duration: 0.72,
+      stagger: 0.07,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
       scrollTrigger: {
         trigger: containerRef.current,
-        start: 'top 80%',
+        start: 'top 88%',
         once: true,
       },
     });

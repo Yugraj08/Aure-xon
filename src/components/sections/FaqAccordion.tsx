@@ -35,7 +35,7 @@ export function FaqAccordion({
       clearProps: 'transform,opacity',
       scrollTrigger: {
         trigger: sectionRef.current,
-        start: 'top 80%',
+        start: 'top 88%',
         once: true,
       },
     });

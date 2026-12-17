@@ -36,7 +36,7 @@ export function KpiLedger() {
         ease: 'power3.out',
         scrollTrigger: {
           trigger: scope,
-          start: 'top 82%',
+          start: 'top 88%',
           once: true,
         },
       });
@@ -55,7 +55,7 @@ export function KpiLedger() {
         ease: 'power2.out',
         scrollTrigger: {
           trigger: scope,
-          start: 'top 82%',
+          start: 'top 88%',
           once: true,
         },
         onUpdate: () => {
@@ -80,17 +80,8 @@ export function KpiLedger() {
           {HOME_KPIS.map((item, idx) => (
             <div
               key={item.index}
-              className="relative py-8 sm:px-6 first:sm:pl-0 last:sm:pr-0 space-y-2"
+              className="relative py-8 sm:px-6 first:sm:pl-0 last:sm:pr-0 flex flex-col gap-2"
             >
-              {idx < HOME_KPIS.length - 1 ? (
-                <span
-                  aria-hidden="true"
-                  data-kpi-hairline
-                  className={`hidden ${
-                    idx === 1 ? 'lg:block' : 'sm:block'
-                  } absolute right-0 top-0 bottom-0 w-px bg-gold-primary/20 will-change-transform`}
-                />
-              ) : null}
               <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-taupe">
                 <span>{item.label}</span>
                 <span className="font-mono">{item.index}</span>
@@ -103,6 +94,15 @@ export function KpiLedger() {
                 {item.figure}
               </div>
               <p className="text-[13px] leading-relaxed text-stone">{item.detail}</p>
+              {idx < HOME_KPIS.length - 1 ? (
+                <span
+                  aria-hidden="true"
+                  data-kpi-hairline
+                  className={`hidden ${
+                    idx === 1 ? 'lg:block' : 'sm:block'
+                  } absolute right-0 top-0 bottom-0 w-px bg-gold-primary/20 will-change-transform`}
+                />
+              ) : null}
             </div>
           ))}
         </div>

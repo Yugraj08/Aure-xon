@@ -33,7 +33,17 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     gsap.ticker.add(tickerCallback);
     gsap.ticker.lagSmoothing(0);
 
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) {
+          ScrollTrigger.refresh();
+        }
+      });
+    }
+
     return () => {
+      cancelled = true;
       gsap.ticker.remove(tickerCallback);
       lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
