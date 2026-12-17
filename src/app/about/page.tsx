@@ -1,7 +1,16 @@
 import type { Metadata } from 'next';
+import { Instrument_Serif } from 'next/font/google';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { SITE_CONFIG } from '@/data/navigation';
 import { AboutView } from '@/features/about/AboutView';
+
+const editorialSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-about-serif',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'About Us | Aurexon Technologies',
@@ -51,7 +60,7 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={BREADCRUMB_SCHEMA} />
-      <AboutView />
+      <AboutView serifClassName={editorialSerif.variable} />
     </>
   );
 }
