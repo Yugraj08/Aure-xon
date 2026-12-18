@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -46,6 +46,7 @@ export function Header() {
   const [previewServiceSlug, setPreviewServiceSlug] = useState<ServiceSlug>('performance-marketing');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const servicesMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -72,6 +73,17 @@ export function Header() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [servicesOpen, mobileOpen]);
+
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!servicesMenuRef.current?.contains(event.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [servicesOpen]);
 
   const isServicesActive = pathname?.startsWith('/services');
   const isElevated = scrolled || mobileOpen;
@@ -116,6 +128,7 @@ export function Header() {
             }`}
         >
           <div
+            ref={servicesMenuRef}
             className="relative"
             onMouseEnter={() => {
               setServicesOpen(true);
@@ -157,7 +170,7 @@ export function Header() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.985 }}
                   transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute -left-24 xl:-left-16 top-full pt-3.5 w-[760px] max-w-[calc(100vw-3rem)] origin-top z-50 will-change-transform"
+                  className="absolute lg:-left-28 xl:-left-16 top-full pt-3.5 w-[760px] max-w-[calc(100vw-3rem)] origin-top z-50 will-change-transform"
                 >
                   <div className="rounded-2xl bg-[#FAFBF8] border border-[#111111]/10 shadow-[0_28px_70px_rgba(13,13,15,0.16)] overflow-hidden grid grid-cols-12">
                     {/* Left Zone: Interactive 7-Pillar List with Gliding Highlight */}
@@ -332,7 +345,7 @@ export function Header() {
                         </Link>
 
                         <Link
-                          href="/contact"
+                          href={`/contact?service=${activeService.slug}`}
                           onClick={() => setServicesOpen(false)}
                           className="inline-flex items-center gap-1 rounded-full bg-[#DB5801] hover:bg-[#C24D00] text-white px-3.5 py-1.5 text-[11px] font-semibold transition-colors shadow-[0_4px_14px_rgba(219,88,1,0.28)]"
                         >

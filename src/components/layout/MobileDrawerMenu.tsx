@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -55,6 +55,15 @@ function isRouteMatch(pathname: string | null, href: string): boolean {
 export function MobileDrawerMenu({ open, onClose, pathname }: MobileDrawerMenuProps) {
   const [railCollapsed, setRailCollapsed] = useState(false);
   const [servicesExpanded, setServicesExpanded] = useState(true);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
 
   const isServicesActive = pathname?.startsWith('/services') ?? false;
   const topLinks: readonly {
@@ -111,7 +120,7 @@ export function MobileDrawerMenu({ open, onClose, pathname }: MobileDrawerMenuPr
             }}
             exit={{ x: -32, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-            className="fixed top-2.5 bottom-2.5 left-2.5 max-w-[calc(100vw-24px)] rounded-[28px] bg-[#F5F5EE]/[0.98] backdrop-blur-2xl border border-[#111111]/[0.09] shadow-[0_24px_64px_rgba(17,17,17,0.20)] flex flex-col"
+            className="fixed top-2.5 bottom-2.5 left-2.5 max-w-[calc(100vw-32px)] rounded-[28px] bg-[#F5F5EE]/[0.98] backdrop-blur-2xl border border-[#111111]/[0.09] shadow-[0_24px_64px_rgba(17,17,17,0.20)] flex flex-col"
           >
             {/* Semicircular Right Edge Collapse / Expand Toggle Handle */}
             <button
@@ -127,42 +136,43 @@ export function MobileDrawerMenu({ open, onClose, pathname }: MobileDrawerMenuPr
               )}
             </button>
 
-            {/* Menu Top Header */}
-            <div
-              className={`shrink-0 pt-5 pb-3.5 border-b border-black/[0.07] flex items-center ${
-                railCollapsed ? 'justify-center px-2' : 'justify-between px-4'
-              }`}
-            >
-              <Link
-                href="/"
-                onClick={onClose}
-                className="inline-flex items-center gap-2.5 min-w-0 focus:outline-none"
+            <div className="flex flex-col flex-1 min-h-0 overflow-hidden rounded-[28px]">
+              {/* Menu Top Header */}
+              <div
+                className={`shrink-0 pt-5 pb-3.5 border-b border-black/[0.07] flex items-center ${
+                  railCollapsed ? 'justify-center px-2' : 'justify-between px-4'
+                }`}
               >
-                <BrandMark variant="mark" size="sm" />
-                {!railCollapsed ? (
-                  <span className="font-display text-[17px] font-bold tracking-tight text-[#111111]">
-                    Menu
-                  </span>
-                ) : null}
-              </Link>
-
-              {!railCollapsed ? (
-                <button
-                  type="button"
+                <Link
+                  href="/"
                   onClick={onClose}
-                  aria-label="Close navigation menu"
-                  className="h-8 w-8 rounded-full bg-white/85 border border-black/[0.08] flex items-center justify-center text-[#454840] hover:text-[#DB5801] hover:border-[#DB5801]/35 touch-manipulation active:scale-95 transition-all"
+                  className="inline-flex items-center gap-2.5 min-w-0 focus:outline-none"
                 >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              ) : null}
-            </div>
+                  <BrandMark variant="mark" size="sm" />
+                  {!railCollapsed ? (
+                    <span className="font-display text-[17px] font-bold tracking-tight text-[#111111] whitespace-nowrap">
+                      Menu
+                    </span>
+                  ) : null}
+                </Link>
 
-            {/* Scrollable Nav Items & Services Tree */}
-            <nav
-              aria-label="Mobile menu items"
-              className="flex-1 overflow-y-auto overflow-x-hidden no-scrollbar px-3 py-3 space-y-1.5"
-            >
+                {!railCollapsed ? (
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close navigation menu"
+                    className="h-8 w-8 rounded-full bg-white/85 border border-black/[0.08] flex items-center justify-center text-[#454840] hover:text-[#DB5801] hover:border-[#DB5801]/35 touch-manipulation active:scale-95 transition-all"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                ) : null}
+              </div>
+
+              {/* Scrollable Nav Items & Services Tree */}
+              <nav
+                aria-label="Mobile menu items"
+                className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain no-scrollbar px-3 py-3 space-y-1.5"
+              >
               {/* Primary Top Items */}
               {topLinks.map((item) => {
                 const Icon = item.icon;
@@ -396,28 +406,28 @@ export function MobileDrawerMenu({ open, onClose, pathname }: MobileDrawerMenuPr
               </div>
             </nav>
 
-            {/* Drawer Footer CTA: Contact Us */}
-            <div className="shrink-0 p-3 border-t border-black/[0.07]">
-              {railCollapsed ? (
-                <Link
-                  href="/contact"
-                  onClick={onClose}
-                  aria-label="Contact Us"
-                  title="Contact Us"
-                  className="mx-auto h-11 w-11 rounded-full bg-gradient-to-br from-[#DB5801] to-[#EA6A15] text-white shadow-[0_6px_18px_rgba(219,88,1,0.28)] flex items-center justify-center touch-manipulation active:scale-95 transition-transform"
-                >
-                  <MessageSquarePlus className="h-[19px] w-[19px]" aria-hidden="true" />
-                </Link>
-              ) : (
-                <Link
-                  href="/contact"
-                  onClick={onClose}
-                  className="btn-primary !w-full !rounded-full justify-between !px-5 !py-3 touch-manipulation active:scale-[0.98]"
-                >
-                  <span>Contact Us</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
-              )}
+              <div className="shrink-0 p-3 border-t border-black/[0.07]">
+                {railCollapsed ? (
+                  <Link
+                    href="/contact"
+                    onClick={onClose}
+                    aria-label="Contact Us"
+                    title="Contact Us"
+                    className="mx-auto h-11 w-11 rounded-full bg-gradient-to-br from-[#DB5801] to-[#EA6A15] text-white shadow-[0_6px_18px_rgba(219,88,1,0.28)] flex items-center justify-center touch-manipulation active:scale-95 transition-transform"
+                  >
+                    <MessageSquarePlus className="h-[19px] w-[19px]" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <Link
+                    href="/contact"
+                    onClick={onClose}
+                    className="btn-primary !w-full !rounded-full justify-between !px-5 !py-3 touch-manipulation active:scale-[0.98]"
+                  >
+                    <span>Contact Us</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             </div>
           </motion.aside>
         </div>

@@ -7,9 +7,9 @@ interface BrandMarkProps {
 }
 
 const MARK_DIMENSIONS: Record<'sm' | 'md' | 'lg', { width: number; height: number }> = {
-  sm: { width: 28, height: 28 },
-  md: { width: 34, height: 34 },
-  lg: { width: 44, height: 44 },
+  sm: { width: 28, height: 27 },
+  md: { width: 34, height: 33 },
+  lg: { width: 44, height: 43 },
 };
 
 const LOCKUP_DIMENSIONS: Record<
@@ -34,6 +34,7 @@ export function BrandMark({
         alt="Aurexon emblem"
         width={dims.width}
         height={dims.height}
+        style={{ width: dims.width, height: 'auto' }}
         unoptimized
         priority
         className={`object-contain select-none ${className}`}
@@ -51,6 +52,7 @@ export function BrandMark({
         aria-hidden="true"
         width={dims.markW}
         height={dims.markH}
+        style={{ width: dims.markW, height: 'auto' }}
         unoptimized
         priority
         className="shrink-0 object-contain"
@@ -60,6 +62,7 @@ export function BrandMark({
         alt="AUREXON — Build, Innovate, Grow"
         width={dims.wordW}
         height={dims.wordH}
+        style={{ width: dims.wordW, height: 'auto' }}
         unoptimized
         priority
         className="shrink-0 object-contain"

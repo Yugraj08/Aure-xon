@@ -508,7 +508,7 @@ export function CapabilityLedger() {
       ref={sectionRef}
       id="capabilities"
       aria-label="What We Do — Seven Capabilities"
-      className="relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/[0.12] py-8 sm:py-10 lg:py-12 overflow-hidden"
+      className="scroll-mt-16 sm:scroll-mt-20 relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/[0.12] py-8 sm:py-10 lg:py-12 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-6 space-y-5 lg:space-y-6">
         {/* Swiss Editorial Section Header */}
