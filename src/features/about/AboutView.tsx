@@ -1,8 +1,9 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, type PointerEvent } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
@@ -90,23 +91,178 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       });
     });
 
-    // Mission & Vision sculptural panel entrance
+    // Mission & Vision sculptural panel entrance + liquid wave & orb choreography
     const panels = scope.querySelectorAll('[data-mv-panel]');
     if (panels.length > 0) {
       gsap.from(panels, {
-        y: 40,
+        y: 44,
+        scale: 0.96,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.14,
+        duration: 0.9,
+        stagger: 0.16,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: panels[0],
-          start: 'top 82%',
+          start: 'top 84%',
           once: true,
         },
       });
+
+      const mvTexts = scope.querySelectorAll('[data-mv-text]');
+      if (mvTexts.length > 0) {
+        gsap.from(mvTexts, {
+          y: 18,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.06,
+          delay: 0.14,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: panels[0],
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      }
     }
+
+    // Continuous organic wave swell & orb levitation (idle breathing)
+    const backWaves = scope.querySelectorAll('[data-mv-wave-back]');
+    backWaves.forEach((wave, idx) => {
+      gsap.fromTo(
+        wave,
+        { xPercent: idx % 2 === 0 ? -4 : 4, y: 2 },
+        {
+          xPercent: idx % 2 === 0 ? 4 : -4,
+          y: -3,
+          duration: 6.2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        }
+      );
+    });
+
+    const frontWaves = scope.querySelectorAll('[data-mv-wave-front]');
+    frontWaves.forEach((wave, idx) => {
+      gsap.fromTo(
+        wave,
+        { xPercent: idx % 2 === 0 ? 3 : -3, y: -2 },
+        {
+          xPercent: idx % 2 === 0 ? -4 : 4,
+          y: 3,
+          duration: 4.6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        }
+      );
+    });
+
+    const orbs = scope.querySelectorAll('[data-mv-orb]');
+    orbs.forEach((orb, idx) => {
+      gsap.fromTo(
+        orb,
+        { y: idx % 2 === 0 ? -5 : 5, x: idx % 2 === 0 ? -3 : 3, scale: 0.97 },
+        {
+          y: idx % 2 === 0 ? 5 : -5,
+          x: idx % 2 === 0 ? 3 : -3,
+          scale: 1.04,
+          duration: 3.6 + idx * 0.4,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        }
+      );
+    });
+
+    // Bidirectional scroll-driven wave & orb creation from the bottom edge (scroll down = rises/builds, scroll up = recedes)
+    panels.forEach((panel, idx) => {
+      const waveRiseBack = panel.querySelector<HTMLElement>('[data-mv-wave-rise-back]');
+      const waveRiseFront = panel.querySelector<HTMLElement>('[data-mv-wave-rise-front]');
+      const orbScroll = panel.querySelector<HTMLElement>('[data-mv-orb-scroll]');
+      const waveSurge = panel.querySelector<HTMLElement>('[data-mv-wave-surge]');
+
+      if (!waveRiseBack || !waveRiseFront || !orbScroll) return;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: panel,
+          start: 'bottom 98%',
+          end: 'bottom 18%',
+          scrub: 0.4,
+        },
+      });
+
+      // Phase 1 (0 -> 0.6): Waves & orb sculpt and rise upward out of the bottom edge
+      tl.fromTo(
+        waveRiseBack,
+        { yPercent: 88, scaleY: 0.25, xPercent: idx % 2 === 0 ? -8 : 8, transformOrigin: 'bottom center' },
+        { yPercent: 0, scaleY: 1, xPercent: 0, duration: 0.55, ease: 'power2.out' },
+        0
+      )
+        .fromTo(
+          waveRiseFront,
+          { yPercent: 100, scaleY: 0.18, xPercent: idx % 2 === 0 ? 10 : -10, transformOrigin: 'bottom center' },
+          { yPercent: 0, scaleY: 1, xPercent: 0, duration: 0.6, ease: 'power2.out' },
+          0.05
+        )
+        .fromTo(
+          orbScroll,
+          { y: 74, scale: 0.3, opacity: 0.15 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(1.4)' },
+          0.12
+        )
+        // Phase 2 (0.6 -> 1): Gentle lateral flow & crest swell while scrolling past
+        .to(
+          waveRiseBack,
+          { xPercent: idx % 2 === 0 ? 5 : -5, scaleY: 1.07, duration: 0.4, ease: 'none' },
+          0.6
+        )
+        .to(
+          waveRiseFront,
+          { xPercent: idx % 2 === 0 ? -5 : 5, scaleY: 1.05, duration: 0.4, ease: 'none' },
+          0.6
+        )
+        .to(
+          orbScroll,
+          { y: -12, duration: 0.4, ease: 'none' },
+          0.6
+        );
+
+      // Reactive scroll-velocity liquid surge on scroll up & down
+      if (waveSurge) {
+        ScrollTrigger.create({
+          trigger: panel,
+          start: 'top bottom',
+          end: 'bottom top',
+          onUpdate: (self) => {
+            const vel = self.getVelocity();
+            const clampedY = Math.max(-10, Math.min(10, vel * -0.005));
+            const stretch = 1 + Math.min(0.14, Math.abs(vel) * 0.00005);
+            gsap.to(waveSurge, {
+              y: clampedY,
+              scaleY: stretch,
+              transformOrigin: 'bottom center',
+              duration: 0.35,
+              ease: 'power2.out',
+              overwrite: 'auto',
+              onComplete: () => {
+                gsap.to(waveSurge, {
+                  y: 0,
+                  scaleY: 1,
+                  duration: 0.65,
+                  ease: 'elastic.out(1, 0.55)',
+                  overwrite: 'auto',
+                });
+              },
+            });
+          },
+        });
+      }
+    });
 
     // Philosophy word displacement on desktop & tactile lift on mobile
     const mm = gsap.matchMedia();
@@ -183,6 +339,57 @@ export function AboutView({ serifClassName }: AboutViewProps) {
     }
   }, []);
 
+  const handlePanelPointerMove = (
+    event: PointerEvent<HTMLElement>,
+    accentColor: string
+  ) => {
+    if (event.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const panel = event.currentTarget;
+    const rect = panel.getBoundingClientRect();
+    const px = event.clientX - rect.left;
+    const py = event.clientY - rect.top;
+    const nx = (px / rect.width - 0.5) * 2;
+    const ny = (py / rect.height - 0.5) * 2;
+
+    const glow = panel.querySelector<HTMLElement>('[data-mv-glow]');
+    if (glow) {
+      glow.style.opacity = '1';
+      glow.style.background = `radial-gradient(420px circle at ${px}px ${py}px, ${accentColor}, transparent 68%)`;
+    }
+
+    const orbTrack = panel.querySelector<HTMLElement>('[data-mv-orb-track]');
+    if (orbTrack) {
+      gsap.to(orbTrack, {
+        x: nx * 16,
+        y: ny * 12,
+        duration: 0.45,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+    }
+  };
+
+  const handlePanelPointerLeave = (event: PointerEvent<HTMLElement>) => {
+    const panel = event.currentTarget;
+    const glow = panel.querySelector<HTMLElement>('[data-mv-glow]');
+    if (glow) {
+      glow.style.opacity = '0';
+    }
+
+    const orbTrack = panel.querySelector<HTMLElement>('[data-mv-orb-track]');
+    if (orbTrack) {
+      gsap.to(orbTrack, {
+        x: 0,
+        y: 0,
+        duration: 0.65,
+        ease: 'elastic.out(1, 0.55)',
+        overwrite: 'auto',
+      });
+    }
+  };
+
   return (
     <div ref={containerRef} className={`${serifClassName} bg-[#E3E4DB] text-[#111111]`}>
       {/* 1. Compact Case-Studies-Aligned Intro */}
@@ -212,79 +419,206 @@ export function AboutView({ serifClassName }: AboutViewProps) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-            {/* Mission Panel (Near-Black with Burnt-Orange organic cutout) */}
+            {/* Mission Panel (Near-Black with Animated Burnt-Orange Liquid Wave & Tracking Orb) */}
             <article
               data-mv-panel
-              className="relative flex flex-col justify-between min-h-[310px] sm:min-h-[420px] rounded-[24px] sm:rounded-[28px] bg-[#111111] text-[#F4F4EE] p-6 sm:p-11 overflow-hidden touch-manipulation active:scale-[0.99] transition-transform duration-200"
+              onPointerMove={(e) => handlePanelPointerMove(e, 'rgba(204, 107, 50, 0.22)')}
+              onPointerLeave={handlePanelPointerLeave}
+              className="group relative flex flex-col justify-between min-h-[320px] sm:min-h-[430px] rounded-[24px] sm:rounded-[28px] bg-[#111111] text-[#F4F4EE] p-6 sm:p-11 overflow-hidden touch-manipulation active:scale-[0.99] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(17,17,17,0.22)]"
             >
+              <span
+                data-mv-glow
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
+              />
+
               <div className="relative z-10 space-y-4 sm:space-y-5 max-w-md">
-                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#CC6B32]">
+                <div
+                  data-mv-text
+                  className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#CC6B32]"
+                >
                   Our Mission
                 </div>
                 <h3
+                  data-mv-text
                   style={SERIF_STYLE}
                   className="font-normal text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] text-[#F4F4EE]"
                 >
                   Turn fragmented marketing and manual ops into one{' '}
-                  <span className="italic text-[#CC6B32]">accountable</span> engine.
+                  <span className="italic text-[#CC6B32] inline-block transition-transform duration-300 group-hover:translate-x-0.5">
+                    accountable
+                  </span>{' '}
+                  engine.
                 </h3>
-                <p className="text-[15px] leading-relaxed !text-[#F4F4EE]/80">
+                <p
+                  data-mv-text
+                  className="text-[15px] leading-relaxed !text-[#F4F4EE]/80"
+                >
                   We help B2B firms and D2C brands attract qualified buyers, convert them on fast
                   web experiences, and automate follow-ups, inventory, and billing through connected
                   software.
                 </p>
               </div>
 
-              {/* Abstract organic cutout inspired by Reference 1 */}
-              <svg
-                viewBox="0 0 420 140"
-                fill="none"
+              {/* Full-Bleed Animated Liquid Organic Cutout */}
+              <div
                 aria-hidden="true"
-                className="pointer-events-none mt-6 sm:mt-8 -mb-6 sm:-mb-11 -mx-6 sm:-mx-11 w-[calc(100%+3rem)] sm:w-[calc(100%+5.5rem)] h-28 sm:h-36"
+                className="pointer-events-none relative mt-6 sm:mt-8 -mb-6 sm:-mb-11 -mx-6 sm:-mx-11 h-28 sm:h-36 overflow-hidden"
               >
-                <path
-                  d="M0 140V84C42 48 96 42 138 78C174 108 214 104 246 66C282 24 346 18 420 64V140H0Z"
-                  fill="#CC6B32"
-                />
-                <circle cx="318" cy="82" r="22" fill="#111111" />
-              </svg>
+                <div data-mv-wave-surge className="absolute inset-0 will-change-transform">
+                  <div
+                    data-mv-wave-rise-back
+                    className="absolute inset-0 will-change-transform"
+                  >
+                    {/* Counter-phase Back Wave */}
+                    <svg
+                      data-mv-wave-back
+                      viewBox="0 0 600 160"
+                      preserveAspectRatio="none"
+                      fill="none"
+                      className="absolute bottom-0 -left-[12%] w-[124%] h-full will-change-transform opacity-30"
+                    >
+                      <path
+                        d="M0 160V90C75 38 155 48 225 96C295 144 375 112 445 58C505 14 555 24 600 66V160H0Z"
+                        fill="#EA6A15"
+                      />
+                    </svg>
+                  </div>
+
+                  <div
+                    data-mv-wave-rise-front
+                    className="absolute inset-0 will-change-transform"
+                  >
+                    {/* Primary Burnt-Orange Wave */}
+                    <svg
+                      data-mv-wave-front
+                      viewBox="0 0 600 160"
+                      preserveAspectRatio="none"
+                      fill="none"
+                      className="absolute bottom-0 -left-[12%] w-[124%] h-full will-change-transform"
+                    >
+                      <path
+                        d="M0 160V94C65 44 140 36 205 84C260 124 315 118 365 72C420 20 510 14 600 70V160H0Z"
+                        fill="#CC6B32"
+                      />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Scroll-Created, Floating & Pointer-Tracking Sculptural Orb */}
+                <div
+                  data-mv-orb-scroll
+                  className="absolute right-[18%] bottom-[22%] will-change-transform"
+                >
+                  <div data-mv-orb-track className="will-change-transform">
+                    <span
+                      data-mv-orb
+                      className="block h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-[#111111] shadow-[0_8px_22px_rgba(17,17,17,0.22)] ring-1 ring-[#F4F4EE]/10 will-change-transform"
+                    />
+                  </div>
+                </div>
+              </div>
             </article>
 
-            {/* Vision Panel (Burnt-Orange with Off-White & Ink-Black organic forms) */}
+            {/* Vision Panel (Burnt-Orange with Animated Cream Liquid Wave & Tracking Orb) */}
             <article
               data-mv-panel
-              className="relative flex flex-col justify-between min-h-[310px] sm:min-h-[420px] rounded-[24px] sm:rounded-[28px] bg-[#CC6B32] text-[#F4F4EE] p-6 sm:p-11 overflow-hidden touch-manipulation active:scale-[0.99] transition-transform duration-200"
+              onPointerMove={(e) => handlePanelPointerMove(e, 'rgba(244, 244, 238, 0.24)')}
+              onPointerLeave={handlePanelPointerLeave}
+              className="group relative flex flex-col justify-between min-h-[320px] sm:min-h-[430px] rounded-[24px] sm:rounded-[28px] bg-[#CC6B32] text-[#F4F4EE] p-6 sm:p-11 overflow-hidden touch-manipulation active:scale-[0.99] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(204,107,50,0.28)]"
             >
+              <span
+                data-mv-glow
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
+              />
+
               <div className="relative z-10 space-y-4 sm:space-y-5 max-w-md">
-                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#111111]">
+                <div
+                  data-mv-text
+                  className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#111111]"
+                >
                   Our Vision
                 </div>
                 <h3
+                  data-mv-text
                   style={SERIF_STYLE}
                   className="font-normal text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] text-[#F4F4EE]"
                 >
                   A standard where software precision powers every{' '}
-                  <span className="italic text-[#111111]">growth</span> decision.
+                  <span className="italic text-[#111111] inline-block transition-transform duration-300 group-hover:translate-x-0.5">
+                    growth
+                  </span>{' '}
+                  decision.
                 </h3>
-                <p className="text-[15px] leading-relaxed !text-[#F4F4EE]/90">
+                <p
+                  data-mv-text
+                  className="text-[15px] leading-relaxed !text-[#F4F4EE]/90"
+                >
                   To be the long-term engineering and growth partner of choice for founders across
                   India and global markets—making high-speed web infrastructure, WhatsApp API
                   automation, and live ERP clarity effortless.
                 </p>
               </div>
 
-              <svg
-                viewBox="0 0 420 140"
-                fill="none"
+              {/* Full-Bleed Animated Cream Liquid Cutout */}
+              <div
                 aria-hidden="true"
-                className="pointer-events-none mt-6 sm:mt-8 -mb-6 sm:-mb-11 -mx-6 sm:-mx-11 w-[calc(100%+3rem)] sm:w-[calc(100%+5.5rem)] h-28 sm:h-36"
+                className="pointer-events-none relative mt-6 sm:mt-8 -mb-6 sm:-mb-11 -mx-6 sm:-mx-11 h-28 sm:h-36 overflow-hidden"
               >
-                <path
-                  d="M0 140V58C68 18 136 32 184 82C222 122 276 116 320 74C354 40 390 36 420 52V140H0Z"
-                  fill="#F4F4EE"
-                />
-                <circle cx="116" cy="96" r="24" fill="#111111" />
-              </svg>
+                <div data-mv-wave-surge className="absolute inset-0 will-change-transform">
+                  <div
+                    data-mv-wave-rise-back
+                    className="absolute inset-0 will-change-transform"
+                  >
+                    {/* Counter-phase Translucent Cream Wave */}
+                    <svg
+                      data-mv-wave-back
+                      viewBox="0 0 600 160"
+                      preserveAspectRatio="none"
+                      fill="none"
+                      className="absolute bottom-0 -left-[12%] w-[124%] h-full will-change-transform opacity-40"
+                    >
+                      <path
+                        d="M0 160V72C85 22 185 38 255 92C315 138 395 118 465 62C520 20 565 28 600 58V160H0Z"
+                        fill="#FFFFFF"
+                      />
+                    </svg>
+                  </div>
+
+                  <div
+                    data-mv-wave-rise-front
+                    className="absolute inset-0 will-change-transform"
+                  >
+                    {/* Primary Warm Cream Wave */}
+                    <svg
+                      data-mv-wave-front
+                      viewBox="0 0 600 160"
+                      preserveAspectRatio="none"
+                      fill="none"
+                      className="absolute bottom-0 -left-[12%] w-[124%] h-full will-change-transform"
+                    >
+                      <path
+                        d="M0 160V64C95 18 190 32 258 88C312 134 388 128 450 78C502 36 555 34 600 54V160H0Z"
+                        fill="#F4F4EE"
+                      />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Scroll-Created, Floating & Pointer-Tracking Sculptural Orb */}
+                <div
+                  data-mv-orb-scroll
+                  className="absolute left-[22%] bottom-[20%] will-change-transform"
+                >
+                  <div data-mv-orb-track className="will-change-transform">
+                    <span
+                      data-mv-orb
+                      className="block h-11 w-11 sm:h-14 sm:w-14 rounded-full bg-[#111111] shadow-[0_8px_22px_rgba(17,17,17,0.18)] ring-1 ring-[#111111]/10 will-change-transform"
+                    />
+                  </div>
+                </div>
+              </div>
             </article>
           </div>
         </div>
