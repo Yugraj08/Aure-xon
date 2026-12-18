@@ -1,10 +1,19 @@
 'use client';
 
-import { useRef, type PointerEvent } from 'react';
+import { useRef, useState, type PointerEvent } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  Compass,
+  Rocket,
+  SearchCheck,
+  TrendingUp,
+} from 'lucide-react';
 import { ContactRedirectBand } from '@/components/sections/ContactRedirectBand';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
@@ -38,28 +47,48 @@ const PHILOSOPHY_PILLARS = [
 const WORK_STEPS = [
   {
     title: 'Discover',
+    tag: 'Audit & Baseline',
+    icon: SearchCheck,
     detail:
       'Audit historical ad spend, pixel loss, website speed, WhatsApp handling, and spreadsheet bottlenecks within 72 hours.',
+    highlights: ['72h Technical Audit', 'Funnel & CWV Baseline'],
+    gridSpan: 'lg:col-span-2',
   },
   {
     title: 'Strategise',
+    tag: 'Unified Blueprint',
+    icon: Compass,
     detail:
       'Map one connected architecture linking customer acquisition, conversion pages, conversational routing, and ERP data models.',
+    highlights: ['System Architecture', 'Conversion Roadmap'],
+    gridSpan: 'lg:col-span-2',
   },
   {
     title: 'Engineer',
+    tag: 'Sprint Execution',
+    icon: Code2,
     detail:
       'Build in strict TypeScript sprints—crafting custom web platforms, official WhatsApp API flows, and tailored ERP/BI modules.',
+    highlights: ['Next.js & TypeScript', 'WhatsApp & ERP APIs'],
+    gridSpan: 'lg:col-span-2',
   },
   {
     title: 'Deploy',
+    tag: 'Production Launch',
+    icon: Rocket,
     detail:
       'Launch into production with server-side CAPI verification, Core Web Vitals checks, role-based access control, and staff onboarding.',
+    highlights: ['CAPI Verified', 'Core Web Vitals Gate', 'Role-Based Access'],
+    gridSpan: 'lg:col-span-3',
   },
   {
     title: 'Evolve',
+    tag: 'Compounding Scale',
+    icon: TrendingUp,
     detail:
       'Iterate weekly on live dashboard telemetry—scaling winning creative hooks, funnel conversion rates, and operational automation.',
+    highlights: ['Live BI Telemetry', 'Weekly CRO Loops', 'ROAS & Margin Scaling'],
+    gridSpan: 'md:col-span-2 lg:col-span-3',
   },
 ] as const;
 
@@ -69,7 +98,7 @@ interface AboutViewProps {
 
 export function AboutView({ serifClassName }: AboutViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const processLineRef = useRef<HTMLSpanElement>(null);
+  const [activeStage, setActiveStage] = useState<string>(WORK_STEPS[0].title);
 
   useGsapContext(containerRef, () => {
     const scope = containerRef.current;
@@ -306,34 +335,20 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       }
     });
 
-    // 5-stage process progress bar + sequential step reveals
-    if (processLineRef.current) {
-      gsap.from(processLineRef.current, {
-        scaleX: 0,
-        transformOrigin: 'left center',
-        duration: 1.1,
-        ease: 'power3.inOut',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: processLineRef.current,
-          start: 'top 85%',
-          once: true,
-        },
-      });
-    }
-
+    // Sequential tactile card reveal across the 5 operating cadence stages
     const workSteps = scope.querySelectorAll('[data-work-step]');
     if (workSteps.length > 0) {
       gsap.from(workSteps, {
-        y: 26,
+        y: 30,
+        scale: 0.97,
         opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
+        duration: 0.72,
+        stagger: 0.09,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: workSteps[0],
-          start: 'top 84%',
+          start: 'top 86%',
           once: true,
         },
       });
@@ -699,21 +714,32 @@ export function AboutView({ serifClassName }: AboutViewProps) {
         </div>
       </section>
 
-      {/* 6. How We Work — Discover -> Strategise -> Engineer -> Deploy -> Evolve */}
-      <section aria-label="How we work" className="bg-[#F4F4EE] py-14 sm:py-24 lg:py-28 border-b border-[#111111]/[0.12]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10 sm:space-y-14">
-          <div data-about-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl">
+      {/* 6. How We Work — Interactive 5-Stage Bento Pipeline */}
+      <section
+        aria-label="How we work"
+        className="bg-[#F4F4EE] py-14 sm:py-24 lg:py-28 border-b border-[#111111]/[0.12]"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-8 sm:space-y-12">
+          <div
+            data-about-reveal
+            className="flex flex-col md:flex-row md:items-end justify-between gap-6"
+          >
+            <div className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#111111]/[0.08] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.18em] text-[#CC6B32]">
+                <span>Operating Cadence</span>
+              </div>
               <h2
                 style={SERIF_STYLE}
-                className="font-normal text-[clamp(2.4rem,5vw,4.25rem)] leading-[0.95] tracking-[-0.02em] !text-[#111111]"
+                className="font-normal text-[clamp(2.35rem,5vw,4.25rem)] leading-[0.95] tracking-[-0.02em] !text-[#111111]"
               >
-                Five disciplined stages from audit to scale.
+                Five disciplined stages from{' '}
+                <span className="italic text-[#CC6B32]">audit</span> to scale.
               </h2>
             </div>
+
             <Link
               href="/case-studies"
-              className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#111111] hover:text-[#CC6B32] transition-colors touch-manipulation active:scale-95"
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white border border-[#111111]/[0.10] hover:border-[#CC6B32]/50 px-5 py-3 text-[13px] font-semibold text-[#111111] hover:text-[#CC6B32] shadow-[0_6px_20px_rgba(17,17,17,0.04)] transition-all duration-200 touch-manipulation active:scale-95"
             >
               <span>Inspect deployed blueprints</span>
               <ArrowUpRight
@@ -723,34 +749,135 @@ export function AboutView({ serifClassName }: AboutViewProps) {
             </Link>
           </div>
 
-          <div className="relative pt-6 sm:pt-8">
-            <span
-              ref={processLineRef}
-              aria-hidden="true"
-              className="hidden lg:block absolute top-0 left-0 right-0 h-[1.5px] bg-[#CC6B32] will-change-transform"
-            />
-            <span
-              aria-hidden="true"
-              className="lg:hidden absolute top-0 left-0 right-0 h-px bg-[#111111]/15"
-            />
+          {/* Interactive Connected Pipeline Rail */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+            {WORK_STEPS.map((step, index) => {
+              const Icon = step.icon;
+              const isSelected = activeStage === step.title;
+              return (
+                <div key={step.title} className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setActiveStage(step.title)}
+                    onMouseEnter={() => setActiveStage(step.title)}
+                    className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12.5px] font-semibold touch-manipulation active:scale-95 transition-colors duration-200 ${
+                      isSelected
+                        ? 'text-white'
+                        : 'bg-white/85 border border-[#111111]/[0.09] text-[#454840] hover:text-[#111111] hover:border-[#CC6B32]/35'
+                    }`}
+                  >
+                    {isSelected ? (
+                      <motion.span
+                        layoutId="about-cadence-active-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[#111111] shadow-[0_8px_20px_rgba(17,17,17,0.16)]"
+                      />
+                    ) : null}
+                    <Icon
+                      className={`relative z-10 h-3.5 w-3.5 ${
+                        isSelected ? 'text-[#E3854F]' : 'text-[#CC6B32]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span className="relative z-10">{step.title}</span>
+                  </button>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-8 lg:gap-6">
-              {WORK_STEPS.map((step) => (
-                <div
+                  {index < WORK_STEPS.length - 1 ? (
+                    <ArrowRight
+                      className="h-3.5 w-3.5 text-[#111111]/25 shrink-0 hidden sm:block"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 3-over-2 Editorial Bento Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-5">
+            {WORK_STEPS.map((step, index) => {
+              const Icon = step.icon;
+              const isHighlighted = activeStage === step.title;
+              return (
+                <article
                   key={step.title}
                   data-work-step
-                  className="space-y-2.5 sm:space-y-3 rounded-2xl sm:rounded-none bg-white/75 sm:bg-transparent border border-[#111111]/[0.08] sm:border-0 p-5 sm:p-0 touch-manipulation active:scale-[0.99] transition-transform"
+                  onMouseEnter={() => setActiveStage(step.title)}
+                  onClick={() => setActiveStage(step.title)}
+                  className={`group relative overflow-hidden rounded-[24px] sm:rounded-[28px] border p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-300 cursor-pointer touch-manipulation active:scale-[0.99] ${step.gridSpan} ${
+                    isHighlighted
+                      ? 'bg-white border-[#CC6B32]/50 shadow-[0_22px_50px_rgba(17,17,17,0.08)] -translate-y-0.5'
+                      : 'bg-white/80 border-[#111111]/[0.09] hover:bg-white hover:border-[#CC6B32]/35 shadow-[0_8px_24px_rgba(17,17,17,0.03)]'
+                  }`}
                 >
-                  <h3
-                    style={SERIF_STYLE}
-                    className="font-normal text-[28px] sm:text-[30px] leading-none text-[#111111]"
-                  >
-                    {step.title}
-                  </h3>
-                  <p className="text-[14px] leading-relaxed !text-[#111111]/75">{step.detail}</p>
-                </div>
-              ))}
-            </div>
+                  {/* Subtle top accent progress sheen */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-0 left-6 right-6 h-[2px] rounded-full transition-opacity duration-300 ${
+                      isHighlighted
+                        ? 'bg-gradient-to-r from-[#CC6B32] via-[#E3854F] to-transparent opacity-100'
+                        : 'bg-[#CC6B32]/40 opacity-0 group-hover:opacity-60'
+                    }`}
+                  />
+
+                  <div className="space-y-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border transition-colors duration-200 ${
+                          isHighlighted
+                            ? 'bg-[#CC6B32] border-[#CC6B32] text-white shadow-[0_8px_18px_rgba(204,107,50,0.28)]'
+                            : 'bg-[#FBF4EC] border-[#CC6B32]/20 text-[#CC6B32]'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F4EE] border border-[#111111]/[0.07] px-3 py-1 text-[10.5px] font-mono uppercase tracking-[0.14em] text-[#454840]">
+                        <span>{step.tag}</span>
+                        {index < WORK_STEPS.length - 1 ? (
+                          <ArrowRight
+                            className={`h-3 w-3 transition-transform duration-200 ${
+                              isHighlighted
+                                ? 'text-[#CC6B32] translate-x-0.5'
+                                : 'text-[#111111]/35'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        ) : null}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      <h3
+                        style={SERIF_STYLE}
+                        className="font-normal text-[30px] sm:text-[34px] leading-[1.02] text-[#111111]"
+                      >
+                        {step.title}
+                      </h3>
+                      <p className="text-[14.5px] leading-relaxed !text-[#111111]/75">
+                        {step.detail}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#111111]/[0.07] flex flex-wrap items-center gap-2">
+                    {step.highlights.map((chip) => (
+                      <span
+                        key={chip}
+                        className={`inline-flex items-center rounded-full px-3 py-1 text-[11.5px] font-medium transition-colors duration-200 ${
+                          isHighlighted
+                            ? 'bg-[#FBF4EC] text-[#111111] border border-[#CC6B32]/25'
+                            : 'bg-[#F4F4EE]/90 text-[#454840] border border-[#111111]/[0.06]'
+                        }`}
+                      >
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
