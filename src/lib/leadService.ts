@@ -16,6 +16,8 @@ export interface QuotePayload {
   phone: string;
   companyName: string;
   selectedServices: ServiceSlug[];
+  customSelected?: boolean;
+  customRequirement?: string;
   projectBrief: string;
   websiteUrl: string;
   companyFax: string;
@@ -26,6 +28,7 @@ export interface QuoteValidationErrors {
   workEmail?: string;
   phone?: string;
   selectedServices?: string;
+  customRequirement?: string;
   projectBrief?: string;
 }
 
@@ -90,8 +93,15 @@ export function validateQuotePayload(payload: QuotePayload): QuoteValidationErro
     errors.phone = 'Please enter a valid phone or WhatsApp number (7–16 digits).';
   }
 
-  if (payload.selectedServices.length === 0) {
-    errors.selectedServices = 'Select at least one capability pillar to scope.';
+  if (payload.selectedServices.length === 0 && !payload.customSelected) {
+    errors.selectedServices = 'Select at least one capability pillar or Custom Requirement.';
+  }
+
+  const trimmedCustom = payload.customRequirement?.trim() ?? '';
+  if (payload.customSelected && trimmedCustom.length < 3) {
+    errors.customRequirement = 'Please enter your custom requirement (at least 3 characters).';
+  } else if (trimmedCustom.length > 160) {
+    errors.customRequirement = 'Custom requirement cannot exceed 160 characters.';
   }
 
   if (trimmedBrief.length < 10) {
@@ -103,16 +113,46 @@ export function validateQuotePayload(payload: QuotePayload): QuoteValidationErro
   return errors;
 }
 
+interface EmailDispatchMeta {
+  subject: string;
+  replyTo: string;
+  fields: Record<string, string>;
+}
+
 async function dispatchSubmission(
   referenceId: string,
   webhookPayload: Record<string, unknown>,
-  formSubmitPayload: Record<string, unknown>
+  emailMeta: EmailDispatchMeta
 ): Promise<{ ok: true; mode: 'webhook' | 'email' | 'fallback'; referenceId: string }> {
   const customWebhookUrl = process.env.NEXT_PUBLIC_LEAD_WEBHOOK_URL?.trim();
-  const endpointUrl =
-    customWebhookUrl && customWebhookUrl.length > 0
-      ? customWebhookUrl
+  const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+
+  const useWebhook = Boolean(customWebhookUrl && customWebhookUrl.length > 0);
+  const useWeb3Forms = !useWebhook && Boolean(web3FormsKey && web3FormsKey.length > 0);
+
+  const endpointUrl = useWebhook
+    ? (customWebhookUrl as string)
+    : useWeb3Forms
+      ? 'https://api.web3forms.com/submit'
       : `https://formsubmit.co/ajax/${SITE_CONFIG.email}`;
+
+  const bodyPayload = useWebhook
+    ? webhookPayload
+    : useWeb3Forms
+      ? {
+          access_key: web3FormsKey,
+          subject: emailMeta.subject,
+          from_name: 'Aurexon Website',
+          replyto: emailMeta.replyTo,
+          ...emailMeta.fields,
+        }
+      : {
+          ...emailMeta.fields,
+          _replyto: emailMeta.replyTo,
+          _subject: emailMeta.subject,
+          _template: 'table',
+          _captcha: 'false',
+        };
 
   const controller = new AbortController();
   const timeoutId = window.setTimeout(() => controller.abort(), 10000);
@@ -124,7 +164,7 @@ async function dispatchSubmission(
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify(customWebhookUrl ? webhookPayload : formSubmitPayload),
+      body: JSON.stringify(bodyPayload),
       signal: controller.signal,
     });
 
@@ -132,7 +172,7 @@ async function dispatchSubmission(
       return { ok: true, mode: 'fallback', referenceId };
     }
 
-    if (!customWebhookUrl) {
+    if (!useWebhook) {
       const data = (await response.json().catch(() => null)) as {
         success?: boolean | string;
       } | null;
@@ -144,7 +184,7 @@ async function dispatchSubmission(
 
     return {
       ok: true,
-      mode: customWebhookUrl ? 'webhook' : 'email',
+      mode: useWebhook ? 'webhook' : 'email',
       referenceId,
     };
   } catch {
@@ -168,9 +208,16 @@ export async function submitQuoteRequest(
     return { ok: false, mode: 'validation_error', referenceId, errors };
   }
 
-  const selectedLabels = payload.selectedServices
-    .map((slug) => SERVICES.find((item) => item.slug === slug)?.name ?? slug)
-    .join(', ');
+  const trimmedCustom = payload.customSelected ? payload.customRequirement?.trim() ?? '' : '';
+  const selectedServiceNames = payload.selectedServices.map(
+    (slug) => SERVICES.find((item) => item.slug === slug)?.name ?? slug
+  );
+  const selectedLabels = (
+    trimmedCustom
+      ? [...selectedServiceNames, `Custom: ${trimmedCustom}`]
+      : selectedServiceNames
+  ).join(', ');
+  const submittedAt = new Date().toISOString();
 
   return dispatchSubmission(
     referenceId,
@@ -181,24 +228,26 @@ export async function submitQuoteRequest(
       phone: payload.phone.trim(),
       companyName: payload.companyName.trim(),
       selectedServices: payload.selectedServices,
+      ...(trimmedCustom ? { customRequirement: trimmedCustom } : {}),
       projectBrief: payload.projectBrief.trim(),
-      submittedAt: new Date().toISOString(),
+      submittedAt,
       source: 'aurexon.tech/contact',
     },
     {
-      referenceId,
-      name: payload.fullName.trim(),
-      email: payload.workEmail.trim(),
-      _replyto: payload.workEmail.trim(),
-      phone: payload.phone.trim(),
-      company: payload.companyName.trim() || 'Not specified',
-      capabilities: selectedLabels,
-      message: payload.projectBrief.trim(),
-      _subject: `New Aurexon Contact Enquiry (${referenceId}) — ${payload.fullName.trim()}`,
-      _template: 'table',
-      _captcha: 'false',
-      submittedAt: new Date().toISOString(),
-      source: 'aurexon.tech/contact',
+      subject: `New Aurexon Contact Enquiry (${referenceId}) — ${payload.fullName.trim()}`,
+      replyTo: payload.workEmail.trim(),
+      fields: {
+        referenceId,
+        name: payload.fullName.trim(),
+        email: payload.workEmail.trim(),
+        phone: payload.phone.trim(),
+        company: payload.companyName.trim() || 'Not specified',
+        capabilities: selectedLabels,
+        ...(trimmedCustom ? { customRequirement: trimmedCustom } : {}),
+        message: payload.projectBrief.trim(),
+        submittedAt,
+        source: 'aurexon.tech/contact',
+      },
     }
   );
 }
@@ -234,6 +283,8 @@ export async function submitCareerApplication(
     return { ok: false, mode: 'validation_error', referenceId, errors };
   }
 
+  const submittedAt = new Date().toISOString();
+
   return dispatchSubmission(
     referenceId,
     {
@@ -244,23 +295,23 @@ export async function submitCareerApplication(
       phone: payload.phone.trim(),
       portfolioUrl: payload.portfolioUrl.trim(),
       note: payload.note.trim(),
-      submittedAt: new Date().toISOString(),
+      submittedAt,
       source: 'aurexon.tech/careers',
     },
     {
-      referenceId,
-      role: payload.roleTitle,
-      name: payload.applicantName.trim(),
-      email: payload.email.trim(),
-      _replyto: payload.email.trim(),
-      phone: payload.phone.trim(),
-      portfolio: payload.portfolioUrl.trim(),
-      message: payload.note.trim(),
-      _subject: `Career Application (${referenceId}) — ${payload.roleTitle} — ${payload.applicantName.trim()}`,
-      _template: 'table',
-      _captcha: 'false',
-      submittedAt: new Date().toISOString(),
-      source: 'aurexon.tech/careers',
+      subject: `Career Application (${referenceId}) — ${payload.roleTitle} — ${payload.applicantName.trim()}`,
+      replyTo: payload.email.trim(),
+      fields: {
+        referenceId,
+        role: payload.roleTitle,
+        name: payload.applicantName.trim(),
+        email: payload.email.trim(),
+        phone: payload.phone.trim(),
+        portfolio: payload.portfolioUrl.trim(),
+        message: payload.note.trim(),
+        submittedAt,
+        source: 'aurexon.tech/careers',
+      },
     }
   );
 }

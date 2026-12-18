@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight,
   BarChart3,
@@ -11,6 +11,7 @@ import {
   Globe,
   Layers,
   MessageCircle,
+  PenLine,
   Share2,
   Sparkles,
   TrendingUp,
@@ -26,6 +27,8 @@ import {
   type QuoteValidationErrors,
 } from '@/lib/leadService';
 
+const MAX_CUSTOM_REQUIREMENT_LENGTH = 160;
+
 const SERVICE_ICON_MAP: Record<ServiceSlug, LucideIcon> = {
   'performance-marketing': TrendingUp,
   'social-media-marketing': Share2,
@@ -35,6 +38,65 @@ const SERVICE_ICON_MAP: Record<ServiceSlug, LucideIcon> = {
   'erp-management': Layers,
   'custom-dashboards': BarChart3,
 };
+
+interface CapabilityOptionButtonProps {
+  title: string;
+  subtitle: string;
+  icon: LucideIcon;
+  selected: boolean;
+  onToggle: () => void;
+}
+
+function CapabilityOptionButton({
+  title,
+  subtitle,
+  icon: Icon,
+  selected,
+  onToggle,
+}: CapabilityOptionButtonProps) {
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onToggle}
+      className={`group rounded-xl border p-3.5 flex items-center justify-between gap-3 text-left transition-all duration-200 touch-manipulation active:scale-[0.985] ${
+        selected
+          ? 'bg-[#FBF4EC] border-[#DB5801]/55 shadow-[0_6px_18px_rgba(219,88,1,0.08)]'
+          : 'bg-[#F3F3EC]/60 border-[#111111]/[0.09] hover:bg-[#F3F3EC] hover:border-[#111111]/[0.20]'
+      }`}
+    >
+      <div className="flex items-center gap-3 min-w-0">
+        <span
+          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+            selected
+              ? 'bg-[#DB5801] text-white border-[#DB5801]'
+              : 'bg-white text-[#454840] border-[#111111]/[0.08] group-hover:text-[#DB5801]'
+          }`}
+          aria-hidden="true"
+        >
+          <Icon className="h-4 w-4" />
+        </span>
+        <div className="min-w-0">
+          <div className="text-[13.5px] font-semibold leading-tight truncate text-[#111111]">
+            {title}
+          </div>
+          <div className="text-[11px] text-[#6E7167] truncate mt-0.5">{subtitle}</div>
+        </div>
+      </div>
+
+      <span
+        className={`h-5 w-5 shrink-0 rounded-md border flex items-center justify-center transition-all ${
+          selected
+            ? 'border-[#DB5801] bg-[#DB5801] text-white'
+            : 'border-[#111111]/[0.18] bg-white text-transparent'
+        }`}
+        aria-hidden="true"
+      >
+        <Check className="h-3.5 w-3.5" />
+      </span>
+    </button>
+  );
+}
 
 export function QuoteForm() {
   const searchParams = useSearchParams();
@@ -47,6 +109,10 @@ export function QuoteForm() {
   const [selectedServices, setSelectedServices] = useState<ServiceSlug[]>(() =>
     isValidServiceSlug(initialServiceParam) ? [initialServiceParam] : ['performance-marketing']
   );
+  const [customSelected, setCustomSelected] = useState(
+    () => initialServiceParam === 'custom'
+  );
+  const [customRequirement, setCustomRequirement] = useState('');
   const [projectBrief, setProjectBrief] = useState('');
   const [websiteUrl, setWebsiteUrl] = useState('');
   const [companyFax, setCompanyFax] = useState('');
@@ -57,6 +123,10 @@ export function QuoteForm() {
 
   useEffect(() => {
     const param = searchParams.get('service');
+    if (param === 'custom') {
+      setCustomSelected(true);
+      return;
+    }
     if (isValidServiceSlug(param)) {
       setSelectedServices((prev) => (prev.includes(param) ? prev : [param, ...prev]));
     }
@@ -71,6 +141,17 @@ export function QuoteForm() {
     }
   };
 
+  const toggleCustom = () => {
+    setCustomSelected((prev) => !prev);
+    if (errors.selectedServices || errors.customRequirement) {
+      setErrors((prev) => ({
+        ...prev,
+        selectedServices: undefined,
+        customRequirement: undefined,
+      }));
+    }
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsSubmitting(true);
@@ -81,6 +162,8 @@ export function QuoteForm() {
       phone,
       companyName,
       selectedServices,
+      customSelected,
+      customRequirement,
       projectBrief,
       websiteUrl,
       companyFax,
@@ -102,6 +185,8 @@ export function QuoteForm() {
     setWorkEmail('');
     setPhone('');
     setCompanyName('');
+    setCustomSelected(false);
+    setCustomRequirement('');
     setProjectBrief('');
     setWebsiteUrl('');
     setCompanyFax('');
@@ -109,15 +194,23 @@ export function QuoteForm() {
     setSubmission(null);
   };
 
+  const totalSelectedCount = selectedServices.length + (customSelected ? 1 : 0);
+
   if (submission && submission.ok) {
     const isFallback = submission.mode === 'fallback';
+    const serviceList = [
+      ...selectedServices,
+      customSelected && customRequirement.trim() ? `Custom: ${customRequirement.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join(', ');
     const prefilledSummary = [
       `Reference: ${submission.referenceId}`,
       `Name: ${fullName.trim()}`,
       companyName.trim() ? `Company: ${companyName.trim()}` : null,
       `Email: ${workEmail.trim()}`,
       `Phone: ${phone.trim()}`,
-      `Services: ${selectedServices.join(', ')}`,
+      `Services: ${serviceList}`,
       `Brief: ${projectBrief.trim()}`,
     ]
       .filter(Boolean)
@@ -245,8 +338,8 @@ export function QuoteForm() {
           >
             Select Capabilities to Scope *
           </span>
-          <span className="rounded-full bg-[#FBF4EC] border border-[#DB5801]/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#DB5801] tabular-nums">
-            {selectedServices.length} selected
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#FBF4EC] border border-[#DB5801]/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#DB5801] tabular-nums">
+            {totalSelectedCount} selected
           </span>
         </div>
 
@@ -255,56 +348,72 @@ export function QuoteForm() {
           aria-labelledby="capabilities-group-label"
           className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
         >
-          {SERVICES.map((service) => {
-            const isSelected = selectedServices.includes(service.slug);
-            const Icon = SERVICE_ICON_MAP[service.slug];
-            return (
-              <button
-                key={service.slug}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => toggleService(service.slug)}
-                className={`group rounded-xl border p-3.5 flex items-center justify-between gap-3 text-left transition-all duration-200 touch-manipulation active:scale-[0.985] ${
-                  isSelected
-                    ? 'bg-[#FBF4EC] border-[#DB5801]/55 shadow-[0_6px_18px_rgba(219,88,1,0.08)]'
-                    : 'bg-[#F3F3EC]/60 border-[#111111]/[0.09] hover:bg-[#F3F3EC] hover:border-[#111111]/[0.20]'
-                }`}
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span
-                    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
-                      isSelected
-                        ? 'bg-[#DB5801] text-white border-[#DB5801]'
-                        : 'bg-white text-[#454840] border-[#111111]/[0.08] group-hover:text-[#DB5801]'
-                    }`}
-                    aria-hidden="true"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="text-[13.5px] font-semibold leading-tight truncate text-[#111111]">
-                      {service.name}
-                    </div>
-                    <div className="text-[11px] text-[#6E7167] truncate mt-0.5">
-                      {service.shortTitle}
-                    </div>
-                  </div>
-                </div>
+          {SERVICES.map((service) => (
+            <CapabilityOptionButton
+              key={service.slug}
+              title={service.name}
+              subtitle={service.shortTitle}
+              icon={SERVICE_ICON_MAP[service.slug]}
+              selected={selectedServices.includes(service.slug)}
+              onToggle={() => toggleService(service.slug)}
+            />
+          ))}
 
-                <span
-                  className={`h-5 w-5 shrink-0 rounded-md border flex items-center justify-center transition-all ${
-                    isSelected
-                      ? 'border-[#DB5801] bg-[#DB5801] text-white'
-                      : 'border-[#111111]/[0.18] bg-white text-transparent'
-                  }`}
-                  aria-hidden="true"
-                >
-                  <Check className="h-3.5 w-3.5" />
-                </span>
-              </button>
-            );
-          })}
+          <CapabilityOptionButton
+            title="Custom Requirement"
+            subtitle="Other / Bespoke Scope"
+            icon={PenLine}
+            selected={customSelected}
+            onToggle={toggleCustom}
+          />
         </div>
+
+        <AnimatePresence initial={false}>
+          {customSelected ? (
+            <motion.div
+              key="custom-requirement-field"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="pt-1.5 space-y-1.5">
+                <div className="flex items-center justify-between gap-3">
+                  <label
+                    htmlFor="customRequirement"
+                    className="block text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+                  >
+                    Custom Requirement / Scope *
+                  </label>
+                  <span className="shrink-0 whitespace-nowrap font-mono text-[11px] text-[#6E7167] tabular-nums">
+                    {customRequirement.length} / {MAX_CUSTOM_REQUIREMENT_LENGTH}
+                  </span>
+                </div>
+                <input
+                  id="customRequirement"
+                  name="customRequirement"
+                  type="text"
+                  maxLength={MAX_CUSTOM_REQUIREMENT_LENGTH}
+                  required={customSelected}
+                  value={customRequirement}
+                  onChange={(e) => {
+                    setCustomRequirement(e.target.value);
+                    if (errors.customRequirement) {
+                      setErrors((prev) => ({ ...prev, customRequirement: undefined }));
+                    }
+                  }}
+                  className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] focus:outline-none transition-all"
+                />
+                {errors.customRequirement ? (
+                  <p role="alert" className="text-[12px] font-medium text-[#DB5801]">
+                    {errors.customRequirement}
+                  </p>
+                ) : null}
+              </div>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
 
         {errors.selectedServices ? (
           <p role="alert" className="text-[12.5px] font-medium text-[#DB5801]">
