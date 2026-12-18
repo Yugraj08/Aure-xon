@@ -12,7 +12,7 @@ import {
 function FooterColumnHeading({ title }: { title: string }) {
   return (
     <div className="flex pb-3 border-b border-black/[0.08]">
-      <h3 className="group relative inline-flex items-center cursor-default">
+      <div className="group relative inline-flex items-center cursor-default">
         <span className="inline-block origin-left text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-primary transition-[color,transform] duration-300 ease-out group-hover:text-pearl group-hover:scale-[1.06]">
           {title}
         </span>
@@ -20,7 +20,7 @@ function FooterColumnHeading({ title }: { title: string }) {
           aria-hidden="true"
           className="pointer-events-none absolute left-0 right-0 -bottom-[13px] h-[1.5px] origin-left scale-x-0 bg-gold-primary transition-transform duration-300 ease-out group-hover:scale-x-100"
         />
-      </h3>
+      </div>
     </div>
   );
 }

@@ -28,7 +28,9 @@ export function generateMetadata({ params }: BlogArticlePageProps): Metadata {
     },
     openGraph: {
       type: 'article',
+      locale: 'en_IN',
       publishedTime: post.publishedAt,
+      authors: [SITE_CONFIG.brandName],
       url: `${SITE_CONFIG.siteUrl}${canonicalPath}`,
       title: post.seoTitle,
       description: post.seoDescription,
@@ -61,15 +63,23 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
     '@type': 'Article',
     headline: post.title,
     description: post.seoDescription,
+    image: [`${SITE_CONFIG.siteUrl}/images/og-image.png`],
+    keywords: post.keywords.join(', '),
+    articleSection: post.category,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     mainEntityOfPage: canonicalUrl,
+    isPartOf: {
+      '@id': `${SITE_CONFIG.siteUrl}/#website`,
+    },
     author: {
+      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
       '@type': 'Organization',
       name: SITE_CONFIG.brandName,
       url: SITE_CONFIG.siteUrl,
     },
     publisher: {
+      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
       '@type': 'Organization',
       name: SITE_CONFIG.brandName,
       logo: {

@@ -45,6 +45,18 @@ export const metadata: Metadata = {
   },
   description:
     'Aurexon Technologies unifies Meta & Google performance marketing, custom websites, WhatsApp Business API bots, ERP management, and live KPI dashboards.',
+  keywords: [
+    'digital marketing agency',
+    'software development company',
+    'website development agency',
+    'WhatsApp Business API bot',
+    'custom ERP development',
+    'custom KPI dashboards',
+    'Aurexon Technologies',
+  ],
+  authors: [{ name: SITE_CONFIG.brandName, url: SITE_CONFIG.siteUrl }],
+  creator: SITE_CONFIG.brandName,
+  publisher: SITE_CONFIG.brandName,
   icons: {
     icon: '/icon.png',
     shortcut: '/icon.png',
@@ -77,6 +89,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
   },
   verification: {
     google: 'EeqLucmNQdvThq4E716fBg644uGDXwR8Jus9My2NNcQ',
@@ -86,12 +105,21 @@ export const metadata: Metadata = {
 const ORGANIZATION_SCHEMA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${SITE_CONFIG.siteUrl}/#organization`,
   name: SITE_CONFIG.brandName,
-  url: SITE_CONFIG.siteUrl,
+  url: `${SITE_CONFIG.siteUrl}/`,
   logo: `${SITE_CONFIG.siteUrl}/icon.png`,
   email: SITE_CONFIG.email,
   telephone: SITE_CONFIG.whatsappDisplay,
   slogan: SITE_CONFIG.tagline,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: SITE_CONFIG.whatsappDisplay,
+    email: SITE_CONFIG.email,
+    contactType: 'sales',
+    areaServed: ['IN', 'AE', 'GB', 'US'],
+    availableLanguage: ['English', 'Hindi'],
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: '401, Shreeji, 4th Floor, Vasna Road',
@@ -112,6 +140,19 @@ const ORGANIZATION_SCHEMA: Record<string, unknown> = {
   ],
 };
 
+const WEBSITE_SCHEMA: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_CONFIG.siteUrl}/#website`,
+  url: `${SITE_CONFIG.siteUrl}/`,
+  name: SITE_CONFIG.brandName,
+  description:
+    'Unified digital marketing, sub-2-second website engineering, official WhatsApp Business API bots, custom ERPs, and executive KPI dashboards.',
+  publisher: {
+    '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -124,6 +165,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col bg-canvas text-pearl antialiased">
         <JsonLd data={ORGANIZATION_SCHEMA} />
+        <JsonLd data={WEBSITE_SCHEMA} />
         <SmoothScrollProvider>
           <ScrollProgress />
           <Header />

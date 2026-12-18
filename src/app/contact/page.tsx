@@ -1,31 +1,31 @@
-import type { Metadata } from 'next';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { SITE_CONFIG } from '@/data/navigation';
 import { ContactView } from '@/features/contact/ContactView';
+import { buildPageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
+  path: '/contact/',
   title: 'Contact Us & System Audit | Aurexon Technologies',
   description:
-    'Request a scoped quote and 72-hour technical audit for Meta and Google Ads, custom websites, WhatsApp Business API bots, ERP, or KPI dashboards.',
-  alternates: {
-    canonical: '/contact/',
-  },
-  openGraph: {
-    type: 'website',
-    url: `${SITE_CONFIG.siteUrl}/contact/`,
-    title: 'Contact Us & System Audit | Aurexon Technologies',
-    description:
-      'Scope your performance marketing, custom website, WhatsApp API automation, ERP management, or KPI dashboard deployment.',
-    siteName: SITE_CONFIG.brandName,
-    images: [
-      {
-        url: '/images/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Contact Aurexon Technologies',
-      },
-    ],
-  },
+    'Contact Aurexon Technologies for a scoped quote and 72-hour technical audit across performance ads, custom websites, WhatsApp bots, ERP, or KPI dashboards.',
+  ogDescription:
+    'Scope your performance marketing, custom website, WhatsApp API automation, ERP management, or KPI dashboard deployment with Aurexon.',
+  imageAlt: 'Contact Aurexon Technologies',
+  keywords: [
+    'contact Aurexon',
+    'digital marketing audit quote',
+    'WhatsApp Business API consultation',
+    'custom ERP consultation Vadodara',
+  ],
+});
+
+const CONTACT_PAGE_SCHEMA: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: `${SITE_CONFIG.siteUrl}/contact/`,
+  name: 'Contact Us & System Audit | Aurexon Technologies',
+  isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
+  mainEntity: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
 };
 
 const BREADCRUMB_SCHEMA: Record<string, unknown> = {
@@ -50,6 +50,7 @@ const BREADCRUMB_SCHEMA: Record<string, unknown> = {
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={CONTACT_PAGE_SCHEMA} />
       <JsonLd data={BREADCRUMB_SCHEMA} />
       <ContactView />
     </>

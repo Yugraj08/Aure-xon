@@ -4,9 +4,11 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ArrowUpRight } from 'lucide-react';
+import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { COMPANY_PRINCIPLES } from '@/data/company';
+import { ABOUT_FAQS } from '@/data/pageFaqs';
 import { useGsapContext } from '@/hooks/useGsapContext';
 
 const SERIF_STYLE = {
@@ -417,6 +419,13 @@ export function AboutView({ serifClassName }: AboutViewProps) {
           </div>
         </div>
       </section>
+
+      <FaqAccordion
+        variant="editorial"
+        eyebrow="FAQs · About Aurexon"
+        heading="Common questions before partnering with Aurexon."
+        items={ABOUT_FAQS}
+      />
     </div>
   );
 }

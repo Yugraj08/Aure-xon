@@ -2,6 +2,7 @@ import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { SITE_CONFIG } from '@/data/navigation';
 import { getServiceBySlug, HOME_CASE_PREVIEWS, type ServiceDefinition } from '@/data/services';
+import { SERVICE_IMAGE_MAP } from '@/data/serviceMedia';
 import { ServiceInteractiveShowcase } from '@/features/services/ServiceInteractiveShowcase';
 
 interface ServicePageTemplateProps {
@@ -22,7 +23,10 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
     serviceType: service.name,
     description: service.seoDescription,
     url: canonicalUrl,
+    category: service.shortTitle,
+    image: `${SITE_CONFIG.siteUrl}${SERVICE_IMAGE_MAP[service.slug].src}`,
     provider: {
+      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
       '@type': 'Organization',
       name: SITE_CONFIG.brandName,
       url: SITE_CONFIG.siteUrl,
