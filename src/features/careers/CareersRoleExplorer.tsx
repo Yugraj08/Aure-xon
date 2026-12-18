@@ -290,7 +290,7 @@ export function CareersRoleExplorer() {
             Don&apos;t see your exact title listed?
           </h3>
           <p className="text-[14px] text-[#454840]">
-            If you ship exceptional code, performance creatives, or CRM automations, share your work
+            If you craft intuitive UI/UX systems or build reliable backend software, share your work
             directly with our leads.
           </p>
         </div>

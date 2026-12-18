@@ -192,24 +192,24 @@ export const ABOUT_FAQS: readonly ServiceFaqItem[] = [
 
 export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
-    question: 'What does Aurexon look for when hiring engineers, marketers, and automation builders?',
+    question: 'What does Aurexon look for when hiring designers and software engineers?',
     answer:
-      'We value ownership, shipped proof over buzzwords, and systems thinking—whether that is sub-2-second Next.js code, high-ROAS Meta/Google creative testing, WhatsApp webhook engineering, or clean ERP workflow design.',
+      'We value ownership, shipped proof over buzzwords, and systems thinking—whether that is intuitive UI/UX design systems in Figma, scalable Java & Spring Boot backend services, or reliable API integrations.',
   },
   {
     question: 'How does the Aurexon hiring process work?',
     answer:
-      'Our process is fast and practical: an initial portfolio or GitHub review, a focused real-world technical or strategy exercise, and a direct founder/lead conversation—with zero multi-week committee delays.',
+      'Our process is fast and practical: an initial portfolio or GitHub review, a focused real-world design or coding exercise, and a direct founder/lead conversation—with zero multi-week committee delays.',
   },
   {
     question: 'Can I apply if my exact role is not listed on the Careers page?',
     answer:
-      'Yes. Send your portfolio, GitHub, or campaign case studies to info@aurexon.tech—we regularly create roles for builders and strategists who raise our engineering and growth bar.',
+      'Yes. Use the Open Talent Track or send your Figma portfolio or GitHub to info@aurexon.tech—we regularly evaluate strong designers and engineers who raise our product bar.',
   },
   {
     question: 'Are roles remote, hybrid, or on-site in Vadodara?',
     answer:
-      'Engineering and automation roles are hybrid from our Vadodara studio, select growth strategy roles support remote across India, and creative/video production roles are on-site for studio collaboration.',
+      'UI/UX design and engineering roles are hybrid from our Vadodara studio, with flexible coordination options discussed during founder alignment based on seniority and collaboration needs.',
   },
   {
     question: 'How quickly do candidates hear back after applying?',
@@ -219,12 +219,12 @@ export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'What kind of projects will I work on in my first 30 days?',
     answer:
-      'You will ship production work immediately—from optimizing Next.js Core Web Vitals and live Meta CAPI funnels to deploying WhatsApp Cloud API flows and ERP webhook pipelines.',
+      'You will ship production work immediately—from designing conversion-focused product interfaces and component libraries to building scalable Java APIs, database workflows, and client integrations.',
   },
   {
-    question: 'What should I include in my application email?',
+    question: 'What should I include in my application?',
     answer:
-      'Include links to 2–3 shipped projects, live URLs, GitHub repos, or ad/creative case studies along with a brief note on what you built and the measurable outcome.',
+      'Include links to 2–3 shipped projects, Figma case studies, or GitHub repositories along with a brief note on what you built and your specific contribution.',
   },
 ];
 

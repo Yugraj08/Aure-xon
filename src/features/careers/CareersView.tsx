@@ -15,8 +15,8 @@ export function CareersView() {
   return (
     <div className="bg-[#F3F3EC]">
       <PageHeader
-        title="Build systems that scale."
-        description="A lean team of engineers, performance marketers, automation builders, and creative strategists shipping measurable impact."
+        title="Careers at Aurexon Technologies"
+        description="Build systems that scale — join a lean team of engineers, performance marketers, automation builders, and creative strategists shipping measurable impact."
         meta={
           <Breadcrumbs
             items={[

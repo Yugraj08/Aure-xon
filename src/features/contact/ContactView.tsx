@@ -120,8 +120,8 @@ export function ContactView() {
   return (
     <div ref={containerRef} className="bg-[#F3F3EC]">
       <PageHeader
-        title="Let’s build your next growth & software leap."
-        description="Configure your scope below or reach our engineering leads directly. Receive a tailored technical audit, sprint architecture, and commercial quote within 72 hours."
+        title="Contact Aurexon Technologies"
+        description="Let’s build your next growth & software leap. Configure your scope below or reach our engineering leads directly for a tailored technical audit, sprint architecture, and commercial quote within 72 hours."
         meta={
           <Breadcrumbs
             items={[

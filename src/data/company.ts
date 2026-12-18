@@ -90,62 +90,32 @@ export const COMPANY_PRINCIPLES: readonly CompanyPrinciple[] = [
 export const OPEN_ROLES: readonly OpenRole[] = [
   {
     index: '01',
-    slug: 'full-stack-nextjs-engineer',
-    title: 'Full-Stack Next.js & TypeScript Engineer',
-    department: 'Web & ERP Engineering',
+    slug: 'ui-ux-designer',
+    title: 'UI/UX Designer',
+    department: 'Product & Design',
     location: 'Vadodara / Hybrid',
     type: 'Full-time',
     summary:
-      'Architect high-speed Next.js marketing platforms, custom ERP portals, and real-time executive KPI dashboards.',
+      'Design intuitive web platforms, SaaS dashboards, design systems, and user-centered product journeys across web and mobile.',
     requirements: [
-      '2+ years production experience with Next.js (App Router), React, and strict TypeScript',
-      'Strong command of PostgreSQL/REST/webhook integrations and Core Web Vitals optimization',
-      'Ability to own features end-to-end from schema design to accessible Tailwind UI',
+      '2+ years designing production websites, SaaS dashboards, or mobile-first experiences in Figma',
+      'Strong command of typography, responsive layouts, micro-interactions, and accessibility contrast standards',
+      'Clear component handoff, interactive prototyping, and close collaboration with software engineers',
     ],
   },
   {
     index: '02',
-    slug: 'performance-marketing-strategist',
-    title: 'Performance Marketing Strategist (Meta & Google)',
-    department: 'Growth & Acquisition',
-    location: 'Vadodara / Remote (IN)',
-    type: 'Full-time',
-    summary:
-      'Own full-funnel paid acquisition across Meta Ads, Google Search/Shopping, and conversion tracking via CAPI & GTM.',
-    requirements: [
-      'Proven track record scaling B2B lead-gen or D2C ROAS across Meta and Google Ads',
-      'Hands-on fluency with server-side Conversion API (CAPI), GA4, and landing-page CRO',
-      'Clear analytical communication directly with founders and creative editors',
-    ],
-  },
-  {
-    index: '03',
-    slug: 'whatsapp-automation-solutions-engineer',
-    title: 'Automation & WhatsApp API Solutions Engineer',
-    department: 'Automation & Integrations',
+    slug: 'java-developer',
+    title: 'Java Developer',
+    department: 'Backend Engineering',
     location: 'Vadodara / Hybrid',
     type: 'Full-time',
     summary:
-      'Build official WhatsApp Business API flows, CRM/ERP webhook bridges, and AI-assisted lead qualification pipelines.',
+      'Build reliable backend services, RESTful APIs, ERP integrations, and scalable workflow automation using Java and Spring Boot.',
     requirements: [
-      'Experience with Node.js/TypeScript APIs, webhooks, and official WhatsApp Cloud API',
-      'Familiarity with CRM/ERP data modeling, queue retries, and structured payload validation',
-      'Strong debugging discipline for multi-step third-party API integrations',
-    ],
-  },
-  {
-    index: '04',
-    slug: 'creative-strategist-ugc-editor',
-    title: 'Creative Strategist & Performance Video Editor',
-    department: 'Branding & Creative',
-    location: 'Vadodara / On-site',
-    type: 'Full-time',
-    summary:
-      'Script, direct, and edit high-converting hooks, Reels, and UGC performance creatives backed by ad retention metrics.',
-    requirements: [
-      'Portfolio of high-retention short-form ad creatives for Meta Reels / YouTube Shorts',
-      'Strong sense of typography, pacing, and hook-to-CTA storytelling',
-      'Comfort iterating creative angles rapidly based on thumbstop and CPA data',
+      '2+ years production experience with Core Java (17+), Spring Boot, and REST API architecture',
+      'Strong command of PostgreSQL/MySQL query design, authentication, and third-party webhook integrations',
+      'Clean object-oriented code discipline, unit testing, and collaborative Git-based delivery',
     ],
   },
 ];
@@ -155,13 +125,13 @@ export const HIRING_PROCESS: readonly HiringStep[] = [
     index: '01',
     title: 'Work & Portfolio Review',
     detail:
-      'Send your GitHub, live sites, ad account case studies, or creative reel—no generic cover letters required.',
+      'Send your Figma portfolio, GitHub, or live shipped projects—no generic cover letters required.',
   },
   {
     index: '02',
-    title: 'Practical Build or Audit',
+    title: 'Practical Build or Design Task',
     detail:
-      'A focused, real-world problem (code review, funnel audit, or creative breakdown) aligned with what you would ship here.',
+      'A focused, real-world exercise (UI/UX flow critique or Java backend problem) aligned with what you would ship here.',
   },
   {
     index: '03',

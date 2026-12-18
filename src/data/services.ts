@@ -380,9 +380,9 @@ export const SERVICES: readonly ServiceDefinition[] = [
     name: 'Website Development',
     shortTitle: 'Web Engineering',
     eyebrow: '04 · DIGITAL FLAGSHIP',
-    headline: 'Sub-2-second websites and stores built for SEO, AEO & conversion.',
+    headline: 'Website development for businesses and e-commerce',
     summary:
-      'Custom Next.js business platforms, high-converting landing pages, and Shopify or WooCommerce stores engineered to pass Core Web Vitals.',
+      'Custom Next.js business platforms, high-converting landing pages, and Shopify or WooCommerce stores engineered for SEO, AEO, Core Web Vitals, and conversion.',
     seoTitle: 'Custom Website Development & Shopify Agency | Aurexon',
     seoDescription:
       'Fast SEO-optimized custom websites, Next.js static builds, Shopify & WooCommerce stores, and high-converting landing pages built in Vadodara, India.',
