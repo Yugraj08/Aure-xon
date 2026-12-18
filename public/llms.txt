@@ -23,7 +23,7 @@
 - [Case Studies](https://www.aurexon.tech/case-studies/): Verified Bottleneck -> Architecture -> Outcome transformation blueprints.
 - [About Us](https://www.aurexon.tech/about/): Operating philosophy, engineering standards, and company overview.
 - [Careers](https://www.aurexon.tech/careers/): Open roles across Next.js engineering, performance marketing, WhatsApp API automation, and creative strategy.
-- [Get a Quote & Audit](https://www.aurexon.tech/contact/): 72-hour technical and funnel scoping request.
+- [Contact Us & System Audit](https://www.aurexon.tech/contact/): Request a tailored technical audit, sprint architecture, and commercial quote within 72 hours.
 
 ## Insights & Guides
 

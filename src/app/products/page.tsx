@@ -4,16 +4,16 @@ import { SITE_CONFIG } from '@/data/navigation';
 import { ProductsView } from '@/features/products/ProductsView';
 
 export const metadata: Metadata = {
-  title: 'Our Products | Aurexon Technologies',
+  title: 'Business Software & AI Products | Aurexon Technologies',
   description:
-    'Explore upcoming software products, automation modules, and operational tools engineered by Aurexon Technologies to streamline growth and business ops.',
+    'Explore business software products, KPI dashboards, WhatsApp API automation tools, and ERP connectors engineered by Aurexon Technologies.',
   alternates: {
     canonical: '/products/',
   },
   openGraph: {
     type: 'website',
     url: `${SITE_CONFIG.siteUrl}/products/`,
-    title: 'Our Products | Aurexon Technologies',
+    title: 'Business Software & AI Products | Aurexon Technologies',
     description:
       'Purpose-built software tools, automation engines, and operational systems engineered by Aurexon Technologies — releasing soon.',
     siteName: SITE_CONFIG.brandName,

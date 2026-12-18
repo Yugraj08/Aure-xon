@@ -4,16 +4,16 @@ import { SITE_CONFIG } from '@/data/navigation';
 import { CareersView } from '@/features/careers/CareersView';
 
 export const metadata: Metadata = {
-  title: 'Careers & Open Roles | Aurexon Technologies',
+  title: 'Careers at Aurexon | Engineering & Growth Roles',
   description:
-    'Explore open engineering, automation, performance marketing, and creative roles at Aurexon Technologies in Vadodara and remote across India.',
+    'Explore careers at Aurexon Technologies across Next.js software engineering, WhatsApp API automation, performance marketing, and creative roles.',
   alternates: {
     canonical: '/careers/',
   },
   openGraph: {
     type: 'website',
     url: `${SITE_CONFIG.siteUrl}/careers/`,
-    title: 'Careers & Open Roles | Aurexon Technologies',
+    title: 'Careers at Aurexon | Engineering & Growth Roles',
     description:
       'Join Aurexon Technologies to build Next.js systems, custom ERPs, WhatsApp Business API bots, and high-ROAS acquisition engines.',
     siteName: SITE_CONFIG.brandName,

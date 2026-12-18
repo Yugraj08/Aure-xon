@@ -13,16 +13,16 @@ const editorialSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: 'About Us | Aurexon Technologies',
+  title: 'About Aurexon | Growth Marketing, Web & ERP Studio',
   description:
-    'Learn how Aurexon Technologies unifies performance marketing, sub-2-second websites, WhatsApp Business API bots, custom ERPs, and live KPI dashboards.',
+    'Learn about Aurexon Technologies and how we unify performance marketing, sub-2-second websites, WhatsApp Business API bots, custom ERPs, and KPI dashboards.',
   alternates: {
     canonical: '/about/',
   },
   openGraph: {
     type: 'website',
     url: `${SITE_CONFIG.siteUrl}/about/`,
-    title: 'About Us | Aurexon Technologies',
+    title: 'About Aurexon | Growth Marketing, Web & ERP Studio',
     description:
       'One engineering and growth partner eliminating agency silos across Meta/Google Ads, web speed, WhatsApp automation, and custom ERPs.',
     siteName: SITE_CONFIG.brandName,

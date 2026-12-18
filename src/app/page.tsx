@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { HomeView } from '@/features/home/HomeView';
 
 export const metadata: Metadata = {
-  title: 'Aurexon Technologies | Growth, Web & ERP Engineering',
+  title: 'Aurexon Technologies | Digital Marketing, Web & ERP Software',
   description:
-    'Bring in qualified customers, convert on sub-2-second websites, and automate operations with WhatsApp API bots, custom ERPs, and live KPI dashboards.',
+    'Digital marketing, sub-2-second website development, WhatsApp Business API automation, custom ERP systems, and live KPI dashboards by Aurexon.',
   alternates: {
     canonical: '/',
   },

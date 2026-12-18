@@ -90,6 +90,7 @@ const ORGANIZATION_SCHEMA: Record<string, unknown> = {
   url: SITE_CONFIG.siteUrl,
   logo: `${SITE_CONFIG.siteUrl}/icon.png`,
   email: SITE_CONFIG.email,
+  telephone: SITE_CONFIG.whatsappDisplay,
   slogan: SITE_CONFIG.tagline,
   address: {
     '@type': 'PostalAddress',
