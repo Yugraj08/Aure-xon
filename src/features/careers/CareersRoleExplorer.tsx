@@ -1,43 +1,63 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import gsap from 'gsap';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, MapPin } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Briefcase,
+  CheckCircle2,
+  ChevronDown,
+  Clock,
+  ExternalLink,
+  MapPin,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { OPEN_ROLES, type OpenRole } from '@/data/company';
 import { SITE_CONFIG } from '@/data/navigation';
 import { useGsapContext } from '@/hooks/useGsapContext';
+import {
+  submitCareerApplication,
+  type CareerSubmissionResult,
+  type CareerValidationErrors,
+} from '@/lib/leadService';
+
+const DEPARTMENTS = ['All Roles', ...Array.from(new Set(OPEN_ROLES.map((r) => r.department)))];
 
 export function CareersRoleExplorer() {
-  const [selectedSlug, setSelectedSlug] = useState<string>(OPEN_ROLES[0]?.slug ?? '');
+  const [selectedDepartment, setSelectedDepartment] = useState<string>('All Roles');
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(OPEN_ROLES[0]?.slug ?? null);
+  const [applyingRole, setApplyingRole] = useState<string | null>(null);
+
+  const [applicantName, setApplicantName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [portfolioUrl, setPortfolioUrl] = useState('');
+  const [note, setNote] = useState('');
+  const [websiteUrl, setWebsiteUrl] = useState('');
+  const [errors, setErrors] = useState<CareerValidationErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submission, setSubmission] = useState<CareerSubmissionResult | null>(null);
+
   const containerRef = useRef<HTMLDivElement>(null);
-  const dossierRef = useRef<HTMLDivElement>(null);
 
-  const activeRole: OpenRole =
-    OPEN_ROLES.find((role) => role.slug === selectedSlug) ?? OPEN_ROLES[0];
-
-  const mailSubject = encodeURIComponent(`Application: ${activeRole.title}`);
-
-  const handleSelectRole = (slug: string) => {
-    setSelectedSlug(slug);
-    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-      window.setTimeout(() => {
-        dossierRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 90);
-    }
-  };
+  const visibleRoles: readonly OpenRole[] =
+    selectedDepartment === 'All Roles'
+      ? OPEN_ROLES
+      : OPEN_ROLES.filter((role) => role.department === selectedDepartment);
 
   useGsapContext(containerRef, () => {
     const scope = containerRef.current;
     if (!scope) return;
 
-    const leftItems = scope.querySelectorAll('[data-role-nav-item]');
-    if (leftItems.length > 0) {
-      gsap.from(leftItems, {
-        y: 18,
+    const cards = scope.querySelectorAll('[data-career-card]');
+    if (cards.length > 0) {
+      gsap.from(cards, {
+        y: 24,
         opacity: 0,
-        duration: 0.58,
-        stagger: 0.065,
+        duration: 0.65,
+        stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -47,181 +67,497 @@ export function CareersRoleExplorer() {
         },
       });
     }
-
-    const panel = scope.querySelector('[data-role-dossier]');
-    if (panel) {
-      gsap.from(panel, {
-        y: 22,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: scope,
-          start: 'top 86%',
-          once: true,
-        },
-      });
-    }
   }, []);
 
+  useEffect(() => {
+    if (!applyingRole) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setApplyingRole(null);
+        setErrors({});
+        setSubmission(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [applyingRole]);
+
+  const openModal = (roleTitle: string) => {
+    setApplyingRole(roleTitle);
+    setErrors({});
+    setSubmission(null);
+  };
+
+  const closeModal = () => {
+    setApplyingRole(null);
+    setErrors({});
+    setSubmission(null);
+  };
+
+  const handleApplySubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!applyingRole) return;
+    setIsSubmitting(true);
+
+    const result = await submitCareerApplication({
+      roleTitle: applyingRole,
+      applicantName,
+      email,
+      phone,
+      portfolioUrl,
+      note,
+      websiteUrl,
+    });
+
+    setIsSubmitting(false);
+    if (!result.ok && result.errors) {
+      setErrors(result.errors);
+      return;
+    }
+
+    setErrors({});
+    setSubmission(result);
+  };
+
   return (
-    <div ref={containerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      {/* Left Column: Interactive Role Index Rail */}
-      <div className="lg:col-span-5 space-y-3">
-        <div className="flex items-center justify-between pb-3 border-b border-[#111111]/[0.08]">
-          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#DB5801]">
-            Open Positions
-          </span>
-          <span className="font-mono text-[11px] text-taupe">
-            {OPEN_ROLES.length} Active Roles
-          </span>
+    <div ref={containerRef} className="space-y-8">
+      {/* Header + Horizontally Scrollable Department Filters */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#DB5801]">
+            <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Open Positions · {OPEN_ROLES.length} Active Roles</span>
+          </div>
+          <h2 className="!text-[clamp(24px,3vw,34px)] text-[#111111]">
+            Find your team &amp; apply directly.
+          </h2>
         </div>
 
-        <div role="tablist" aria-label="Select an open position" className="space-y-2">
-          {OPEN_ROLES.map((role) => {
-            const isSelected = role.slug === activeRole.slug;
+        <div
+          role="tablist"
+          aria-label="Filter open roles by team"
+          className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full pb-1"
+        >
+          {DEPARTMENTS.map((dept) => {
+            const active = selectedDepartment === dept;
             return (
               <button
-                key={role.slug}
+                key={dept}
                 type="button"
                 role="tab"
-                aria-selected={isSelected}
-                data-role-nav-item
-                onClick={() => handleSelectRole(role.slug)}
-                className={`group relative w-full text-left rounded-xl p-4 touch-manipulation active:scale-[0.985] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DB5801]/60 ${
-                  isSelected
-                    ? 'text-[#111111]'
-                    : 'text-[#454840] hover:bg-white/50 hover:text-[#111111]'
+                aria-selected={active}
+                onClick={() => {
+                  setSelectedDepartment(dept);
+                  const firstMatch =
+                    dept === 'All Roles'
+                      ? OPEN_ROLES[0]?.slug
+                      : OPEN_ROLES.find((r) => r.department === dept)?.slug;
+                  setExpandedSlug(firstMatch ?? null);
+                }}
+                className={`relative shrink-0 rounded-full px-4 py-2 text-[12px] font-semibold touch-manipulation active:scale-95 transition-all ${
+                  active
+                    ? 'bg-[#111111] text-white shadow-[0_6px_18px_rgba(17,17,17,0.16)]'
+                    : 'bg-white/85 border border-[#111111]/[0.10] text-[#454840] hover:border-[#DB5801]/40 hover:text-[#111111]'
                 }`}
               >
-                {isSelected ? (
-                  <motion.span
-                    layoutId="careers-active-role-bg"
-                    transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                    className="absolute inset-0 rounded-xl bg-white border border-[#111111]/[0.10] shadow-[0_10px_28px_rgba(17,17,17,0.06)]"
-                  />
-                ) : null}
-
-                <div className="relative z-10 flex items-center justify-between gap-3">
-                  <div className="space-y-1 min-w-0">
-                    <div className="text-[10.5px] font-mono uppercase tracking-[0.14em]">
-                      <span className={isSelected ? 'text-[#DB5801]' : 'text-taupe'}>
-                        {role.department}
-                      </span>
-                    </div>
-
-                    <div className="font-display text-[16px] font-bold leading-snug text-[#111111] truncate">
-                      {role.title}
-                    </div>
-
-                    <div className="text-[12px] text-taupe">{role.location}</div>
-                  </div>
-
-                  <ArrowRight
-                    className={`h-4 w-4 shrink-0 transition-all duration-200 ${
-                      isSelected
-                        ? 'text-[#DB5801] translate-x-0 opacity-100'
-                        : 'text-taupe -translate-x-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-0'
-                    }`}
-                    aria-hidden="true"
-                  />
-                </div>
+                {dept}
               </button>
             );
           })}
         </div>
-
-        {/* Compact General Application Strip */}
-        <div className="mt-4 rounded-xl bg-[#E3E4DB]/75 border border-[#111111]/[0.08] p-4 flex items-center justify-between gap-3">
-          <div className="text-[12.5px] text-[#454840] leading-snug">
-            Don&apos;t see your exact role? Send your GitHub or portfolio directly.
-          </div>
-          <a
-            href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent('General Application — Aurexon')}`}
-            className="shrink-0 text-[12px] font-semibold text-[#DB5801] hover:text-[#9E3B00] inline-flex items-center gap-1 transition-colors"
-          >
-            <span>Pitch us</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
       </div>
 
-      {/* Right Column: Live Selected Role Dossier Panel */}
-      <div
-        ref={dossierRef}
-        data-role-dossier
-        className="scroll-mt-24 lg:col-span-7 rounded-2xl bg-white/95 border border-[#111111]/[0.10] shadow-[0_18px_48px_rgba(17,17,17,0.06)] p-5 sm:p-8 lg:p-9"
-      >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeRole.slug}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-6"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#111111]/[0.08]">
-              <span className="inline-flex items-center rounded-full bg-[#FBF4EC] border border-[#DB5801]/25 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#DB5801]">
-                <span>{activeRole.department}</span>
-              </span>
+      {/* Interactive Clear Role Cards */}
+      <div className="grid grid-cols-1 gap-4 sm:gap-5">
+        {visibleRoles.map((role) => {
+          const isOpen = expandedSlug === role.slug;
+          return (
+            <article
+              key={role.slug}
+              data-career-card
+              className={`rounded-[24px] border transition-all duration-200 ${
+                isOpen
+                  ? 'bg-white border-[#DB5801]/40 shadow-[0_18px_45px_rgba(17,17,17,0.07)]'
+                  : 'bg-white/85 border-[#111111]/[0.09] hover:bg-white hover:border-[#DB5801]/30'
+              }`}
+            >
+              {/* Scannable Card Summary Header */}
+              <div className="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div className="space-y-3 max-w-3xl">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center rounded-full bg-[#FBF4EC] border border-[#DB5801]/25 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.12em] text-[#DB5801]">
+                      {role.department}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F3EC] px-3 py-1 text-[11.5px] font-medium text-[#454840]">
+                      <MapPin className="h-3 w-3 text-[#DB5801]" aria-hidden="true" />
+                      <span>{role.location}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F3EC] px-3 py-1 text-[11.5px] font-medium text-[#454840]">
+                      <Clock className="h-3 w-3 text-[#DB5801]" aria-hidden="true" />
+                      <span>{role.type}</span>
+                    </span>
+                  </div>
 
-              <div className="flex flex-wrap items-center gap-4 text-[12px] text-taupe">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#DB5801]" aria-hidden="true" />
-                  <span>{activeRole.location}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-[#DB5801]" aria-hidden="true" />
-                  <span>{activeRole.type}</span>
-                </span>
-              </div>
-            </div>
+                  <h3 className="font-display text-[20px] sm:text-[23px] font-bold leading-snug text-[#111111]">
+                    {role.title}
+                  </h3>
 
-            <div className="space-y-3">
-              <h2 className="!text-[clamp(24px,2.5vw,30px)] !leading-[1.18] !text-[#111111]">
-                {activeRole.title}
-              </h2>
-              <p className="text-[15px] leading-relaxed text-[#454840]">{activeRole.summary}</p>
-            </div>
+                  <p className="text-[14.5px] leading-relaxed text-[#454840]">{role.summary}</p>
+                </div>
 
-            <div className="space-y-3 pt-2">
-              <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">
-                What You&apos;ll Own
-              </div>
-              <ul className="space-y-3">
-                {activeRole.requirements.map((req) => (
-                  <li
-                    key={req}
-                    className="flex items-start gap-3 rounded-xl bg-[#F3F3EC]/75 border border-[#111111]/[0.06] px-4 py-3 text-[13.5px] leading-relaxed text-[#111111]"
+                {/* Clear Immediate Actions */}
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setExpandedSlug(isOpen ? null : role.slug)}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#F3F3EC] hover:bg-[#EAEAE0] border border-[#111111]/[0.10] px-4 py-2.5 text-[12.5px] font-semibold text-[#111111] touch-manipulation active:scale-95 transition-all"
                   >
-                    <CheckCircle2
-                      className="h-4 w-4 mt-0.5 shrink-0 text-[#DB5801]"
+                    <span>{isOpen ? 'Hide details' : 'Role details'}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#DB5801]' : ''}`}
                       aria-hidden="true"
                     />
-                    <span>{req}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  </button>
 
-            <div className="pt-4 border-t border-[#111111]/[0.08] flex flex-wrap items-center justify-between gap-4">
-              <a
-                href={`mailto:${SITE_CONFIG.email}?subject=${mailSubject}`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#111111] hover:bg-[#DB5801] text-white px-6 py-3 text-[13px] font-semibold transition-colors duration-200"
-              >
-                <span>Apply for this role</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+                  <button
+                    type="button"
+                    onClick={() => openModal(role.title)}
+                    className="btn-primary !px-5 !py-2.5 !text-[12.5px] !rounded-full touch-manipulation active:scale-95"
+                  >
+                    <span>Apply Now</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
 
-              <span className="text-[12px] text-taupe">
-                Direct review · Reply within 5 business days
-              </span>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+              {/* Smooth Accordion Details ("What You'll Own") */}
+              <AnimatePresence initial={false}>
+                {isOpen ? (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-5 sm:px-7 pb-6 sm:pb-7 pt-5 border-t border-[#111111]/[0.08] bg-[#FAFBF7] rounded-b-[24px] space-y-4">
+                      <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">
+                        What You&apos;ll Own &amp; Bring
+                      </div>
+
+                      <ul className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        {role.requirements.map((req) => (
+                          <li
+                            key={req}
+                            className="flex items-start gap-2.5 rounded-xl bg-white border border-[#111111]/[0.07] p-4 text-[13.5px] leading-relaxed text-[#111111]"
+                          >
+                            <CheckCircle2
+                              className="h-4 w-4 mt-0.5 shrink-0 text-[#DB5801]"
+                              aria-hidden="true"
+                            />
+                            <span>{req}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+            </article>
+          );
+        })}
       </div>
+
+      {/* General / Open Talent Card */}
+      <div
+        data-career-card
+        className="rounded-[24px] bg-[#FBF4EC]/95 border border-[#DB5801]/20 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+      >
+        <div className="space-y-1.5 max-w-2xl">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Open Talent Track</span>
+          </div>
+          <h3 className="font-display text-[20px] font-bold text-[#111111]">
+            Don&apos;t see your exact title listed?
+          </h3>
+          <p className="text-[14px] text-[#454840]">
+            If you ship exceptional code, performance creatives, or CRM automations, share your work
+            directly with our leads.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => openModal('Open Talent / General Application')}
+          className="btn-secondary shrink-0 !rounded-full bg-white touch-manipulation active:scale-95"
+        >
+          <span>Pitch Your Work</span>
+          <ArrowUpRight className="h-4 w-4 text-[#DB5801]" aria-hidden="true" />
+        </button>
+      </div>
+
+      {/* Live In-Page Career Application Modal */}
+      <AnimatePresence>
+        {applyingRole ? (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Apply for ${applyingRole}`}
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6"
+          >
+            <motion.button
+              type="button"
+              aria-label="Close application modal"
+              onClick={closeModal}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-[#111111]/45 backdrop-blur-[3px]"
+            />
+
+            <motion.div
+              initial={{ y: 40, opacity: 0, scale: 0.98 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: 40, opacity: 0, scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+              className="relative z-10 w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-white border border-[#111111]/[0.10] shadow-[0_28px_80px_rgba(17,17,17,0.28)] p-6 sm:p-8"
+            >
+              <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#111111]/[0.08]">
+                <div className="space-y-1">
+                  <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">
+                    Direct Application
+                  </div>
+                  <h3 className="font-display text-[21px] font-bold text-[#111111] leading-snug">
+                    {applyingRole}
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  aria-label="Close application form"
+                  className="h-9 w-9 rounded-full bg-[#F3F3EC] border border-[#111111]/[0.08] flex items-center justify-center text-[#454840] hover:text-[#DB5801] touch-manipulation active:scale-95 transition-colors"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              {submission && submission.ok ? (
+                <div className="py-6 space-y-5">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#EAF6EE] border border-[#176838]/20 px-3.5 py-1 text-[11.5px] font-semibold text-[#176838]">
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    <span>Reference · {submission.referenceId}</span>
+                  </div>
+
+                  <h4 className="font-display text-[22px] font-bold text-[#111111]">
+                    {submission.mode === 'fallback'
+                      ? 'Application validated—send directly via email or WhatsApp.'
+                      : 'Application received!'}
+                  </h4>
+                  <p className="text-[14px] leading-relaxed text-[#454840]">
+                    {submission.mode === 'fallback'
+                      ? 'Automated email delivery is currently unreachable. Use the direct links below so our leads review your work immediately.'
+                      : `Your profile and links for ${applyingRole} have been sent directly to ${SITE_CONFIG.email}. Expect a reply within 5 business days.`}
+                  </p>
+
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <a
+                      href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
+                        `Career Application (${submission.referenceId}): ${applyingRole}`
+                      )}&body=${encodeURIComponent(
+                        `Name: ${applicantName}\nEmail: ${email}\nPhone: ${phone}\nPortfolio/GitHub: ${portfolioUrl}\nNote: ${note}`
+                      )}`}
+                      className="btn-secondary !py-2.5 !px-4 !text-[12.5px] inline-flex items-center gap-1.5"
+                    >
+                      <span>Email Directly</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={closeModal}
+                      className="btn-primary !py-2.5 !px-5 !text-[12.5px]"
+                    >
+                      Done
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleApplySubmit} noValidate className="pt-5 space-y-4">
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="career_website">Website</label>
+                    <input
+                      id="career_website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={websiteUrl}
+                      onChange={(e) => setWebsiteUrl(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="app-name"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+                      >
+                        Full Name *
+                      </label>
+                      <input
+                        id="app-name"
+                        type="text"
+                        required
+                        value={applicantName}
+                        onChange={(e) => {
+                          setApplicantName(e.target.value);
+                          if (errors.applicantName) {
+                            setErrors((p) => ({ ...p, applicantName: undefined }));
+                          }
+                        }}
+                        className="w-full rounded-xl bg-[#F3F3EC]/70 focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-2.5 text-[16px] sm:text-[14.5px] text-[#111111] focus:outline-none transition-all"
+                      />
+                      {errors.applicantName ? (
+                        <p role="alert" className="text-[12px] text-[#DB5801]">
+                          {errors.applicantName}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="app-email"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+                      >
+                        Email *
+                      </label>
+                      <input
+                        id="app-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+                        }}
+                        className="w-full rounded-xl bg-[#F3F3EC]/70 focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-2.5 text-[16px] sm:text-[14.5px] text-[#111111] focus:outline-none transition-all"
+                      />
+                      {errors.email ? (
+                        <p role="alert" className="text-[12px] text-[#DB5801]">
+                          {errors.email}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="app-phone"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+                      >
+                        Phone / WhatsApp *
+                      </label>
+                      <input
+                        id="app-phone"
+                        type="tel"
+                        required
+                        value={phone}
+                        onChange={(e) => {
+                          setPhone(e.target.value);
+                          if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
+                        }}
+                        className="w-full rounded-xl bg-[#F3F3EC]/70 focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-2.5 text-[16px] sm:text-[14.5px] text-[#111111] focus:outline-none transition-all"
+                      />
+                      {errors.phone ? (
+                        <p role="alert" className="text-[12px] text-[#DB5801]">
+                          {errors.phone}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="app-portfolio"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+                      >
+                        GitHub / Portfolio / LinkedIn *
+                      </label>
+                      <input
+                        id="app-portfolio"
+                        type="url"
+                        required
+                        value={portfolioUrl}
+                        onChange={(e) => {
+                          setPortfolioUrl(e.target.value);
+                          if (errors.portfolioUrl) {
+                            setErrors((p) => ({ ...p, portfolioUrl: undefined }));
+                          }
+                        }}
+                        className="w-full rounded-xl bg-[#F3F3EC]/70 focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-2.5 text-[16px] sm:text-[14.5px] text-[#111111] focus:outline-none transition-all"
+                      />
+                      {errors.portfolioUrl ? (
+                        <p role="alert" className="text-[12px] text-[#DB5801]">
+                          {errors.portfolioUrl}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="app-note"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+                    >
+                      Recent Projects or Shipped Results *
+                    </label>
+                    <textarea
+                      id="app-note"
+                      rows={3}
+                      required
+                      value={note}
+                      onChange={(e) => {
+                        setNote(e.target.value);
+                        if (errors.note) setErrors((p) => ({ ...p, note: undefined }));
+                      }}
+                      className="w-full rounded-xl bg-[#F3F3EC]/70 focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] p-3.5 text-[16px] sm:text-[14.5px] text-[#111111] focus:outline-none transition-all resize-y"
+                    />
+                    {errors.note ? (
+                      <p role="alert" className="text-[12px] text-[#DB5801]">
+                        {errors.note}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="pt-2 flex flex-wrap items-center justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={closeModal}
+                      className="btn-secondary !py-2.5 !px-4 !text-[12.5px] touch-manipulation"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="btn-primary !py-2.5 !px-5 !text-[12.5px] touch-manipulation active:scale-95 disabled:opacity-60"
+                    >
+                      <span>{isSubmitting ? 'Submitting...' : 'Submit Application'}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </form>
+              )}
+            </motion.div>
+          </div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

@@ -36,12 +36,6 @@ const SERVICE_ICON_MAP: Record<ServiceSlug, LucideIcon> = {
   'custom-dashboards': BarChart3,
 };
 
-const QUICK_BRIEF_PROMPTS: readonly string[] = [
-  'Audit our Meta/Google CPA & tracking.',
-  'Sub-2s website synced with CRM.',
-  'WhatsApp API bot & ERP sync.',
-];
-
 export function QuoteForm() {
   const searchParams = useSearchParams();
   const initialServiceParam = searchParams.get('service');
@@ -74,18 +68,6 @@ export function QuoteForm() {
     );
     if (errors.selectedServices) {
       setErrors((prev) => ({ ...prev, selectedServices: undefined }));
-    }
-  };
-
-  const applyQuickPrompt = (snippet: string) => {
-    setProjectBrief((prev) => {
-      const trimmed = prev.trim();
-      if (!trimmed) return snippet;
-      if (trimmed.includes(snippet)) return prev;
-      return `${trimmed}\n${snippet}`.slice(0, MAX_BRIEF_LENGTH);
-    });
-    if (errors.projectBrief) {
-      setErrors((prev) => ({ ...prev, projectBrief: undefined }));
     }
   };
 
@@ -157,12 +139,12 @@ export function QuoteForm() {
           <h2 className="!text-[26px] sm:!text-[30px] !leading-tight text-[#111111]">
             {isFallback
               ? 'Your brief is validated—send it directly to our engineering desk.'
-              : 'Request received. Your 72-hour audit begins now.'}
+              : 'Request sent! Your 72-hour technical audit begins now.'}
           </h2>
           <p className="text-[14.5px] leading-relaxed text-[#454840]">
             {isFallback
-              ? 'Direct automated webhook delivery is currently offline in this environment. Reach our senior team instantly via email or WhatsApp below with your reference ID so zero time is lost.'
-              : 'We have logged your capability selection and brief. A senior growth and systems architect will reply with your 72-hour scope roadmap.'}
+              ? 'Could not reach the automated email relay right now. Tap Email or WhatsApp below with your prefilled brief so zero time is lost.'
+              : `We have delivered your capability scope and brief to ${SITE_CONFIG.email}. A senior growth and systems architect will follow up within 72 hours.`}
           </p>
         </div>
 
@@ -174,7 +156,7 @@ export function QuoteForm() {
             className="group rounded-2xl bg-[#FBF4EC] border border-[#DB5801]/25 hover:border-[#DB5801]/55 p-4 space-y-1 touch-manipulation active:scale-[0.985] transition-all"
           >
             <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E7167]">
-              Direct Email
+              {isFallback ? 'Send via Email' : 'Email Copy'}
             </div>
             <div className="text-[15px] font-semibold text-[#DB5801] inline-flex items-center gap-1">
               <span>{SITE_CONFIG.email}</span>
@@ -300,11 +282,7 @@ export function QuoteForm() {
                     <Icon className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
-                    <div
-                      className={`text-[13.5px] font-semibold leading-tight truncate transition-colors ${
-                        isSelected ? 'text-[#111111]' : 'text-[#111111]'
-                      }`}
-                    >
+                    <div className="text-[13.5px] font-semibold leading-tight truncate text-[#111111]">
                       {service.name}
                     </div>
                     <div className="text-[11px] text-[#6E7167] truncate mt-0.5">
@@ -335,7 +313,7 @@ export function QuoteForm() {
         ) : null}
       </div>
 
-      {/* Step 2: Decision-Maker Inset Fields */}
+      {/* Step 2: Clean Decision-Maker Inputs (Zero Placeholder Suggestions) */}
       <div className="space-y-4">
         <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#454840]">
           Decision-Maker Details
@@ -360,8 +338,7 @@ export function QuoteForm() {
                 setFullName(e.target.value);
                 if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
               }}
-              placeholder="e.g. Aarav Patel"
-              className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] placeholder:text-[#6E7167] focus:outline-none transition-all"
+              className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] focus:outline-none transition-all"
             />
             {errors.fullName ? (
               <p role="alert" className="text-[12px] font-medium text-[#DB5801]">
@@ -388,8 +365,7 @@ export function QuoteForm() {
                 setWorkEmail(e.target.value);
                 if (errors.workEmail) setErrors((prev) => ({ ...prev, workEmail: undefined }));
               }}
-              placeholder="founder@company.com"
-              className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] placeholder:text-[#6E7167] focus:outline-none transition-all"
+              className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] focus:outline-none transition-all"
             />
             {errors.workEmail ? (
               <p role="alert" className="text-[12px] font-medium text-[#DB5801]">
@@ -416,8 +392,7 @@ export function QuoteForm() {
                 setPhone(e.target.value);
                 if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
               }}
-              placeholder="+91 8271735190"
-              className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] placeholder:text-[#6E7167] focus:outline-none transition-all"
+              className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] focus:outline-none transition-all"
             />
             {errors.phone ? (
               <p role="alert" className="text-[12px] font-medium text-[#DB5801]">
@@ -440,14 +415,13 @@ export function QuoteForm() {
               autoComplete="organization"
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
-              placeholder="Optional"
-              className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] placeholder:text-[#6E7167] focus:outline-none transition-all"
+              className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] focus:outline-none transition-all"
             />
           </div>
         </div>
       </div>
 
-      {/* Step 3: Project Brief + One-Tap Starter Prompts */}
+      {/* Step 3: Clean Project Brief Textarea */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-3">
           <label
@@ -461,19 +435,6 @@ export function QuoteForm() {
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pb-1">
-          {QUICK_BRIEF_PROMPTS.map((snippet) => (
-            <button
-              key={snippet}
-              type="button"
-              onClick={() => applyQuickPrompt(snippet)}
-              className="rounded-full bg-[#F3F3EC] hover:bg-[#FBF4EC] border border-[#111111]/[0.09] hover:border-[#DB5801]/35 px-3 py-1.5 text-[11px] font-medium text-[#454840] hover:text-[#DB5801] touch-manipulation active:scale-95 transition-all"
-            >
-              + {snippet.replace(/\.$/, '')}
-            </button>
-          ))}
-        </div>
-
         <textarea
           id="projectBrief"
           name="projectBrief"
@@ -485,8 +446,7 @@ export function QuoteForm() {
             setProjectBrief(e.target.value);
             if (errors.projectBrief) setErrors((prev) => ({ ...prev, projectBrief: undefined }));
           }}
-          placeholder="Tell us about your current ad spend, website/store stack, WhatsApp follow-up volume, or spreadsheet/ERP bottlenecks..."
-          className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] p-4 text-[16px] sm:text-[15px] text-[#111111] placeholder:text-[#6E7167] focus:outline-none transition-all resize-y"
+          className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] p-4 text-[16px] sm:text-[15px] text-[#111111] focus:outline-none transition-all resize-y"
         />
         {errors.projectBrief ? (
           <p role="alert" className="text-[12px] font-medium text-[#DB5801]">
@@ -495,19 +455,16 @@ export function QuoteForm() {
         ) : null}
       </div>
 
-      {/* Submit Bar */}
-      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Submit Action */}
+      <div className="pt-2">
         <button
           type="submit"
           disabled={isSubmitting}
           className="btn-primary w-full sm:w-auto justify-center touch-manipulation active:scale-[0.98] disabled:opacity-60"
         >
-          <span>{isSubmitting ? 'Validating & Sending...' : 'Send Message & Request Audit'}</span>
+          <span>{isSubmitting ? 'Sending Brief...' : 'Send Message & Request Audit'}</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </button>
-        <span className="text-[12px] text-[#6E7167]">
-          Direct desk: {SITE_CONFIG.email} · No spam, ever.
-        </span>
       </div>
     </form>
   );

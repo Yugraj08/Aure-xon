@@ -5,6 +5,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
+import { ContactRedirectBand } from '@/components/sections/ContactRedirectBand';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -753,6 +754,15 @@ export function AboutView({ serifClassName }: AboutViewProps) {
           </div>
         </div>
       </section>
+
+      <div className="bg-[#F4F4EE]">
+        <ContactRedirectBand
+          eyebrow="Partner With Us"
+          title="Ready to unify marketing and software under one roof?"
+          description="Share your project requirements on our Contact Us page and receive a structured technical roadmap within 72 hours."
+          borderedTop={false}
+        />
+      </div>
 
       <FaqAccordion
         variant="editorial"

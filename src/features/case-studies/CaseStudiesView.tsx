@@ -1,3 +1,4 @@
+import { ContactRedirectBand } from '@/components/sections/ContactRedirectBand';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -23,6 +24,12 @@ export function CaseStudiesView() {
       <section id="blueprints" aria-label="Case study blueprints" className="mx-auto max-w-7xl px-6 py-14">
         <CaseStudiesGrid />
       </section>
+
+      <ContactRedirectBand
+        eyebrow="Start Your Build"
+        title="Want similar outcomes across your growth & software stack?"
+        description="Share your targets on our Contact Us page and get a 72-hour technical and funnel roadmap."
+      />
 
       <div className="hairline-t">
         <FaqAccordion

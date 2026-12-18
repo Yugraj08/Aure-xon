@@ -1,3 +1,4 @@
+import { ContactRedirectBand } from '@/components/sections/ContactRedirectBand';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -23,6 +24,12 @@ export function BlogListView() {
       <section id="articles" aria-label="Playbooks and field notes" className="mx-auto max-w-7xl px-6 py-14">
         <InsightsBentoGrid />
       </section>
+
+      <ContactRedirectBand
+        eyebrow="Need Technical Help?"
+        title="Apply these systems directly to your business."
+        description="Talk with our engineers and performance strategists for a tailored 72-hour stack and funnel audit."
+      />
 
       <div className="hairline-t">
         <FaqAccordion

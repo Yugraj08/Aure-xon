@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, FolderSearch, Handshake, Wrench } from 'lucide-react';
+import { ContactRedirectBand } from '@/components/sections/ContactRedirectBand';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
@@ -8,9 +9,11 @@ import { HIRING_PROCESS } from '@/data/company';
 import { CAREERS_FAQS } from '@/data/pageFaqs';
 import { CareersRoleExplorer } from '@/features/careers/CareersRoleExplorer';
 
+const HIRING_STEP_ICONS = [FolderSearch, Wrench, Handshake] as const;
+
 export function CareersView() {
   return (
-    <>
+    <div className="bg-[#F3F3EC]">
       <PageHeader
         title="Build systems that scale."
         description="A lean team of engineers, performance marketers, automation builders, and creative strategists shipping measurable impact."
@@ -30,33 +33,58 @@ export function CareersView() {
         }
       />
 
-      {/* Split-Pane Role Explorer */}
-      <section id="open-roles" aria-label="Open positions" className="mx-auto max-w-7xl px-6 py-14">
+      {/* Interactive Filterable Role Directory */}
+      <section
+        id="open-roles"
+        aria-label="Open positions"
+        className="scroll-mt-20 mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14"
+      >
         <CareersRoleExplorer />
       </section>
 
-      {/* 3-Step Hiring Process */}
-      <section aria-label="Hiring process" className="mx-auto max-w-7xl px-6 pb-14 hairline-t pt-14">
-        <div className="pb-8 hairline-b space-y-2">
-          <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">
-            Hiring Process
-          </div>
-          <h2>Fast, practical, and respectful of your time.</h2>
-        </div>
-
-        <ScrollRevealGroup className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gold-primary/20 hairline-b">
-          {HIRING_PROCESS.map((step) => (
-            <div
-              key={step.index}
-              data-scroll-item
-              className="py-8 md:px-8 first:md:pl-0 last:md:pr-0 space-y-3"
-            >
-              <h3 className="font-display text-[19px] font-bold text-pearl">{step.title}</h3>
-              <p className="text-[14px]">{step.detail}</p>
+      {/* 3-Card Minimal Hiring Process */}
+      <section
+        aria-label="Hiring process"
+        className="w-full bg-[#E3E4DB] border-y border-[#111111]/[0.12] py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
+          <div className="space-y-2 max-w-2xl">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#DB5801]">
+              Hiring Process
             </div>
-          ))}
-        </ScrollRevealGroup>
+            <h2 className="text-[#111111]">Fast, practical, and respectful of your time.</h2>
+          </div>
+
+          <ScrollRevealGroup className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {HIRING_PROCESS.map((step, idx) => {
+              const Icon = HIRING_STEP_ICONS[idx % HIRING_STEP_ICONS.length];
+              return (
+                <div
+                  key={step.title}
+                  data-scroll-item
+                  className="rounded-[24px] bg-white/95 border border-[#111111]/[0.09] p-6 space-y-3 shadow-[0_10px_28px_rgba(17,17,17,0.04)] touch-manipulation active:scale-[0.985] transition-transform"
+                >
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FBF4EC] border border-[#DB5801]/20 text-[#DB5801]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-[19px] font-bold text-[#111111]">
+                    {step.title}
+                  </h3>
+                  <p className="text-[14px] leading-relaxed text-[#454840]">{step.detail}</p>
+                </div>
+              );
+            })}
+          </ScrollRevealGroup>
+        </div>
       </section>
+
+      {/* Contact Us Redirect Card Above FAQ */}
+      <ContactRedirectBand
+        eyebrow="Work With Aurexon"
+        title="Looking to partner with our engineering team on a build?"
+        description="If you are a founder scoping performance marketing, Next.js web speed, WhatsApp API bots, or custom ERPs, reach out on our Contact Us page."
+        borderedTop={false}
+      />
 
       <div className="hairline-t">
         <FaqAccordion
@@ -65,6 +93,6 @@ export function CareersView() {
           items={CAREERS_FAQS}
         />
       </div>
-    </>
+    </div>
   );
 }

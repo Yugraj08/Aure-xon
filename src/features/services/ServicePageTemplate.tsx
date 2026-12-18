@@ -1,3 +1,4 @@
+import { ContactRedirectBand } from '@/components/sections/ContactRedirectBand';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { SITE_CONFIG } from '@/data/navigation';
@@ -74,6 +75,14 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         service={service}
         relatedCasePreview={relatedCasePreview}
         complementaryServices={complementaryServices}
+      />
+
+      {/* Contact Us Redirect Card */}
+      <ContactRedirectBand
+        eyebrow="Scope Your Build"
+        title={`Ready to launch ${service.name} with Aurexon?`}
+        description="Share your current bottlenecks and targets—our engineering and growth leads will return a tailored roadmap within 72 hours."
+        href={`/contact?service=${service.slug}`}
       />
 
       {/* Buyer Architecture FAQ */}

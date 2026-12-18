@@ -109,6 +109,7 @@ const ORGANIZATION_SCHEMA: Record<string, unknown> = {
   name: SITE_CONFIG.brandName,
   url: `${SITE_CONFIG.siteUrl}/`,
   logo: `${SITE_CONFIG.siteUrl}/icon.png`,
+  image: [`${SITE_CONFIG.siteUrl}/images/og-image.png`, `${SITE_CONFIG.siteUrl}/icon.png`],
   email: SITE_CONFIG.email,
   telephone: SITE_CONFIG.whatsappDisplay,
   slogan: SITE_CONFIG.tagline,

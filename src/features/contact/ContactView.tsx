@@ -7,7 +7,6 @@ import {
   Clock,
   Compass,
   Mail,
-  MapPin,
   MessageCircle,
   Search,
   ShieldCheck,
@@ -15,7 +14,7 @@ import {
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { GLOBAL_HUBS, SITE_CONFIG } from '@/data/navigation';
+import { SITE_CONFIG } from '@/data/navigation';
 import { CONTACT_FAQS } from '@/data/pageFaqs';
 import { QuoteForm } from '@/features/contact/QuoteForm';
 import { useGsapContext } from '@/hooks/useGsapContext';
@@ -248,33 +247,6 @@ export function ContactView() {
                   );
                 })}
               </ul>
-            </div>
-
-            {/* Studio HQ & Global Delivery Hubs Card */}
-            <div
-              data-contact-card
-              className="rounded-2xl bg-[#FBF4EC]/85 border border-[#DB5801]/20 p-5 sm:p-6 space-y-3.5 will-change-transform"
-            >
-              <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Studio Headquarters</span>
-              </div>
-              <div className="text-[14.5px] font-semibold text-[#111111] leading-snug">
-                {SITE_CONFIG.headquarters}
-              </div>
-              <div className="flex flex-wrap gap-2 pt-0.5">
-                {GLOBAL_HUBS.map((hub) => (
-                  <span
-                    key={hub.city}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-[#111111]/[0.08] px-3 py-1 text-[11px] font-medium text-[#454840]"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#DB5801]" aria-hidden="true" />
-                    <span>
-                      {hub.city} · {hub.country}
-                    </span>
-                  </span>
-                ))}
-              </div>
             </div>
           </aside>
         </div>
