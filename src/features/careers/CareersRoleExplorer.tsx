@@ -11,11 +11,21 @@ import { useGsapContext } from '@/hooks/useGsapContext';
 export function CareersRoleExplorer() {
   const [selectedSlug, setSelectedSlug] = useState<string>(OPEN_ROLES[0]?.slug ?? '');
   const containerRef = useRef<HTMLDivElement>(null);
+  const dossierRef = useRef<HTMLDivElement>(null);
 
   const activeRole: OpenRole =
     OPEN_ROLES.find((role) => role.slug === selectedSlug) ?? OPEN_ROLES[0];
 
   const mailSubject = encodeURIComponent(`Application: ${activeRole.title}`);
+
+  const handleSelectRole = (slug: string) => {
+    setSelectedSlug(slug);
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      window.setTimeout(() => {
+        dossierRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 90);
+    }
+  };
 
   useGsapContext(containerRef, () => {
     const scope = containerRef.current;
@@ -24,15 +34,15 @@ export function CareersRoleExplorer() {
     const leftItems = scope.querySelectorAll('[data-role-nav-item]');
     if (leftItems.length > 0) {
       gsap.from(leftItems, {
-        x: -18,
+        y: 18,
         opacity: 0,
-        duration: 0.6,
-        stagger: 0.07,
+        duration: 0.58,
+        stagger: 0.065,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: scope,
-          start: 'top 86%',
+          start: 'top 88%',
           once: true,
         },
       });
@@ -78,8 +88,8 @@ export function CareersRoleExplorer() {
                 role="tab"
                 aria-selected={isSelected}
                 data-role-nav-item
-                onClick={() => setSelectedSlug(role.slug)}
-                className={`group relative w-full text-left rounded-xl p-4 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DB5801]/60 ${
+                onClick={() => handleSelectRole(role.slug)}
+                className={`group relative w-full text-left rounded-xl p-4 touch-manipulation active:scale-[0.985] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DB5801]/60 ${
                   isSelected
                     ? 'text-[#111111]'
                     : 'text-[#454840] hover:bg-white/50 hover:text-[#111111]'
@@ -139,8 +149,9 @@ export function CareersRoleExplorer() {
 
       {/* Right Column: Live Selected Role Dossier Panel */}
       <div
+        ref={dossierRef}
         data-role-dossier
-        className="lg:col-span-7 rounded-2xl bg-white/95 border border-[#111111]/[0.10] shadow-[0_18px_48px_rgba(17,17,17,0.06)] p-6 sm:p-8 lg:p-9"
+        className="scroll-mt-24 lg:col-span-7 rounded-2xl bg-white/95 border border-[#111111]/[0.10] shadow-[0_18px_48px_rgba(17,17,17,0.06)] p-5 sm:p-8 lg:p-9"
       >
         <AnimatePresence mode="wait">
           <motion.div

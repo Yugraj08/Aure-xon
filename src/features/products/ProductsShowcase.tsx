@@ -131,13 +131,13 @@ export function ProductsShowcase() {
 
   return (
     <div ref={sectionRef} className="space-y-8">
-      {/* Top Bar: Interactive Module Switcher + Status */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Top Bar: Interactive Module Switcher + Status (scrollable horizontal chips on mobile) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label="Preview Aurexon software modules"
           onMouseLeave={() => setHoveredId(null)}
-          className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#E2E4DB]/75 border border-[#111111]/[0.07] p-1"
+          className="inline-flex flex-nowrap overflow-x-auto no-scrollbar snap-x snap-mandatory items-center gap-1 rounded-full bg-[#E2E4DB]/75 border border-[#111111]/[0.07] p-1 max-w-full"
         >
           {PRODUCT_MODULES.map((mod) => {
             const isHighlighted = pillTarget === mod.id;
@@ -153,7 +153,7 @@ export function ProductsShowcase() {
                 onFocus={() => setHoveredId(mod.id)}
                 onBlur={() => setHoveredId(null)}
                 onClick={() => setActiveId(mod.id)}
-                className={`relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full text-[12.5px] transition-colors duration-200 whitespace-nowrap focus:outline-none ${
+                className={`relative z-10 snap-start inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-[12px] sm:text-[12.5px] touch-manipulation active:scale-95 transition-all duration-200 whitespace-nowrap focus:outline-none ${
                   isHighlighted
                     ? 'text-gold-primary font-semibold'
                     : 'text-stone hover:text-pearl font-medium'
@@ -293,7 +293,7 @@ export function ProductsShowcase() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2.5 pt-2 border-t border-[#111111]/[0.08]">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-[#111111]/[0.08]">
                   {activeModule.metrics.map((metric) => (
                     <div
                       key={metric.label}

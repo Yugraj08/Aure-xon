@@ -49,7 +49,7 @@ const COMPANY_LINKS: readonly NavLinkItem[] = [
 
 export function Footer() {
   return (
-    <footer className="bg-fold border-t border-black/[0.08]">
+    <footer className="bg-fold border-t border-black/[0.08] pb-20 lg:pb-0">
       <div className="mx-auto max-w-7xl px-6 py-14 space-y-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Brand Summary & Clean Architectural Contact Rows */}
@@ -126,11 +126,11 @@ export function Footer() {
 
         {/* Bottom Copyright Strip */}
         <div className="pt-8 border-t border-black/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px] text-taupe">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-3">
             <span className="font-medium text-pearl">
               © {new Date().getFullYear()} {SITE_CONFIG.legalName}
             </span>
-            <span aria-hidden="true">·</span>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
             <span className="tracking-[0.14em] uppercase text-[11px]">{SITE_CONFIG.tagline}</span>
           </div>
           <div>

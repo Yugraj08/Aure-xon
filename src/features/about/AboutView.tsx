@@ -106,7 +106,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       });
     }
 
-    // Philosophy horizontal scroll-driven word displacement on desktop
+    // Philosophy word displacement on desktop & tactile lift on mobile
     const mm = gsap.matchMedia();
     mm.add('(min-width: 1024px)', () => {
       const words = scope.querySelectorAll('[data-philosophy-word]');
@@ -126,6 +126,25 @@ export function AboutView({ serifClassName }: AboutViewProps) {
           }
         );
       });
+    });
+
+    mm.add('(max-width: 1023px)', () => {
+      const words = scope.querySelectorAll('[data-philosophy-word]');
+      if (words.length) {
+        gsap.from(words, {
+          y: 20,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: words[0],
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      }
     });
 
     // 5-stage process progress bar + sequential step reveals
@@ -179,8 +198,8 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       />
 
       {/* 2. Mission & Vision — Modular Artistic Panels */}
-      <section aria-label="Mission and Vision" className="bg-[#E3E4DB] py-24 sm:py-32 border-b border-[#111111]/12">
-        <div className="mx-auto max-w-7xl px-6 space-y-12">
+      <section aria-label="Mission and Vision" className="bg-[#E3E4DB] py-10 sm:py-14 border-b border-[#111111]/[0.12]">
+        <div className="mx-auto max-w-7xl px-6 space-y-7">
           <div data-about-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2
               style={SERIF_STYLE}
@@ -188,19 +207,15 @@ export function AboutView({ serifClassName }: AboutViewProps) {
             >
               Mission <span className="italic text-[#CC6B32]">&amp;</span> Vision
             </h2>
-            <p className="max-w-sm text-[14px] !text-[#111111]/72">
-              Two anchors guiding every line of code, creative sprint, and automation pipeline we
-              ship.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {/* Mission Panel (Near-Black with Burnt-Orange organic cutout) */}
             <article
               data-mv-panel
-              className="relative flex flex-col justify-between min-h-[380px] sm:min-h-[430px] rounded-[28px] bg-[#111111] text-[#F4F4EE] p-8 sm:p-11 overflow-hidden"
+              className="relative flex flex-col justify-between min-h-[310px] sm:min-h-[420px] rounded-[24px] sm:rounded-[28px] bg-[#111111] text-[#F4F4EE] p-6 sm:p-11 overflow-hidden touch-manipulation active:scale-[0.99] transition-transform duration-200"
             >
-              <div className="relative z-10 space-y-5 max-w-md">
+              <div className="relative z-10 space-y-4 sm:space-y-5 max-w-md">
                 <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#CC6B32]">
                   Our Mission
                 </div>
@@ -211,7 +226,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                   Turn fragmented marketing and manual ops into one{' '}
                   <span className="italic text-[#CC6B32]">accountable</span> engine.
                 </h3>
-                <p className="text-[15px] leading-relaxed !text-[#F4F4EE]/78">
+                <p className="text-[15px] leading-relaxed !text-[#F4F4EE]/80">
                   We help B2B firms and D2C brands attract qualified buyers, convert them on fast
                   web experiences, and automate follow-ups, inventory, and billing through connected
                   software.
@@ -223,7 +238,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                 viewBox="0 0 420 140"
                 fill="none"
                 aria-hidden="true"
-                className="pointer-events-none mt-8 -mb-11 -mx-11 w-[calc(100%+5.5rem)] h-32 sm:h-36"
+                className="pointer-events-none mt-6 sm:mt-8 -mb-6 sm:-mb-11 -mx-6 sm:-mx-11 w-[calc(100%+3rem)] sm:w-[calc(100%+5.5rem)] h-28 sm:h-36"
               >
                 <path
                   d="M0 140V84C42 48 96 42 138 78C174 108 214 104 246 66C282 24 346 18 420 64V140H0Z"
@@ -236,9 +251,9 @@ export function AboutView({ serifClassName }: AboutViewProps) {
             {/* Vision Panel (Burnt-Orange with Off-White & Ink-Black organic forms) */}
             <article
               data-mv-panel
-              className="relative flex flex-col justify-between min-h-[380px] sm:min-h-[430px] rounded-[28px] bg-[#CC6B32] text-[#F4F4EE] p-8 sm:p-11 overflow-hidden"
+              className="relative flex flex-col justify-between min-h-[310px] sm:min-h-[420px] rounded-[24px] sm:rounded-[28px] bg-[#CC6B32] text-[#F4F4EE] p-6 sm:p-11 overflow-hidden touch-manipulation active:scale-[0.99] transition-transform duration-200"
             >
-              <div className="relative z-10 space-y-5 max-w-md">
+              <div className="relative z-10 space-y-4 sm:space-y-5 max-w-md">
                 <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#111111]">
                   Our Vision
                 </div>
@@ -260,7 +275,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                 viewBox="0 0 420 140"
                 fill="none"
                 aria-hidden="true"
-                className="pointer-events-none mt-8 -mb-11 -mx-11 w-[calc(100%+5.5rem)] h-32 sm:h-36"
+                className="pointer-events-none mt-6 sm:mt-8 -mb-6 sm:-mb-11 -mx-6 sm:-mx-11 w-[calc(100%+3rem)] sm:w-[calc(100%+5.5rem)] h-28 sm:h-36"
               >
                 <path
                   d="M0 140V58C68 18 136 32 184 82C222 122 276 116 320 74C354 40 390 36 420 52V140H0Z"
@@ -274,27 +289,27 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       </section>
 
       {/* 4. Our Philosophy — BUILD. INNOVATE. GROW. */}
-      <section aria-label="Our Philosophy" className="bg-[#111111] text-[#F4F4EE] py-24 sm:py-32">
+      <section aria-label="Our Philosophy" className="bg-[#111111] text-[#F4F4EE] py-14 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="divide-y divide-white/12 border-y border-white/12">
+          <div className="divide-y divide-white/[0.12] border-y border-white/[0.12]">
             {PHILOSOPHY_PILLARS.map((pillar) => (
               <div
                 key={pillar.word}
                 data-about-reveal
-                className="group py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center overflow-hidden"
+                className="group py-8 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center overflow-hidden"
               >
                 <div className="lg:col-span-7 overflow-hidden">
                   <div
                     data-philosophy-word
                     style={SERIF_STYLE}
-                    className="text-[clamp(3.2rem,8.8vw,7rem)] leading-[0.86] tracking-[-0.03em] text-[#F4F4EE] group-hover:text-[#CC6B32] transition-colors duration-300 will-change-transform"
+                    className="text-[clamp(3rem,8.8vw,7rem)] leading-[0.86] tracking-[-0.03em] text-[#F4F4EE] group-hover:text-[#CC6B32] transition-colors duration-300 will-change-transform"
                   >
                     {pillar.word}
                   </div>
                 </div>
 
                 <div className="lg:col-span-5">
-                  <p className="text-[15px] leading-relaxed !text-[#F4F4EE]/76 group-hover:!text-[#F4F4EE] transition-colors duration-300">
+                  <p className="text-[15px] leading-relaxed !text-[#F4F4EE]/75 group-hover:!text-[#F4F4EE] transition-colors duration-300">
                     {pillar.meaning}
                   </p>
                 </div>
@@ -305,8 +320,8 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       </section>
 
       {/* 5. What Makes Us Different — Minimal Editorial Blocks */}
-      <section aria-label="What makes Aurexon different" className="bg-[#E3E4DB] py-24 sm:py-32 border-b border-[#111111]/12">
-        <div className="mx-auto max-w-7xl px-6 space-y-14">
+      <section aria-label="What makes Aurexon different" className="bg-[#E3E4DB] py-14 sm:py-24 lg:py-28 border-b border-[#111111]/[0.12]">
+        <div className="mx-auto max-w-7xl px-6 space-y-10 sm:space-y-14">
           <div data-about-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-7">
               <h2
@@ -322,13 +337,13 @@ export function AboutView({ serifClassName }: AboutViewProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-[#111111]/12">
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-[#111111]/[0.12]">
             {COMPANY_PRINCIPLES.map((item, idx) => (
               <article
                 key={item.title}
                 data-about-reveal
-                className={`py-10 sm:py-12 border-b border-[#111111]/12 space-y-3 ${
-                  idx % 2 === 0 ? 'md:pr-10 md:border-r md:border-[#111111]/12' : 'md:pl-10'
+                className={`py-8 sm:py-12 border-b border-[#111111]/[0.12] space-y-3 ${
+                  idx % 2 === 0 ? 'md:pr-10 md:border-r md:border-[#111111]/[0.12]' : 'md:pl-10'
                 }`}
               >
                 <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#CC6B32]">
@@ -340,7 +355,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                 >
                   {item.title}
                 </h3>
-                <p className="text-[15px] leading-relaxed !text-[#111111]/76">{item.detail}</p>
+                <p className="text-[15px] leading-relaxed !text-[#111111]/75">{item.detail}</p>
               </article>
             ))}
           </div>
@@ -348,8 +363,8 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       </section>
 
       {/* 6. How We Work — Discover -> Strategise -> Engineer -> Deploy -> Evolve */}
-      <section aria-label="How we work" className="bg-[#F4F4EE] py-24 sm:py-32 border-b border-[#111111]/12">
-        <div className="mx-auto max-w-7xl px-6 space-y-14">
+      <section aria-label="How we work" className="bg-[#F4F4EE] py-14 sm:py-24 lg:py-28 border-b border-[#111111]/[0.12]">
+        <div className="mx-auto max-w-7xl px-6 space-y-10 sm:space-y-14">
           <div data-about-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl">
               <h2
@@ -361,7 +376,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
             </div>
             <Link
               href="/case-studies"
-              className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#111111] hover:text-[#CC6B32] transition-colors"
+              className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#111111] hover:text-[#CC6B32] transition-colors touch-manipulation active:scale-95"
             >
               <span>Inspect deployed blueprints</span>
               <ArrowUpRight
@@ -371,7 +386,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
             </Link>
           </div>
 
-          <div className="relative pt-8">
+          <div className="relative pt-6 sm:pt-8">
             <span
               ref={processLineRef}
               aria-hidden="true"
@@ -382,12 +397,16 @@ export function AboutView({ serifClassName }: AboutViewProps) {
               className="lg:hidden absolute top-0 left-0 right-0 h-px bg-[#111111]/15"
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-8 lg:gap-6">
               {WORK_STEPS.map((step) => (
-                <div key={step.title} data-work-step className="space-y-3">
+                <div
+                  key={step.title}
+                  data-work-step
+                  className="space-y-2.5 sm:space-y-3 rounded-2xl sm:rounded-none bg-white/75 sm:bg-transparent border border-[#111111]/[0.08] sm:border-0 p-5 sm:p-0 touch-manipulation active:scale-[0.99] transition-transform"
+                >
                   <h3
                     style={SERIF_STYLE}
-                    className="font-normal text-[30px] leading-none text-[#111111]"
+                    className="font-normal text-[28px] sm:text-[30px] leading-none text-[#111111]"
                   >
                     {step.title}
                   </h3>

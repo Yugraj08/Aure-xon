@@ -116,13 +116,13 @@ export function InsightsBentoGrid() {
 
   return (
     <div className="space-y-8">
-      {/* Category Filter Pill Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      {/* Category Filter Pill Strip — horizontally scrollable single-line Material bar on mobile */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label="Filter playbooks by category"
           onMouseLeave={() => setHoveredCategory(null)}
-          className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#E2E4DB]/75 border border-[#111111]/[0.07] p-1"
+          className="inline-flex flex-nowrap overflow-x-auto no-scrollbar snap-x snap-mandatory items-center gap-1 rounded-full bg-[#E2E4DB]/75 border border-[#111111]/[0.07] p-1 max-w-full"
         >
           {CATEGORIES.map((category) => {
             const isHighlighted = pillTarget === category;
@@ -137,7 +137,7 @@ export function InsightsBentoGrid() {
                 onFocus={() => setHoveredCategory(category)}
                 onBlur={() => setHoveredCategory(null)}
                 onClick={() => setActiveCategory(category)}
-                className={`relative z-10 px-3.5 py-1.5 rounded-full text-[12px] transition-colors duration-200 whitespace-nowrap focus:outline-none ${
+                className={`relative z-10 snap-start px-3.5 py-1.5 rounded-full text-[12px] touch-manipulation active:scale-95 transition-all duration-200 whitespace-nowrap focus:outline-none ${
                   isHighlighted
                     ? 'text-gold-primary font-semibold'
                     : 'text-stone hover:text-pearl font-medium'
@@ -176,7 +176,7 @@ export function InsightsBentoGrid() {
               data-insight-card
               onPointerMove={handleCardMove}
               onPointerLeave={handleCardLeave}
-              className={`group relative overflow-hidden rounded-2xl border border-[#111111]/[0.10] text-[#111111] p-6 sm:p-7 flex flex-col justify-between gap-6 will-change-transform transition-shadow duration-300 hover:shadow-[0_20px_44px_rgba(17,17,17,0.09)] ${spanClass} ${
+              className={`group relative overflow-hidden rounded-2xl border border-[#111111]/[0.10] text-[#111111] p-5 sm:p-7 flex flex-col justify-between gap-6 will-change-transform touch-manipulation active:scale-[0.985] transition-all duration-200 hover:shadow-[0_20px_44px_rgba(17,17,17,0.09)] ${spanClass} ${
                 isSage ? 'bg-[#E3E4DB]/80' : 'bg-white/95'
               }`}
             >

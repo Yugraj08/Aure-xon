@@ -16,7 +16,7 @@ export function CtaBand({
   eyebrow,
   title,
   description,
-  primaryLabel = 'Get a quote',
+  primaryLabel = 'Contact Us',
   primaryHref = '/contact',
   secondaryLabel,
   secondaryHref,

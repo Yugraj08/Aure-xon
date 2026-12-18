@@ -17,7 +17,7 @@ export function Breadcrumbs({ items, className = '' }: BreadcrumbsProps) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`inline-flex max-w-full items-center rounded-full bg-fold/85 border border-black/[0.08] px-3 py-1 text-[11.5px] ${className}`.trim()}
+      className={`inline-flex max-w-full items-center rounded-2xl sm:rounded-full bg-[#EAEAE0]/[0.85] border border-black/[0.08] px-3 py-1.5 sm:py-1 text-[11.5px] ${className}`.trim()}
     >
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((item, index) => {

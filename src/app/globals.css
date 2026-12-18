@@ -29,6 +29,16 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans), sans-serif;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
@@ -102,6 +112,7 @@ button,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  white-space: nowrap;
   padding: 0.875rem 1.75rem;
   border-radius: 6px;
   background: linear-gradient(135deg, #DB5801 0%, #EA6A15 100%);

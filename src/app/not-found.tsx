@@ -23,7 +23,7 @@ export default function NotFound() {
             <span>Back to Home</span>
           </Button>
           <Button href="/contact" variant="secondary">
-            <span>Get a quote</span>
+            <span>Contact Us</span>
             <ArrowUpRight className="h-4 w-4 text-gold-primary" aria-hidden="true" />
           </Button>
         </div>

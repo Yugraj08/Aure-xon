@@ -43,7 +43,7 @@ export interface ServiceDefinition {
   deliverables: readonly ServiceDeliverable[];
   process: readonly ServiceProcessStep[];
   outcomes: readonly ServiceMetric[];
-  faqs: readonly [ServiceFaqItem, ServiceFaqItem, ServiceFaqItem];
+  faqs: readonly ServiceFaqItem[];
   complementarySlugs: readonly [ServiceSlug, ServiceSlug];
   featuredCaseStudySlug: string;
 }
@@ -149,6 +149,26 @@ export const SERVICES: readonly ServiceDefinition[] = [
         answer:
           'We align primary and secondary GMB categories, structure localized service catalogs, enforce weekly geo-tagged updates and review velocity workflows, and connect GMB click-to-call and messaging directly to tracked lead pipelines.',
       },
+      {
+        question: 'How do you test ad creatives without wasting budget?',
+        answer:
+          'We isolate opening 3-second hooks, core offers, and CTA formats in structured testing batches—scaling winners strictly against verified CRM/WhatsApp lead quality rather than vanity clicks.',
+      },
+      {
+        question: 'Can you integrate paid lead forms directly into WhatsApp or our CRM?',
+        answer:
+          'Yes. Every Meta Lead Form, Google Search call/form, and landing page submission triggers instant WhatsApp qualification and syncs UTM attribution into your CRM or ERP.',
+      },
+      {
+        question: 'What reporting cadence do clients receive for Meta and Google Ads?',
+        answer:
+          'Beyond weekly optimization notes, you get live access to blended ROAS, CPA, and pipeline conversion telemetry rather than static end-of-month PDFs.',
+      },
+      {
+        question: 'What minimum monthly ad budget works best with Aurexon?',
+        answer:
+          'We structure campaigns efficiently for growth-stage SMEs and scaling D2C brands alike, ensuring tracking hygiene and landing conversion speed are fixed before scaling daily spend.',
+      },
     ],
     complementarySlugs: ['website-development', 'branding-creative'],
     featuredCaseStudySlug: 'd2c-roas-and-checkout-velocity',
@@ -228,6 +248,26 @@ export const SERVICES: readonly ServiceDefinition[] = [
         question: 'How do you measure ROI from organic social and influencer collabs?',
         answer:
           'Beyond reach and saves, we track profile-to-site UTM clicks, branded search lift, DM-to-lead conversion rates, creator discount usage, and top-performing organic hooks promoted directly into paid Meta ads.',
+      },
+      {
+        question: 'Do you handle founder ghostwriting on LinkedIn?',
+        answer:
+          'Yes. We interview founders briefly each month and transform operational insights, client wins, and industry breakdowns into high-authority LinkedIn posts and carousels.',
+      },
+      {
+        question: 'How many Reels and posts are typically shipped per month?',
+        answer:
+          'Most retainers ship 16 to 24 coordinated assets per month across LinkedIn, Instagram Reels, carousels, and story conversion sequences.',
+      },
+      {
+        question: 'Can top-performing organic Reels be boosted into paid Meta campaigns?',
+        answer:
+          'Yes. Organic Reels with strong 3-second retention and save rates are promoted directly into Meta Ads Manager as proven top-of-funnel winners.',
+      },
+      {
+        question: 'Do we review and approve the content calendar before publishing?',
+        answer:
+          'Yes. Every 30-day calendar, script batch, and visual carousel is reviewed and approved in one streamlined cycle ahead of scheduled publishing.',
       },
     ],
     complementarySlugs: ['branding-creative', 'performance-marketing'],
@@ -309,6 +349,26 @@ export const SERVICES: readonly ServiceDefinition[] = [
         answer:
           'Instead of vague slogans, structured messaging puts the buyer problem, architectural proof, deliverables, and risk reversal above the fold—matching the exact promise made in your ads.',
       },
+      {
+        question: 'Do you design static ad packs as well as short-form video creatives?',
+        answer:
+          'Yes. Every creative sprint can combine comparison statics, offer-led carousel graphics, and UGC/founder video hooks formatted for Meta, LinkedIn, and YouTube.',
+      },
+      {
+        question: 'Will we receive editable Figma files and vector brand assets?',
+        answer:
+          'Yes. You receive full ownership of SVG logos, Figma component tokens, typography rules, social templates, and ad creative source files.',
+      },
+      {
+        question: 'Can Aurexon refresh an existing brand without losing customer recognition?',
+        answer:
+          'Yes. We evolve typography, color contrast, visual hierarchy, and messaging clarity while preserving recognizable equity from your existing mark.',
+      },
+      {
+        question: 'How fast can a creative testing batch go live for paid ads?',
+        answer:
+          'Once positioning is locked, a 12-variant creative hook batch typically moves from brief to ad-ready export within 7 to 10 business days.',
+      },
     ],
     complementarySlugs: ['performance-marketing', 'website-development'],
     featuredCaseStudySlug: 'd2c-roas-and-checkout-velocity',
@@ -388,6 +448,26 @@ export const SERVICES: readonly ServiceDefinition[] = [
         question: 'How long does it take to build and launch an SEO-ready website?',
         answer:
           'Focused high-converting landing pages ship in 10 to 14 days, while complete multi-route corporate architectures or custom e-commerce storefronts typically launch within 3 to 5 weeks.',
+      },
+      {
+        question: 'Are Aurexon websites optimized for AI search and Answer Engine Optimization (AEO)?',
+        answer:
+          'Yes. We ship pre-rendered HTML, structured JSON-LD schema (Service, FAQPage, Organization, BreadcrumbList), llms.txt, and clean semantic headings so both Google and AI engines parse every page accurately.',
+      },
+      {
+        question: 'Can you integrate WhatsApp widgets, CRMs, and ERP webhooks into our site?',
+        answer:
+          'Yes. Every form, checkout event, and Click-to-WhatsApp trigger connects straight into your CRM, WhatsApp Cloud API bot, and ERP backend.',
+      },
+      {
+        question: 'Do you support Shopify and WooCommerce speed optimization as well?',
+        answer:
+          'Yes. We strip render-blocking apps, optimize Liquid/theme assets, compress media, and streamline COD/UPI checkouts to lift mobile conversion rates.',
+      },
+      {
+        question: 'Who owns the source code and hosting after launch?',
+        answer:
+          'Your company retains 100% ownership of the Git repository, domain, Vercel/cloud hosting, and all design assets.',
       },
     ],
     complementarySlugs: ['performance-marketing', 'whatsapp-bot-for-business'],
@@ -469,6 +549,26 @@ export const SERVICES: readonly ServiceDefinition[] = [
         answer:
           'When a shopper drops off at checkout, your store webhook triggers a timed WhatsApp reminder containing their cart summary, COD/UPI quick-checkout link, and instant FAQ support—typically recovering 18% to 27% of lost carts.',
       },
+      {
+        question: 'Can human sales reps jump into a WhatsApp conversation anytime?',
+        answer:
+          'Yes. Once the bot qualifies budget, location, and intent, it routes the thread with full context into a shared multi-agent inbox for seamless human handoff.',
+      },
+      {
+        question: 'Do you handle Meta Business verification and green-tick readiness?',
+        answer:
+          'Yes. We guide Meta Business Manager verification, Cloud API phone provisioning, and utility/marketing template approvals end-to-end.',
+      },
+      {
+        question: 'Can the WhatsApp bot send automated order confirmations and GST invoices?',
+        answer:
+          'Yes. Connected to your store or ERP webhook, the bot automatically dispatches order confirmations, tracking links, and PDF invoices on WhatsApp.',
+      },
+      {
+        question: 'How fast does the WhatsApp bot respond to incoming leads?',
+        answer:
+          'Cloud API webhooks respond in under 3 seconds 24/7, ensuring zero lead decay from late-night or weekend ad clicks.',
+      },
     ],
     complementarySlugs: ['erp-management', 'custom-dashboards'],
     featuredCaseStudySlug: 'b2b-linkedin-and-whatsapp-pipeline',
@@ -548,6 +648,26 @@ export const SERVICES: readonly ServiceDefinition[] = [
         answer:
           'We clean and validate legacy CSV/Excel masters in staging first, run parallel verification before cutover, and deliver role-specific SOP videos and live onboarding sessions for your operations team.',
       },
+      {
+        question: 'Do you build on ERPNext/Odoo or custom cloud ERP architectures?',
+        answer:
+          'We recommend the best fit for your workflow complexity—deploying tailored ERPNext/Odoo stacks or bespoke Next.js + PostgreSQL operational portals when custom rules demand it.',
+      },
+      {
+        question: 'Can department heads have strict approval gates and role permissions?',
+        answer:
+          'Yes. Granular RBAC ensures warehouse staff, sales reps, finance controllers, and founders only view and approve actions relevant to their role, backed by audit logs.',
+      },
+      {
+        question: 'Does the ERP support multi-warehouse inventory and GST billing?',
+        answer:
+          'Yes. Stock transfers, reorder thresholds, purchase orders, vendor ledgers, and tax-compliant invoicing are tracked in real time across locations.',
+      },
+      {
+        question: 'How long does a typical SME ERP implementation take?',
+        answer:
+          'Core inventory, billing, and web/WhatsApp lead sync modules typically go live in 4 to 6 weeks via phased weekly rollouts.',
+      },
     ],
     complementarySlugs: ['custom-dashboards', 'whatsapp-bot-for-business'],
     featuredCaseStudySlug: 'sme-spreadsheet-to-erp-unification',
@@ -626,6 +746,26 @@ export const SERVICES: readonly ServiceDefinition[] = [
         question: 'Why replace manual weekly spreadsheet reports with real-time dashboards?',
         answer:
           'Manual Monday spreadsheets are outdated before the meeting starts and prone to copy-paste errors. Real-time dashboards surface ad fatigue, stockouts, or pipeline drops immediately so you act the same day.',
+      },
+      {
+        question: 'Can dashboards trigger automated WhatsApp or email alerts on anomalies?',
+        answer:
+          'Yes. We configure threshold alerts—such as CPA spikes, low warehouse stock, or overdue receivables—plus daily executive morning digests.',
+      },
+      {
+        question: 'How often does data refresh inside an Aurexon BI portal?',
+        answer:
+          'Depending on your source APIs, webhooks stream in real time while ad-platform and ledger syncs refresh every 15 minutes.',
+      },
+      {
+        question: 'Can we track sales rep response SLAs and follow-up velocity?',
+        answer:
+          'Yes. Dashboards surface stage aging, WhatsApp first-reply times, follow-up compliance, and weighted revenue forecasts by rep.',
+      },
+      {
+        question: 'Do we need an existing data warehouse before building a custom dashboard?',
+        answer:
+          'No. We design and deploy the ETL pipelines and normalized database layer alongside the frontend portal.',
       },
     ],
     complementarySlugs: ['erp-management', 'performance-marketing'],
@@ -742,5 +882,25 @@ export const HOME_FAQS: readonly ServiceFaqItem[] = [
     question: 'How quickly can Aurexon audit our current stack and start implementation?',
     answer:
       'Every engagement starts with a scoped technical and growth audit delivered within 72 hours of your quote request. Single-pillar deployments (such as a WhatsApp Business API bot or performance landing page) go live in 10 to 14 days, while full multi-system builds ship in phased weekly sprints.',
+  },
+  {
+    question: 'Can we start with just one service like Website Development or WhatsApp API?',
+    answer:
+      'Yes. Every pillar—Performance Marketing, Social Media, Branding, Web Engineering, WhatsApp Bot, ERP Management, or Custom Dashboards—can be deployed independently and connected to other systems later.',
+  },
+  {
+    question: 'How does Aurexon ensure sub-2-second page loads and Core Web Vitals compliance?',
+    answer:
+      'We engineer static-first Next.js builds with compressed media, zero render-blocking bloat, strict TypeScript, and clean layout geometry—targeting sub-1.8s mobile LCP and 0.00 layout shift.',
+  },
+  {
+    question: 'Do we keep full ownership of our ad accounts, code, domains, and WhatsApp number?',
+    answer:
+      'Yes. 100% of your domains, Git repositories, Meta/Google ad accounts, Cloud API numbers, and ERP data remain under your company ownership at all times.',
+  },
+  {
+    question: 'Which regions and time zones does Aurexon Technologies support?',
+    answer:
+      'Headquartered in Vadodara, India, we actively partner with B2B and D2C teams across India, the UAE, the United Kingdom, and North America.',
   },
 ];

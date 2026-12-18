@@ -1,8 +1,9 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Archivo, Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { MobileAppDock } from '@/components/layout/MobileAppDock';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
@@ -28,6 +29,13 @@ const archivoHeavy = Archivo({
   variable: '--font-hero-heavy',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#E2E4DB',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
@@ -122,6 +130,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <MobileAppDock />
         </SmoothScrollProvider>
       </body>
     </html>

@@ -38,7 +38,7 @@ export const SITE_CONFIG: SiteConfig = {
   headquarters: '401, Shreeji, 4th Floor, Vasna Road, Vadodara - 391410',
   announcement: {
     text: 'Unified Growth, Web Engineering & Business Automation Under One Roof',
-    ctaLabel: 'Get a quote',
+    ctaLabel: 'Contact Us',
     ctaHref: '/contact',
   },
 };
@@ -86,7 +86,7 @@ export const PRIMARY_NAV_LINKS: readonly NavLinkItem[] = [
   { label: 'Insights', href: '/blog' },
   { label: 'About', href: '/about' },
   { label: 'Careers', href: '/careers' },
-  { label: 'Get a quote', href: '/contact' },
+  { label: 'Contact Us', href: '/contact' },
 ];
 
 export const GLOBAL_HUBS: readonly GlobalHub[] = [

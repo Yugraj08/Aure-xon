@@ -478,10 +478,10 @@ export function HeroSection() {
         {/* Upper Asymmetric 2-Column Row (Option B layout) */}
         <div
           ref={headlineScrollRef}
-          className="relative z-10 pt-8 sm:pt-10 lg:pt-12 pb-8 sm:pb-9 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end will-change-transform"
+          className="relative z-10 pt-5 sm:pt-10 lg:pt-12 pb-6 sm:pb-9 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-end will-change-transform"
         >
           <div className="lg:col-span-7">
-            <h1 className="font-display font-medium !text-[clamp(2.45rem,4.9vw,4.25rem)] !leading-[1.14] !tracking-[-0.038em] text-[#111111]">
+            <h1 className="font-display font-medium !text-[clamp(2.15rem,5.2vw,4.25rem)] !leading-[1.14] !tracking-[-0.038em] text-[#111111]">
               <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
                 <span data-hero-reveal className="block will-change-transform">
                   Growth, web &amp; AI
@@ -516,10 +516,10 @@ export function HeroSection() {
                 <Link
                   ref={ctaRef}
                   href="/contact"
-                  className="group inline-flex items-center will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-full"
+                  className="group inline-flex items-center touch-manipulation active:scale-95 transition-transform will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-full"
                 >
                   <span className="px-6 py-3 rounded-full bg-[#111111] text-white text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 group-hover:bg-[#CF7743]">
-                    Get a quote
+                    Contact Us
                   </span>
                   <span className="h-11 w-11 rounded-full bg-[#111111] text-white inline-flex items-center justify-center -ml-1 transition-all duration-200 group-hover:bg-[#CF7743]">
                     <span ref={ctaArrowRef} className="inline-flex will-change-transform">
@@ -598,12 +598,12 @@ export function HeroSection() {
             </div>
 
             {/* Interactive Dashboard Tab Strip — exact navbar-style gliding white pill + orange text */}
-            <div className="px-4 sm:px-6 py-2.5 bg-[#FAFBF8] border-b border-[#111111]/[0.07] flex flex-wrap items-center justify-between gap-3">
+            <div className="px-3 sm:px-6 py-2.5 bg-[#FAFBF8] border-b border-[#111111]/[0.07] flex items-center justify-between gap-3">
               <div
                 role="tablist"
                 aria-label="Aurexon capabilities dashboard views"
                 onMouseLeave={() => setHoveredTab(null)}
-                className="flex items-center gap-1 rounded-full bg-[#E2E4DB]/60 border border-[#111111]/[0.06] p-1 overflow-x-auto"
+                className="flex items-center gap-1 rounded-full bg-[#E2E4DB]/60 border border-[#111111]/[0.06] p-1 overflow-x-auto no-scrollbar snap-x snap-mandatory max-w-full"
               >
                 {DASHBOARD_TABS.map((tab) => {
                   const isHighlighted = pillTarget === tab;
@@ -618,7 +618,7 @@ export function HeroSection() {
                       onFocus={() => setHoveredTab(tab)}
                       onBlur={() => setHoveredTab(null)}
                       onClick={() => setActiveTab(tab)}
-                      className={`relative z-10 px-3.5 py-1.5 rounded-full text-[12px] transition-colors duration-200 whitespace-nowrap focus:outline-none ${
+                      className={`relative z-10 snap-start px-3.5 py-1.5 rounded-full text-[12px] touch-manipulation active:scale-95 transition-all duration-200 whitespace-nowrap focus:outline-none ${
                         isHighlighted
                           ? 'text-gold-primary font-semibold'
                           : 'text-stone hover:text-pearl font-medium'

@@ -34,45 +34,66 @@ export function CaseStudiesGrid() {
     if (!scope) return;
 
     const rows = scope.querySelectorAll<HTMLElement>('[data-bento-row]');
+    const mm = gsap.matchMedia();
+
     rows.forEach((row) => {
       const boxes = row.querySelectorAll<HTMLElement>('[data-bento-box]');
       if (boxes.length === 2) {
         const leftBox = Array.from(boxes).find((b) => b.dataset.side === 'left') ?? boxes[0];
         const rightBox = Array.from(boxes).find((b) => b.dataset.side === 'right') ?? boxes[1];
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: row,
-            start: 'top 86%',
-            once: true,
-          },
+        mm.add('(min-width: 1024px)', () => {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: row,
+              start: 'top 86%',
+              once: true,
+            },
+          });
+
+          tl.from(
+            leftBox,
+            {
+              x: -34,
+              y: 20,
+              scale: 0.97,
+              opacity: 0,
+              duration: 0.78,
+              ease: 'power4.out',
+              clearProps: 'transform,opacity',
+            },
+            0
+          ).from(
+            rightBox,
+            {
+              x: 34,
+              y: 20,
+              scale: 0.97,
+              opacity: 0,
+              duration: 0.78,
+              ease: 'power4.out',
+              clearProps: 'transform,opacity',
+            },
+            0.06
+          );
         });
 
-        tl.from(
-          leftBox,
-          {
-            x: -34,
-            y: 20,
-            scale: 0.97,
+        mm.add('(max-width: 1023px)', () => {
+          gsap.from(boxes, {
+            y: 26,
+            scale: 0.96,
             opacity: 0,
-            duration: 0.78,
-            ease: 'power4.out',
+            duration: 0.65,
+            stagger: 0.1,
+            ease: 'power3.out',
             clearProps: 'transform,opacity',
-          },
-          0
-        ).from(
-          rightBox,
-          {
-            x: 34,
-            y: 20,
-            scale: 0.97,
-            opacity: 0,
-            duration: 0.78,
-            ease: 'power4.out',
-            clearProps: 'transform,opacity',
-          },
-          0.06
-        );
+            scrollTrigger: {
+              trigger: row,
+              start: 'top 90%',
+              once: true,
+            },
+          });
+        });
       }
 
       const metricEls = row.querySelectorAll<HTMLElement>('[data-case-metric]');
@@ -168,7 +189,7 @@ export function CaseStudiesGrid() {
               data-side={isFlipped ? 'right' : 'left'}
               onPointerMove={handleBoxMove}
               onPointerLeave={handleBoxLeave}
-              className={`relative overflow-hidden lg:col-span-4 rounded-2xl border border-[#111111]/[0.10] text-[#111111] p-6 sm:p-7 flex flex-col justify-between gap-6 will-change-transform transition-shadow duration-300 hover:shadow-[0_22px_48px_rgba(17,17,17,0.10)] ${
+              className={`relative overflow-hidden lg:col-span-4 rounded-2xl border border-[#111111]/[0.10] text-[#111111] p-5 sm:p-7 flex flex-col justify-between gap-6 will-change-transform touch-manipulation active:scale-[0.985] transition-all duration-200 hover:shadow-[0_22px_48px_rgba(17,17,17,0.10)] ${
                 isFlipped ? 'lg:order-2 bg-[#E3E4DB]/80' : 'lg:order-1 bg-white/90'
               }`}
             >
@@ -226,7 +247,7 @@ export function CaseStudiesGrid() {
               data-side={isFlipped ? 'left' : 'right'}
               onPointerMove={handleBoxMove}
               onPointerLeave={handleBoxLeave}
-              className={`relative overflow-hidden lg:col-span-6 rounded-2xl border border-[#111111]/[0.10] p-6 sm:p-7 flex flex-col justify-between gap-6 will-change-transform transition-shadow duration-300 hover:shadow-[0_22px_48px_rgba(17,17,17,0.09)] ${
+              className={`relative overflow-hidden lg:col-span-6 rounded-2xl border border-[#111111]/[0.10] p-5 sm:p-7 flex flex-col justify-between gap-6 will-change-transform touch-manipulation active:scale-[0.985] transition-all duration-200 hover:shadow-[0_22px_48px_rgba(17,17,17,0.09)] ${
                 isFlipped ? 'lg:order-1 bg-[#E3E4DB]/75' : 'lg:order-2 bg-[#FAFBF8]'
               }`}
             >

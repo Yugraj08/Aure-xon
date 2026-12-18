@@ -4,7 +4,7 @@ import { SITE_CONFIG } from '@/data/navigation';
 import { ContactView } from '@/features/contact/ContactView';
 
 export const metadata: Metadata = {
-  title: 'Get a Quote & System Audit | Aurexon Technologies',
+  title: 'Contact Us & System Audit | Aurexon Technologies',
   description:
     'Request a scoped quote and 72-hour technical audit for Meta and Google Ads, custom websites, WhatsApp Business API bots, ERP, or KPI dashboards.',
   alternates: {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: `${SITE_CONFIG.siteUrl}/contact/`,
-    title: 'Get a Quote & System Audit | Aurexon Technologies',
+    title: 'Contact Us & System Audit | Aurexon Technologies',
     description:
       'Scope your performance marketing, custom website, WhatsApp API automation, ERP management, or KPI dashboard deployment.',
     siteName: SITE_CONFIG.brandName,
@@ -41,7 +41,7 @@ const BREADCRUMB_SCHEMA: Record<string, unknown> = {
     {
       '@type': 'ListItem',
       position: 2,
-      name: 'Get a quote',
+      name: 'Contact Us',
       item: `${SITE_CONFIG.siteUrl}/contact/`,
     },
   ],

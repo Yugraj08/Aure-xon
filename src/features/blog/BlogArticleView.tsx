@@ -106,7 +106,7 @@ export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps)
               <span>All Insights</span>
             </Link>
             <Button href={`/contact?service=${relatedServices[0].slug}`} variant="primary">
-              <span>Get a quote</span>
+              <span>Contact Us</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>

@@ -252,15 +252,16 @@ export function CapabilityLedger() {
 
     if (cards.length > 0) {
       gsap.from(cards, {
-        y: 56,
+        y: 38,
+        scale: 0.96,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.075,
+        duration: 0.72,
+        stagger: 0.065,
         ease: 'power3.out',
-        clearProps: 'opacity',
+        clearProps: 'opacity,scale',
         scrollTrigger: {
           trigger: scope,
-          start: 'top 76%',
+          start: 'top 86%',
           once: true,
         },
       });
@@ -424,7 +425,7 @@ export function CapabilityLedger() {
           stackRefs.current[service.slug] = el;
         }}
         style={{ zIndex: getStackZIndex(service.slug), perspective: '1200px' }}
-        className={`relative will-change-transform ${overlapClass}`}
+        className={`relative shrink-0 w-[82vw] max-w-[305px] snap-center sm:w-auto sm:max-w-none will-change-transform ${overlapClass}`}
       >
         <div
           ref={(el) => {
@@ -433,11 +434,11 @@ export function CapabilityLedger() {
           style={{ transformOrigin: '50% 6%' }}
           onPointerMove={(e) => handlePointerMove(e, service.slug)}
           onPointerLeave={() => handlePointerLeave(service.slug)}
-          className={`will-change-transform ${placement.mobileTiltClass} lg:rotate-0 lg:translate-y-0`}
+          className={`will-change-transform lg:rotate-0 lg:translate-y-0`}
         >
           <article
             onClick={() => handleCardSelect(service.slug)}
-            className={`relative flex flex-col justify-between w-full lg:w-[272px] xl:w-[304px] min-h-[325px] lg:min-h-[365px] xl:min-h-[385px] rounded-[24px] border p-6 xl:p-7 cursor-pointer select-none transition-shadow duration-300 ${
+            className={`relative flex flex-col justify-between w-full lg:w-[272px] xl:w-[304px] min-h-[320px] lg:min-h-[365px] xl:min-h-[385px] rounded-[24px] border p-6 xl:p-7 cursor-pointer select-none touch-manipulation active:scale-[0.985] transition-all duration-200 ${
               theme.surface
             } ${theme.border} ${
               isSelected
@@ -530,19 +531,22 @@ export function CapabilityLedger() {
             Seven specialized engineering, automation, and growth disciplines—click any board to
             bring it forward or explore its full roadmap.
           </p>
+          <div className="sm:hidden inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#CC6B32]">
+            <span>Swipe boards left / right →</span>
+          </div>
         </div>
 
-        {/* Organic Overlapping Suspended Cluster (single unified DOM tree across breakpoints) */}
-        <div className="pt-1 pb-2">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-start lg:justify-center gap-4 sm:gap-5 lg:gap-0">
+        {/* Organic Overlapping Suspended Cluster (horizontal swipe deck on mobile, fanned grid on tablet/desktop) */}
+        <div className="pt-1 pb-2 flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-6 px-6 sm:mx-0 sm:px-0 sm:block sm:overflow-visible">
+          <div className="contents sm:grid sm:grid-cols-2 lg:flex lg:items-start lg:justify-center sm:gap-5 lg:gap-0">
             {rowOneServices.map((service, idx) =>
-              renderCard(service, idx > 0 ? '-mt-2 sm:mt-0 lg:-ml-5 xl:-ml-6' : '')
+              renderCard(service, idx > 0 ? 'lg:-ml-5 xl:-ml-6' : '')
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-start lg:justify-center gap-4 sm:gap-5 lg:gap-0 mt-3 sm:mt-5 lg:-mt-10 xl:-mt-12 lg:pl-6">
+          <div className="contents sm:grid sm:grid-cols-2 lg:flex lg:items-start lg:justify-center sm:gap-5 lg:gap-0 sm:mt-5 lg:-mt-10 xl:-mt-12 lg:pl-6">
             {rowTwoServices.map((service, idx) =>
-              renderCard(service, idx > 0 ? '-mt-2 sm:mt-0 lg:-ml-5 xl:-ml-6' : '-mt-2 sm:mt-0')
+              renderCard(service, idx > 0 ? 'lg:-ml-5 xl:-ml-6' : '')
             )}
           </div>
         </div>
