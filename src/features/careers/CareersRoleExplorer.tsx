@@ -143,7 +143,7 @@ export function CareersRoleExplorer() {
         <div
           role="tablist"
           aria-label="Filter open roles by team"
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full pb-1"
+          className="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory max-w-full pb-1"
         >
           {DEPARTMENTS.map((dept) => {
             const active = selectedDepartment === dept;
@@ -212,8 +212,8 @@ export function CareersRoleExplorer() {
                   <p className="text-[14.5px] leading-relaxed text-[#454840]">{role.summary}</p>
                 </div>
 
-                {/* Clear Immediate Actions */}
-                <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+                {/* Clear Immediate Actions (50/50 grid on mobile, auto-pill on sm+) */}
+                <div className="grid grid-cols-2 sm:flex sm:flex-nowrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -230,7 +230,7 @@ export function CareersRoleExplorer() {
                   <button
                     type="button"
                     onClick={() => openModal(role.title)}
-                    className="btn-primary !px-5 !py-2.5 !text-[12.5px] !rounded-full touch-manipulation active:scale-95"
+                    className="btn-primary !px-5 !py-2.5 !text-[12.5px] !rounded-full w-full sm:w-auto justify-center touch-manipulation active:scale-95"
                   >
                     <span>Apply Now</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -298,7 +298,7 @@ export function CareersRoleExplorer() {
         <button
           type="button"
           onClick={() => openModal('Open Talent / General Application')}
-          className="btn-secondary shrink-0 !rounded-full bg-white touch-manipulation active:scale-95"
+          className="btn-secondary w-full sm:w-auto justify-center shrink-0 !rounded-full bg-white touch-manipulation active:scale-95"
         >
           <span>Pitch Your Work</span>
           <ArrowUpRight className="h-4 w-4 text-[#DB5801]" aria-hidden="true" />
@@ -329,8 +329,12 @@ export function CareersRoleExplorer() {
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: 40, opacity: 0, scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-              className="relative z-10 w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-white border border-[#111111]/[0.10] shadow-[0_28px_80px_rgba(17,17,17,0.28)] p-6 sm:p-8"
+              className="relative z-10 w-full max-w-xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-[28px] sm:rounded-[28px] bg-white border border-[#111111]/[0.10] shadow-[0_28px_80px_rgba(17,17,17,0.28)] px-5 pt-3 pb-8 sm:p-8"
             >
+              <div
+                aria-hidden="true"
+                className="mx-auto mb-3.5 h-1.5 w-12 rounded-full bg-[#111111]/15 sm:hidden"
+              />
               <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#111111]/[0.08]">
                 <div className="space-y-1">
                   <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">

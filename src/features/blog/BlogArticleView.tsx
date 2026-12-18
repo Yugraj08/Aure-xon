@@ -15,7 +15,7 @@ interface BlogArticleViewProps {
 export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps) {
   return (
     <article className="bg-canvas">
-      <header className="mx-auto max-w-4xl px-6 pt-24 pb-8 hairline-b space-y-5">
+      <header className="mx-auto max-w-4xl px-4 sm:px-6 pt-20 pb-7 sm:pt-24 sm:pb-8 hairline-b space-y-5">
         <Breadcrumbs
           items={[
             { label: 'Home', href: '/' },
@@ -31,13 +31,13 @@ export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps)
             <span className="text-taupe">· {post.readTime}</span>
           </div>
 
-          <h1 className="!text-[clamp(30px,3.4vw,42px)]">{post.title}</h1>
+          <h1 className="!text-[clamp(26px,6.4vw,42px)] !leading-[1.12]">{post.title}</h1>
 
           <p className="text-pearl/85">{post.excerpt}</p>
         </div>
       </header>
 
-      <div className="mx-auto max-w-4xl px-6 py-10 space-y-9">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 space-y-7 sm:space-y-9">
         {post.sections.map((section) => (
           <section key={section.heading} className="space-y-4 pb-8 hairline-b last:border-b-0">
             <h2>{section.heading}</h2>
@@ -81,7 +81,7 @@ export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps)
               <Link
                 key={service.slug}
                 href={service.href}
-                className="group py-6 px-2 flex items-start justify-between gap-6 hover:bg-elevated transition-colors"
+                className="group py-5 sm:py-6 px-2 flex items-start justify-between gap-4 sm:gap-6 hover:bg-elevated touch-manipulation active:scale-[0.99] transition-all"
               >
                 <div className="space-y-1">
                     <span className="font-display text-[19px] font-bold text-pearl group-hover:text-gold-starlight">
@@ -97,15 +97,19 @@ export function BlogArticleView({ post, relatedServices }: BlogArticleViewProps)
             ))}
           </div>
 
-          <div className="pt-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <Link
               href="/blog"
-              className="nav-link inline-flex items-center gap-1.5 text-stone hover:text-pearl transition-colors"
+              className="nav-link inline-flex items-center gap-1.5 text-stone hover:text-pearl touch-manipulation active:scale-95 transition-all"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>All Insights</span>
             </Link>
-            <Button href={`/contact?service=${relatedServices[0].slug}`} variant="primary">
+            <Button
+              href={`/contact?service=${relatedServices[0].slug}`}
+              variant="primary"
+              className="w-full sm:w-auto justify-center touch-manipulation"
+            >
               <span>Contact Us</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>

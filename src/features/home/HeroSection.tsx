@@ -453,10 +453,10 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-label="Aurexon Revenue, AI Products and Operations Engineering"
-      className="relative w-full overflow-hidden bg-[#E2E4DB] border-b border-[#111111]/[0.12] pt-20"
+      className="relative w-full overflow-hidden bg-[#E2E4DB] border-b border-[#111111]/[0.12] pt-16 sm:pt-20"
     >
       {/* Top horizontal hairline separating seamless header area from hero grid */}
-      <div className="relative mx-auto max-w-7xl px-6">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <span
           aria-hidden="true"
           data-swiss-top-line

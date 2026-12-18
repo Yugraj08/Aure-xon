@@ -21,7 +21,7 @@ export function BlogListView() {
         }
       />
 
-      <section id="articles" aria-label="Playbooks and field notes" className="mx-auto max-w-7xl px-6 py-14">
+      <section id="articles" aria-label="Playbooks and field notes" className="mx-auto max-w-7xl px-4 sm:px-6 py-9 sm:py-14">
         <InsightsBentoGrid />
       </section>
 

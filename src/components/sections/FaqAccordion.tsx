@@ -90,11 +90,11 @@ export function FaqAccordion({
       className={
         isEditorial
           ? 'scroll-mt-24 w-full bg-[#E3E4DB] text-[#111111] border-b border-[#111111]/[0.12]'
-          : 'scroll-mt-24 mx-auto max-w-7xl px-6 py-10 sm:py-14'
+          : 'scroll-mt-24 mx-auto max-w-7xl px-4 sm:px-6 py-9 sm:py-14'
       }
     >
       {includeSchema ? <JsonLd data={faqSchema} /> : null}
-      <div className={isEditorial ? 'mx-auto max-w-7xl px-6 py-10 sm:py-14' : ''}>
+      <div className={isEditorial ? 'mx-auto max-w-7xl px-4 sm:px-6 py-9 sm:py-14' : ''}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-start">
           {/* Sticky Left Header & Controls */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4 sm:space-y-5">

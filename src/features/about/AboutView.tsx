@@ -627,7 +627,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
 
       {/* 4. Our Philosophy — BUILD. INNOVATE. GROW. */}
       <section aria-label="Our Philosophy" className="bg-[#111111] text-[#F4F4EE] py-14 sm:py-24 lg:py-28">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="divide-y divide-white/[0.12] border-y border-white/[0.12]">
             {PHILOSOPHY_PILLARS.map((pillar) => (
               <div
@@ -658,7 +658,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
 
       {/* 5. What Makes Us Different — Minimal Editorial Blocks */}
       <section aria-label="What makes Aurexon different" className="bg-[#E3E4DB] py-14 sm:py-24 lg:py-28 border-b border-[#111111]/[0.12]">
-        <div className="mx-auto max-w-7xl px-6 space-y-10 sm:space-y-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10 sm:space-y-14">
           <div data-about-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-7">
               <h2
@@ -701,7 +701,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
 
       {/* 6. How We Work — Discover -> Strategise -> Engineer -> Deploy -> Evolve */}
       <section aria-label="How we work" className="bg-[#F4F4EE] py-14 sm:py-24 lg:py-28 border-b border-[#111111]/[0.12]">
-        <div className="mx-auto max-w-7xl px-6 space-y-10 sm:space-y-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10 sm:space-y-14">
           <div data-about-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl">
               <h2

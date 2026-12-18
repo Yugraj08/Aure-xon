@@ -510,7 +510,7 @@ export function CapabilityLedger() {
       aria-label="What We Do — Seven Capabilities"
       className="scroll-mt-16 sm:scroll-mt-20 relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/[0.12] py-8 sm:py-10 lg:py-12 overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-6 space-y-5 lg:space-y-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-5 lg:space-y-6">
         {/* Swiss Editorial Section Header */}
         <div className="flex flex-col items-center text-center space-y-4">
           <div className="overflow-hidden">
@@ -537,7 +537,7 @@ export function CapabilityLedger() {
         </div>
 
         {/* Organic Overlapping Suspended Cluster (horizontal swipe deck on mobile, fanned grid on tablet/desktop) */}
-        <div className="pt-1 pb-2 flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-6 px-6 sm:mx-0 sm:px-0 sm:block sm:overflow-visible">
+        <div className="pt-1 pb-2 flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:block sm:overflow-visible">
           <div className="contents sm:grid sm:grid-cols-2 lg:flex lg:items-start lg:justify-center sm:gap-5 lg:gap-0">
             {rowOneServices.map((service, idx) =>
               renderCard(service, idx > 0 ? 'lg:-ml-5 xl:-ml-6' : '')

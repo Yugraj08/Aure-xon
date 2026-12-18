@@ -49,9 +49,9 @@ const COMPANY_LINKS: readonly NavLinkItem[] = [
 
 export function Footer() {
   return (
-    <footer className="bg-fold border-t border-black/[0.08] pb-20 lg:pb-0">
-      <div className="mx-auto max-w-7xl px-6 py-14 space-y-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <footer className="bg-fold border-t border-black/[0.08] pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-0">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 space-y-8 sm:space-y-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 sm:gap-12 items-start">
           {/* Brand Summary & Clean Architectural Contact Rows */}
           <div className="lg:col-span-5 lg:pr-8 space-y-5">
             <Link href="/" className="inline-block">
@@ -94,7 +94,7 @@ export function Footer() {
           </div>
 
           {/* Directory Columns */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-10">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
             <div>
               <FooterColumnHeading title="Capabilities" />
               <ul className="mt-4 space-y-2.5">

@@ -36,7 +36,8 @@ export function MobileAppDock() {
   return (
     <nav
       aria-label="Mobile quick navigation"
-      className="lg:hidden fixed bottom-3 left-3 right-3 z-40 pointer-events-none"
+      style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+      className="lg:hidden fixed left-3 right-3 z-40 pointer-events-none"
     >
       <div className="pointer-events-auto mx-auto max-w-md rounded-2xl bg-[#F3F3EC]/[0.94] backdrop-blur-xl border border-[#111111]/[0.12] shadow-[0_14px_38px_rgba(17,17,17,0.18)] px-1.5 py-1.5 flex items-center justify-around">
         {DOCK_ITEMS.map((item) => {
