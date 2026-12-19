@@ -1,10 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
-import { ArrowRight, MessageCircle, Search } from 'lucide-react';
+import { MessageCircle, Search } from 'lucide-react';
 import { useGsapContext } from '@/hooks/useGsapContext';
 
 type DashboardTab =
@@ -201,8 +200,6 @@ export function HeroSection() {
   const dashboardParallaxRef = useRef<HTMLDivElement>(null);
   const floatLeftParallaxRef = useRef<HTMLDivElement>(null);
   const floatRightParallaxRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLAnchorElement>(null);
-  const ctaArrowRef = useRef<HTMLSpanElement>(null);
 
   const metrics = TAB_DATA[activeTab];
   const pillTarget = hoveredTab ?? activeTab;
@@ -255,21 +252,6 @@ export function HeroSection() {
           clearProps: 'transform',
         },
         0.12
-      );
-    }
-
-    const metas = scope.querySelectorAll('[data-hero-meta]');
-    if (metas.length > 0) {
-      tl.from(
-        metas,
-        {
-          yPercent: 108,
-          opacity: 0,
-          duration: 0.78,
-          stagger: 0.08,
-          clearProps: 'transform,opacity',
-        },
-        0.3
       );
     }
 
@@ -398,49 +380,9 @@ export function HeroSection() {
       scope.addEventListener('pointermove', handleHeroMove, { passive: true });
       scope.addEventListener('pointerleave', handleHeroLeave);
 
-      const ctaEl = ctaRef.current;
-      const arrowEl = ctaArrowRef.current;
-      let handleCtaMove: ((event: PointerEvent) => void) | null = null;
-      let handleCtaLeave: (() => void) | null = null;
-
-      if (ctaEl) {
-        const ctaX = gsap.quickTo(ctaEl, 'x', { duration: 0.45, ease: 'power3.out' });
-        const ctaY = gsap.quickTo(ctaEl, 'y', { duration: 0.45, ease: 'power3.out' });
-        const arrowX = arrowEl
-          ? gsap.quickTo(arrowEl, 'x', { duration: 0.4, ease: 'power3.out' })
-          : null;
-        const arrowY = arrowEl
-          ? gsap.quickTo(arrowEl, 'y', { duration: 0.4, ease: 'power3.out' })
-          : null;
-
-        handleCtaMove = (event: PointerEvent) => {
-          const rect = ctaEl.getBoundingClientRect();
-          const offsetX = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-          const offsetY = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-          ctaX(Math.max(-6, Math.min(6, offsetX * 6)));
-          ctaY(Math.max(-4, Math.min(4, offsetY * 4)));
-          arrowX?.(Math.max(-3, Math.min(3, offsetX * 3)));
-          arrowY?.(Math.max(-2, Math.min(2, offsetY * 2)));
-        };
-
-        handleCtaLeave = () => {
-          ctaX(0);
-          ctaY(0);
-          arrowX?.(0);
-          arrowY?.(0);
-        };
-
-        ctaEl.addEventListener('pointermove', handleCtaMove, { passive: true });
-        ctaEl.addEventListener('pointerleave', handleCtaLeave);
-      }
-
       return () => {
         scope.removeEventListener('pointermove', handleHeroMove);
         scope.removeEventListener('pointerleave', handleHeroLeave);
-        if (ctaEl && handleCtaMove && handleCtaLeave) {
-          ctaEl.removeEventListener('pointermove', handleCtaMove);
-          ctaEl.removeEventListener('pointerleave', handleCtaLeave);
-        }
       };
     }, scope);
 
@@ -475,64 +417,28 @@ export function HeroSection() {
           <div className="h-full" />
         </div>
 
-        {/* Upper Asymmetric 2-Column Row (Option B layout) */}
+        {/* Centered Hero Display Headline */}
         <div
           ref={headlineScrollRef}
-          className="relative z-10 pt-5 sm:pt-10 lg:pt-12 pb-6 sm:pb-9 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-end will-change-transform"
+          className="relative z-10 mx-auto max-w-4xl pt-6 sm:pt-11 lg:pt-14 pb-6 sm:pb-9 text-center will-change-transform"
         >
-          <div className="lg:col-span-7">
-            <h1 className="font-display font-medium !text-[clamp(2.15rem,5.2vw,4.25rem)] !leading-[1.14] !tracking-[-0.038em] text-[#111111]">
-              <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
-                <span data-hero-reveal className="block will-change-transform">
-                  Growth, web &amp; AI
-                </span>
+          <h1 className="font-display font-medium !text-[clamp(2.15rem,5.4vw,4.35rem)] !leading-[1.14] !tracking-[-0.038em] text-[#111111]">
+            <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
+              <span data-hero-reveal className="block will-change-transform">
+                Growth, web &amp; AI
               </span>
-              <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
-                <span data-hero-reveal className="block text-[#CF7743] will-change-transform">
-                  systems built to scale,
-                </span>
+            </span>
+            <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
+              <span data-hero-reveal className="block text-[#CF7743] will-change-transform">
+                systems built to scale,
               </span>
-              <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
-                <span data-hero-reveal className="block will-change-transform">
-                  not just reports
-                </span>
+            </span>
+            <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
+              <span data-hero-reveal className="block will-change-transform">
+                not just reports
               </span>
-            </h1>
-          </div>
-
-          <div className="lg:col-span-5 lg:pb-2 space-y-5 max-w-md lg:ml-auto">
-            <div className="overflow-hidden pb-1 -mb-1">
-              <p
-                data-hero-meta
-                className="text-[15px] sm:text-[16px] leading-[1.55] text-[#454840] will-change-transform"
-              >
-                Performance marketing, sub-2s websites, WhatsApp API bots, custom ERPs, live
-                dashboards, and AI products—under one accountable roof.
-              </p>
-            </div>
-
-            <div className="overflow-hidden pb-2 -mb-2">
-              <div data-hero-meta className="will-change-transform inline-block">
-                <Link
-                  ref={ctaRef}
-                  href="/contact"
-                  className="group inline-flex items-center touch-manipulation active:scale-95 transition-transform will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-full"
-                >
-                  <span className="px-6 py-3 rounded-full bg-[#111111] text-white text-[13px] font-semibold tracking-[0.01em] transition-colors duration-200 group-hover:bg-[#CF7743]">
-                    Contact Us
-                  </span>
-                  <span className="h-11 w-11 rounded-full bg-[#111111] text-white inline-flex items-center justify-center -ml-1 transition-all duration-200 group-hover:bg-[#CF7743]">
-                    <span ref={ctaArrowRef} className="inline-flex will-change-transform">
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
+            </span>
+          </h1>
         </div>
 
         {/* Lower Centerpiece — Live Interactive Dashboard Showcase (Option B) */}
