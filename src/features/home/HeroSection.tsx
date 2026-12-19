@@ -417,12 +417,12 @@ export function HeroSection() {
           <div className="h-full" />
         </div>
 
-        {/* Centered Hero Display Headline */}
+        {/* Left-Aligned Hero Display Headline */}
         <div
           ref={headlineScrollRef}
-          className="relative z-10 mx-auto max-w-4xl pt-6 sm:pt-11 lg:pt-14 pb-6 sm:pb-9 text-center will-change-transform"
+          className="relative z-10 max-w-4xl pt-5 sm:pt-10 lg:pt-12 pb-6 sm:pb-9 text-left will-change-transform"
         >
-          <h1 className="font-display font-medium !text-[clamp(2.15rem,5.4vw,4.35rem)] !leading-[1.14] !tracking-[-0.038em] text-[#111111]">
+          <h1 className="font-display font-medium !text-[clamp(2.15rem,5.2vw,4.25rem)] !leading-[1.14] !tracking-[-0.038em] text-[#111111]">
             <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
               <span data-hero-reveal className="block will-change-transform">
                 Growth, web &amp; AI
