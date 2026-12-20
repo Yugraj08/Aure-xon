@@ -196,7 +196,6 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineScrollRef = useRef<HTMLDivElement>(null);
   const dashboardScrollRef = useRef<HTMLDivElement>(null);
-  const dashboardEntranceRef = useRef<HTMLDivElement>(null);
   const dashboardParallaxRef = useRef<HTMLDivElement>(null);
   const floatLeftParallaxRef = useRef<HTMLDivElement>(null);
   const floatRightParallaxRef = useRef<HTMLDivElement>(null);
@@ -241,49 +240,20 @@ export function HeroSection() {
       );
     }
 
-    const reveals = scope.querySelectorAll('[data-hero-reveal]');
-    if (reveals.length > 0) {
-      tl.from(
-        reveals,
-        {
-          yPercent: 108,
-          duration: 0.9,
-          stagger: 0.08,
-          clearProps: 'transform',
-        },
-        0.12
-      );
-    }
-
-    if (dashboardEntranceRef.current) {
-      tl.from(
-        dashboardEntranceRef.current,
-        {
-          y: 44,
-          scale: 0.985,
-          opacity: 0,
-          duration: 0.98,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        },
-        0.34
-      );
-    }
-
     const floatEntrances = scope.querySelectorAll('[data-float-entrance]');
-    if (floatEntrances.length > 0) {
+    if (floatEntrances.length > 0 && window.innerWidth >= 1280) {
       tl.from(
         floatEntrances,
         {
           x: (index: number) => (index === 0 ? -22 : 22),
           scale: 0.94,
           opacity: 0,
-          duration: 0.68,
-          stagger: 0.1,
-          ease: 'back.out(1.4)',
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power3.out',
           clearProps: 'transform,opacity',
         },
-        0.64
+        0.15
       );
     }
 
@@ -423,21 +393,9 @@ export function HeroSection() {
           className="relative z-10 max-w-4xl pt-5 sm:pt-10 lg:pt-12 pb-6 sm:pb-9 text-left will-change-transform"
         >
           <h1 className="font-display font-medium !text-[clamp(2.15rem,5.2vw,4.25rem)] !leading-[1.14] !tracking-[-0.038em] text-[#111111]">
-            <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
-              <span data-hero-reveal className="block will-change-transform">
-                Growth, web &amp; AI
-              </span>
-            </span>
-            <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
-              <span data-hero-reveal className="block text-[#CF7743] will-change-transform">
-                systems built to scale,
-              </span>
-            </span>
-            <span className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
-              <span data-hero-reveal className="block will-change-transform">
-                not just reports
-              </span>
-            </span>
+            <span className="block">Growth, web &amp; AI</span>
+            <span className="block text-[#A64814]">systems built to scale,</span>
+            <span className="block">not just reports</span>
           </h1>
         </div>
 
@@ -446,7 +404,7 @@ export function HeroSection() {
           ref={dashboardScrollRef}
           className="relative z-10 mx-auto max-w-[820px] pt-1 pb-8 sm:pb-10 will-change-transform"
         >
-          <div ref={dashboardEntranceRef} className="relative will-change-transform">
+          <div className="relative">
             {/* Floating WhatsApp Lead Qualified Card (Left margin on xl+ — clean gap) */}
             <div
               data-float-entrance
@@ -464,7 +422,7 @@ export function HeroSection() {
                     <div className="text-[12.5px] font-semibold text-[#111111]">
                       {metrics.floatingLeftTitle}
                     </div>
-                    <div className="text-[11px] text-[#666960] mt-0.5">{metrics.floatingLeftSub}</div>
+                    <div className="text-[11px] text-[#5B5E55] mt-0.5">{metrics.floatingLeftSub}</div>
                   </div>
                 </div>
               </div>
@@ -543,7 +501,7 @@ export function HeroSection() {
                 })}
               </div>
 
-              <div className="hidden lg:flex items-center gap-2 rounded-full border border-[#111111]/[0.09] bg-white px-3 py-1.5 text-[11px] text-[#83867C] w-36 shrink-0">
+              <div className="hidden lg:flex items-center gap-2 rounded-full border border-[#111111]/[0.09] bg-white px-3 py-1.5 text-[11px] text-[#5B5E55] w-36 shrink-0">
                 <Search className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>Search...</span>
               </div>
@@ -554,7 +512,7 @@ export function HeroSection() {
               {/* Left Stacked Metric Cards */}
               <div className="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-3.5">
                 <div className="rounded-xl bg-white border border-[#111111]/[0.07] p-4 space-y-1.5">
-                  <div className="text-[11px] font-medium text-[#6D7066]">
+                  <div className="text-[11px] font-medium text-[#5B5E55]">
                     {metrics.primaryLabel}
                   </div>
                   <motion.div
@@ -570,12 +528,12 @@ export function HeroSection() {
                     <span className="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[10.5px] font-semibold">
                       {metrics.primaryDelta}
                     </span>
-                    <span className="text-[11px] text-[#7D8077]">vs last month</span>
+                    <span className="text-[11px] text-[#5B5E55]">vs last month</span>
                   </div>
                 </div>
 
                 <div className="rounded-xl bg-white border border-[#111111]/[0.07] p-4 space-y-1.5">
-                  <div className="text-[11px] font-medium text-[#6D7066]">
+                  <div className="text-[11px] font-medium text-[#5B5E55]">
                     {metrics.secondaryLabel}
                   </div>
                   <motion.div
@@ -591,7 +549,7 @@ export function HeroSection() {
                     <span className="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[10.5px] font-semibold">
                       {metrics.secondaryDelta}
                     </span>
-                    <span className="text-[11px] text-[#7D8077]">vs last month</span>
+                    <span className="text-[11px] text-[#5B5E55]">vs last month</span>
                   </div>
                 </div>
               </div>
@@ -600,7 +558,7 @@ export function HeroSection() {
               <div className="md:col-span-8 rounded-xl bg-white border border-[#111111]/[0.07] p-4 sm:p-5 flex flex-col justify-between gap-4">
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="text-[11px] font-medium text-[#6D7066]">
+                    <div className="text-[11px] font-medium text-[#5B5E55]">
                       {metrics.chartLabel}
                     </div>
                     <motion.div
@@ -612,8 +570,8 @@ export function HeroSection() {
                     >
                       {metrics.chartValue}
                     </motion.div>
-                    <div className="inline-flex items-center gap-1.5 text-[11px] text-[#6D7066] pt-0.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                    <div className="inline-flex items-center gap-1.5 text-[11px] text-[#5B5E55] pt-0.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
                       <span>{metrics.chartStatus}</span>
                     </div>
                   </div>
@@ -629,8 +587,8 @@ export function HeroSection() {
                   >
                     <defs>
                       <linearGradient id="aurexonHeroArea" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#CF7743" stopOpacity="0.34" />
-                        <stop offset="100%" stopColor="#CF7743" stopOpacity="0.02" />
+                        <stop offset="0%" stopColor="#A64814" stopOpacity="0.32" />
+                        <stop offset="100%" stopColor="#A64814" stopOpacity="0.02" />
                       </linearGradient>
                     </defs>
 
@@ -663,7 +621,7 @@ export function HeroSection() {
                       transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                       d={metrics.linePath}
                       fill="none"
-                      stroke="#CF7743"
+                      stroke="#A64814"
                       strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -675,7 +633,7 @@ export function HeroSection() {
                         cx={pt.x}
                         cy={pt.y}
                         r={i === metrics.points.length - 1 ? 4.5 : 3.2}
-                        fill="#CF7743"
+                        fill="#A64814"
                         stroke="#FFFFFF"
                         strokeWidth="1.5"
                         initial={{ scale: 0, opacity: 0 }}
@@ -690,7 +648,7 @@ export function HeroSection() {
                         x={10 + i * 96}
                         y="160"
                         textAnchor={i === 0 ? 'start' : i === MONTHS.length - 1 ? 'end' : 'middle'}
-                        fill="#7D8077"
+                        fill="#5B5E55"
                         fontSize="10.5"
                         fontFamily="var(--font-sans), sans-serif"
                       >
@@ -705,7 +663,7 @@ export function HeroSection() {
             {/* Inline badges below xl so floating cards never clip or overlap */}
             <div className="xl:hidden px-4 pb-4 bg-[#FAFBF8] flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 rounded-lg bg-white border border-[#111111]/[0.08] px-3 py-1.5 text-[11px] font-semibold text-[#111111]">
-                <MessageCircle className="h-3.5 w-3.5 text-[#CF7743]" aria-hidden="true" />
+                <MessageCircle className="h-3.5 w-3.5 text-[#A64814]" aria-hidden="true" />
                 <span>{metrics.floatingLeftTitle}</span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#111111]/[0.08] px-3 py-1.5 text-[11px] font-semibold text-[#111111]">

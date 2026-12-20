@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -18,11 +19,15 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
-import { MobileDrawerMenu } from '@/components/layout/MobileDrawerMenu';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { Button } from '@/components/ui/Button';
 import { PRIMARY_NAV_LINKS, type NavLinkItem } from '@/data/navigation';
 import { SERVICES, type ServiceSlug } from '@/data/services';
+
+const MobileDrawerMenu = dynamic(
+  () => import('@/components/layout/MobileDrawerMenu').then((mod) => mod.MobileDrawerMenu),
+  { ssr: false }
+);
 
 const SERVICE_ICON_MAP: Record<ServiceSlug, LucideIcon> = {
   'performance-marketing': TrendingUp,
@@ -45,6 +50,7 @@ export function Header() {
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const [previewServiceSlug, setPreviewServiceSlug] = useState<ServiceSlug>('performance-marketing');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const servicesMenuRef = useRef<HTMLDivElement>(null);
 
@@ -347,7 +353,7 @@ export function Header() {
                         <Link
                           href={`/contact?service=${activeService.slug}`}
                           onClick={() => setServicesOpen(false)}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#DB5801] hover:bg-[#C24D00] text-white px-3.5 py-1.5 text-[11px] font-semibold transition-colors shadow-[0_4px_14px_rgba(219,88,1,0.28)]"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#B84700] hover:bg-[#9E3B00] text-white px-3.5 py-1.5 text-[11px] font-semibold transition-colors shadow-[0_4px_14px_rgba(184,71,0,0.28)]"
                         >
                           <span>Scope build</span>
                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -401,7 +407,10 @@ export function Header() {
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() => {
+              setHasOpenedDrawer(true);
+              setMobileOpen((prev) => !prev);
+            }}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -417,11 +426,13 @@ export function Header() {
       </div>
     </header>
 
-    <MobileDrawerMenu
-      open={mobileOpen}
-      onClose={() => setMobileOpen(false)}
-      pathname={pathname}
-    />
+    {hasOpenedDrawer ? (
+      <MobileDrawerMenu
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        pathname={pathname}
+      />
+    ) : null}
   </>
   );
 }

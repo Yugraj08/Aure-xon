@@ -30,7 +30,7 @@ export function BrandMark({
     const dims = MARK_DIMENSIONS[size];
     return (
       <Image
-        src="/images/aurexon-mark.png"
+        src="/images/aurexon-mark.webp"
         alt="Aurexon emblem"
         width={dims.width}
         height={dims.height}
@@ -47,7 +47,7 @@ export function BrandMark({
   return (
     <span className={`inline-flex items-center gap-1.5 select-none ${className}`}>
       <Image
-        src="/images/aurexon-mark.png"
+        src="/images/aurexon-mark.webp"
         alt=""
         aria-hidden="true"
         width={dims.markW}
@@ -58,7 +58,7 @@ export function BrandMark({
         className="shrink-0 object-contain"
       />
       <Image
-        src="/images/aurexon-wordmark.png"
+        src="/images/aurexon-wordmark.webp"
         alt="AUREXON — Build, Innovate, Grow"
         width={dims.wordW}
         height={dims.wordH}

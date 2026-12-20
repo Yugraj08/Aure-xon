@@ -40,17 +40,17 @@ const LIGHT_THEME: CardTheme = {
   surface: 'bg-[#F4F4EE]',
   border: 'border-[#111111]/[0.12]',
   titleColor: 'text-[#111111]',
-  bodyColor: 'text-[#111111]/75',
-  accentColor: 'text-[#CC6B32]',
+  bodyColor: 'text-[#111111]/80',
+  accentColor: 'text-[#A64814]',
   pinColor: 'bg-[#111111]',
-  linkColor: 'text-[#111111] hover:text-[#CC6B32]',
+  linkColor: 'text-[#111111] hover:text-[#A64814]',
 };
 
 const ORANGE_THEME: CardTheme = {
-  surface: 'bg-[#CC6B32]',
+  surface: 'bg-[#B24706]',
   border: 'border-[#111111]/[0.12]',
   titleColor: 'text-white',
-  bodyColor: 'text-white/95',
+  bodyColor: 'text-white',
   accentColor: 'text-[#111111]',
   pinColor: 'bg-[#111111]',
   linkColor: 'text-white hover:text-[#111111]',
@@ -60,10 +60,10 @@ const SAGE_THEME: CardTheme = {
   surface: 'bg-[#D6D8CD]',
   border: 'border-[#111111]/[0.12]',
   titleColor: 'text-[#111111]',
-  bodyColor: 'text-[#111111]/80',
-  accentColor: 'text-[#CC6B32]',
+  bodyColor: 'text-[#111111]/85',
+  accentColor: 'text-[#9E3B00]',
   pinColor: 'bg-[#111111]',
-  linkColor: 'text-[#111111] hover:text-[#CC6B32]',
+  linkColor: 'text-[#111111] hover:text-[#9E3B00]',
 };
 
 const CARD_PLACEMENTS: Record<ServiceSlug, CardPlacement> = {
@@ -516,22 +516,17 @@ export function CapabilityLedger() {
           <div className="overflow-hidden">
             <h2
               data-cap-heading
-              style={{
-                fontFamily: 'var(--font-hero-heavy), var(--font-display), sans-serif',
-                fontWeight: 900,
-                fontVariationSettings: "'wght' 900, 'wdth' 110",
-              }}
-              className="text-[clamp(2.9rem,8.5vw,6.75rem)] font-black uppercase leading-[0.86] tracking-[-0.055em] text-[#111111] will-change-transform"
+              className="font-display text-[clamp(2.9rem,8.5vw,6.75rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.045em] text-[#111111] will-change-transform"
             >
-              WHAT WE <span className="text-[#CC6B32]">DO.</span>
+              WHAT WE <span className="text-[#A64814]">DO.</span>
             </h2>
           </div>
 
-          <p className="max-w-xl text-[14px] sm:text-[15px] text-[#111111]/75">
+          <p className="max-w-xl text-[14px] sm:text-[15px] text-[#111111]/80">
             Seven specialized engineering, automation, and growth disciplines—click any board to
             bring it forward or explore its full roadmap.
           </p>
-          <div className="sm:hidden inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#CC6B32]">
+          <div className="sm:hidden inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#A64814]">
             <span>Swipe boards left / right →</span>
           </div>
         </div>

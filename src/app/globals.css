@@ -6,14 +6,14 @@
   --bg-canvas: #F3F3EC;
   --bg-fold: #EAEAE0;
   --bg-elevated: #FBF4EC;
-  --gold-primary: #DB5801;
-  --gold-bronze: #B84700;
-  --starlight: #9E3B00;
+  --gold-primary: #B84700;
+  --gold-bronze: #9E3B00;
+  --starlight: #8A3300;
   --text-primary: #111111;
   --text-secondary: #454840;
-  --text-muted: #6E7167;
+  --text-muted: #5B5E55;
   --hairline: rgba(17, 17, 17, 0.10);
-  --hairline-active: rgba(219, 88, 1, 0.48);
+  --hairline-active: rgba(184, 71, 0, 0.48);
 }
 
 html {
@@ -115,17 +115,17 @@ button,
   white-space: nowrap;
   padding: 0.875rem 1.75rem;
   border-radius: 6px;
-  background: linear-gradient(135deg, #DB5801 0%, #EA6A15 100%);
+  background: linear-gradient(135deg, #A64814 0%, #C24B00 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(219, 88, 1, 0.25);
-  box-shadow: 0 4px 14px rgba(219, 88, 1, 0.22);
+  border: 1px solid rgba(166, 72, 20, 0.30);
+  box-shadow: 0 4px 14px rgba(166, 72, 20, 0.22);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease;
 }
 
 .btn-primary:hover {
   transform: translate3d(0, -1px, 0);
-  background: linear-gradient(135deg, #C24D00 0%, #DB5801 100%);
-  box-shadow: 0 6px 20px rgba(219, 88, 1, 0.30);
+  background: linear-gradient(135deg, #8A3300 0%, #B84700 100%);
+  box-shadow: 0 6px 20px rgba(166, 72, 20, 0.30);
 }
 
 .btn-secondary {
