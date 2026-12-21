@@ -111,7 +111,7 @@ export function FaqAccordion({
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1 py-1 text-[12.5px] font-semibold text-[#DB5801] hover:text-[#9E3B00] touch-manipulation active:scale-95 transition-all"
+                className="inline-flex items-center gap-1 py-1 text-[12.5px] font-semibold text-[#A64814] hover:text-[#8A3300] touch-manipulation active:scale-95 transition-all"
               >
                 <span>Ask our team</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -144,8 +144,8 @@ export function FaqAccordion({
                     <span
                       className={`font-display text-[16px] sm:text-[17px] font-semibold leading-snug transition-colors ${
                         isOpen
-                          ? 'text-[#DB5801]'
-                          : 'text-[#111111] group-hover:text-[#DB5801]'
+                          ? 'text-[#A64814]'
+                          : 'text-[#111111] group-hover:text-[#A64814]'
                       }`}
                     >
                       {item.question}
@@ -155,8 +155,8 @@ export function FaqAccordion({
                       transition={{ type: 'spring', stiffness: 440, damping: 30 }}
                       className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors ${
                         isOpen
-                          ? 'bg-[#DB5801] text-white border-[#DB5801]'
-                          : 'bg-[#F3F3EC] text-[#111111] border-[#111111]/[0.08] group-hover:border-[#DB5801]/35 group-hover:text-[#DB5801]'
+                          ? 'bg-[#B84700] text-white border-[#B84700]'
+                          : 'bg-[#F3F3EC] text-[#111111] border-[#111111]/[0.08] group-hover:border-[#B84700]/35 group-hover:text-[#A64814]'
                       }`}
                       aria-hidden="true"
                     >

@@ -25,7 +25,7 @@ export function ContactRedirectBand({
     >
       <div className="rounded-[20px] sm:rounded-[24px] bg-[#FBF4EC]/95 border border-[#DB5801]/20 p-5 sm:p-8 lg:px-10 shadow-[0_14px_36px_rgba(219,88,1,0.06)] flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
         <div className="space-y-2 max-w-2xl">
-          <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#DB5801]">
+          <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#A64814]">
             {eyebrow}
           </div>
           <h2 className="!text-[22px] sm:!text-[28px] !leading-snug text-[#111111]">

@@ -28,31 +28,6 @@ export function ServiceInteractiveShowcase({
     const scope = rootRef.current;
     if (!scope) return;
 
-    const heroItems = scope.querySelectorAll('[data-svc-hero]');
-    if (heroItems.length > 0) {
-      gsap.from(heroItems, {
-        y: 22,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-    }
-
-    const heroMedia = scope.querySelector('[data-svc-media]');
-    if (heroMedia) {
-      gsap.from(heroMedia, {
-        clipPath: 'inset(12% 0% 12% 0% round 20px)',
-        scale: 1.07,
-        opacity: 0,
-        duration: 0.95,
-        delay: 0.16,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,clipPath',
-      });
-    }
-
     const outcomes = scope.querySelectorAll('[data-svc-outcome]');
     if (outcomes.length > 0) {
       gsap.from(outcomes, {
@@ -239,7 +214,7 @@ export function ServiceInteractiveShowcase({
                     <div className="text-[9.5px] font-mono uppercase tracking-[0.12em] text-taupe">
                       {service.outcomes[0].label}
                     </div>
-                    <div className="font-display text-[15px] font-bold text-[#DB5801] tabular-nums">
+                    <div className="font-display text-[15px] font-bold text-[#A64814] tabular-nums">
                       {service.outcomes[0].value}
                     </div>
                   </div>
@@ -308,11 +283,11 @@ export function ServiceInteractiveShowcase({
               />
 
               <div className="relative z-10 flex items-start justify-between gap-3">
-                <h3 className="font-display text-[19px] font-bold text-[#111111] group-hover:text-[#DB5801] transition-colors leading-snug">
+                <h3 className="font-display text-[19px] font-bold text-[#111111] group-hover:text-[#A64814] transition-colors leading-snug">
                   {item.title}
                 </h3>
                 <CheckCircle2
-                  className="h-4 w-4 mt-1 shrink-0 text-[#DB5801]"
+                  className="h-4 w-4 mt-1 shrink-0 text-[#A64814]"
                   aria-hidden="true"
                 />
               </div>
