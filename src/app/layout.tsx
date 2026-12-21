@@ -43,13 +43,13 @@ export const metadata: Metadata = {
   publisher: SITE_CONFIG.brandName,
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
-      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
-      { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/aurexon-icon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/aurexon-icon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/aurexon-icon-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon.ico?v=2', sizes: 'any' },
     ],
-    shortcut: '/favicon.ico',
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: '/aurexon-icon-48x48.png',
+    apple: [{ url: '/aurexon-apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
     type: 'website',
@@ -97,8 +97,11 @@ const ORGANIZATION_SCHEMA: Record<string, unknown> = {
   '@id': `${SITE_CONFIG.siteUrl}/#organization`,
   name: SITE_CONFIG.brandName,
   url: `${SITE_CONFIG.siteUrl}/`,
-  logo: `${SITE_CONFIG.siteUrl}/icon.png`,
-  image: [`${SITE_CONFIG.siteUrl}/images/og-image.png`, `${SITE_CONFIG.siteUrl}/icon.png`],
+  logo: `${SITE_CONFIG.siteUrl}/aurexon-icon-192x192.png`,
+  image: [
+    `${SITE_CONFIG.siteUrl}/images/og-image.png`,
+    `${SITE_CONFIG.siteUrl}/aurexon-icon-512x512.png`,
+  ],
   email: SITE_CONFIG.email,
   telephone: SITE_CONFIG.whatsappDisplay,
   slogan: SITE_CONFIG.tagline,

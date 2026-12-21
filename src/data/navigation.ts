@@ -33,8 +33,8 @@ export const SITE_CONFIG: SiteConfig = {
   tagline: 'BUILD · INNOVATE · GROW',
   siteUrl: 'https://www.aurexon.tech',
   email: 'info@aurexon.tech',
-  whatsappDisplay: '+91 8271735190',
-  whatsappHref: 'https://wa.me/918271735190',
+  whatsappDisplay: '+91 9265328571',
+  whatsappHref: 'https://wa.me/919265328571',
   headquarters: '401, Shreeji, 4th Floor, Vasna Road, Vadodara - 391410',
   announcement: {
     text: 'Custom Software, Web Applications, ERP & AI Automation Engineered in Vadodara',

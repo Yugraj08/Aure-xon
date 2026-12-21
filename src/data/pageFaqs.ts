@@ -186,7 +186,7 @@ export const ABOUT_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'How do we start a software or automation conversation with Aurexon?',
     answer:
-      'Submit your project scope on our Contact Us page, email info@aurexon.tech, or message +91 8271735190 on WhatsApp to schedule a scoping conversation.',
+      'Submit your project scope on our Contact Us page, email info@aurexon.tech, or message +91 9265328571 on WhatsApp to schedule a scoping conversation.',
   },
 ];
 
@@ -242,7 +242,7 @@ export const CONTACT_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'How can I reach the Aurexon Vadodara engineering team directly?',
     answer:
-      'You can email info@aurexon.tech or message our WhatsApp desk at +91 8271735190 to share project notes, RFPs, or questions.',
+      'You can email info@aurexon.tech or message our WhatsApp desk at +91 9265328571 to share project notes, RFPs, or questions.',
   },
   {
     question: 'Is there any charge or obligation for an initial technical scoping call?',
