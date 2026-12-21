@@ -32,58 +32,58 @@ export interface HiringStep {
 export const ABOUT_METRICS: readonly CompanyMetric[] = [
   {
     index: '01',
-    label: 'Core Capabilities',
-    value: '7 Pillars',
-    detail: 'Acquisition, web engineering, WhatsApp API, ERP & live KPI dashboards under one roof.',
+    label: 'Primary Focus',
+    value: 'Software',
+    detail: 'Custom web applications, backend APIs, ERP & CRM modules, AI workflows, and BI portals.',
   },
   {
     index: '02',
-    label: 'Audit Turnaround',
-    value: '72 Hours',
-    detail: 'Every engagement starts with a scoped technical & funnel architecture blueprint.',
+    label: 'Supporting Growth',
+    value: 'Connected',
+    detail: 'Performance marketing, social channels, and brand positioning aligned to shipped systems.',
   },
   {
     index: '03',
-    label: 'Delivery Footprint',
-    value: '4 Regions',
-    detail: 'Headquartered in Vadodara, serving growth-focused teams in IN, AE, UK & US.',
+    label: 'Studio Location',
+    value: 'Vadodara',
+    detail: 'Headquartered in Vadodara, Gujarat, working with businesses across IN, AE, UK & US.',
   },
   {
     index: '04',
-    label: 'Vendor Silos',
-    value: 'Zero',
-    detail: 'Ad spend, landing speed, CRM/WhatsApp handoff, and ERP reporting share one source of truth.',
+    label: 'Client Ownership',
+    value: 'Full Control',
+    detail: 'Clients retain complete ownership of code repositories, schemas, domains, and data.',
   },
 ];
 
 export const COMPANY_PRINCIPLES: readonly CompanyPrinciple[] = [
   {
     index: '01',
-    title: 'Systems Over Disconnected Campaigns',
-    summary: 'Traffic without operational capture leaks revenue.',
+    title: 'Architecture Before Patchwork',
+    summary: 'Connected data eliminates manual reconciliation.',
     detail:
-      'Most businesses hire separate agencies for ads, websites, and software—creating broken attribution and slow lead follow-up. We engineer the entire chain from first ad impression to ERP invoice.',
+      'Buying disconnected tools leaves teams copying records across forms, chats, and spreadsheets. We design business software and API integrations around one clear data model.',
   },
   {
     index: '02',
-    title: 'Performance as a Hard Requirement',
-    summary: 'Sub-2-second page loads protect ad ROAS and SEO.',
+    title: 'Engineering Reliability First',
+    summary: 'Structured data models, auth, and predictable error handling.',
     detail:
-      'Every extra second of mobile load time raises cost-per-click and drops conversion rate. We build lean, static-first and edge-rendered web architectures verified against strict Core Web Vitals.',
+      'Operational software has to remain maintainable under daily team load. We engineer strongly typed interfaces, documented REST APIs, safe retries, and permission controls before launch.',
   },
   {
     index: '03',
-    title: 'Automation That Preserves Human Context',
-    summary: 'Official WhatsApp Business API & ERP sync in under 3 seconds.',
+    title: 'Scoped Automation With Oversight',
+    summary: 'WhatsApp API and AI workflows teams can inspect and audit.',
     detail:
-      'Bots should qualify leads, book appointments, recover abandoned carts, and push structured records into your ERP—without trapping buyers in rigid, frustrating menus.',
+      'Workflow automation and AI document parsing should simplify repetitive triage while preserving privacy boundaries, structured outputs, and clear human review checkpoints.',
   },
   {
     index: '04',
-    title: 'Transparent Executive Telemetry',
-    summary: 'Live KPIs replace end-of-month spreadsheet decks.',
+    title: 'Practical Operational Visibility',
+    summary: 'Purpose-built dashboards replace scattered spreadsheet exports.',
     detail:
-      'Founders should never wait 30 days to learn whether ad spend produced net margin. Our custom dashboards unite ad platforms, WhatsApp pipelines, and ERP ledgers in real time.',
+      'Founders and operations leads need timely metrics across ERP records, customer workflows, and supporting campaigns in one role-secured dashboard.',
   },
 ];
 

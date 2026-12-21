@@ -23,7 +23,7 @@ export interface BlogPost {
   category: string;
   excerpt: string;
   keywords: readonly string[];
-  relatedServiceSlugs: readonly [ServiceSlug, ServiceSlug];
+  relatedServiceSlugs: readonly ServiceSlug[];
   sections: readonly BlogSection[];
 }
 
@@ -62,16 +62,16 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       {
         heading: 'What the Official WhatsApp Business API Unlocks',
         paragraphs: [
-          'The official WhatsApp Business API runs on cloud infrastructure rather than a phone app. Every incoming message from an ad, QR code, or landing page triggers deterministic automation in under three seconds while allowing multiple sales and support reps to collaborate from one unified inbox.',
+          'The official WhatsApp Business API runs on cloud infrastructure rather than a single handset. Incoming enquiries from your site, QR codes, or campaigns trigger structured webhook flows while allowing multiple sales and support reps to collaborate from one shared inbox.',
         ],
         inlineLink: {
-          label: 'Explore WhatsApp Bot for Business Engineering',
+          label: 'Explore WhatsApp Business API Integration & Automation',
           href: '/services/whatsapp-bot-for-business',
         },
         bullets: [
-          'Interactive reply buttons and catalog carousels for frictionless product selection.',
-          '24/7 automated appointment booking and abandoned cart checkout links.',
-          'Approved Meta utility templates for order dispatch, invoices, and payment nudges.',
+          'Interactive reply buttons and list menus for structured lead qualification.',
+          'Scheduled appointment confirmations and checkout follow-up reminders.',
+          'Approved Meta utility templates for order updates, invoices, and status notifications.',
         ],
       },
       {
@@ -108,7 +108,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       {
         heading: 'The Hidden Ad Tax Inside Slow Websites',
         paragraphs: [
-          'Most ad accounts blame creative fatigue or audience targeting when cost per acquisition rises. Yet in over half the audits we run, 25% to 40% of paid mobile clicks bounce before the hero section finishes rendering because bloated scripts and unoptimized images stall Largest Contentful Paint (LCP) past four seconds.',
+          'Many teams attribute rising cost per acquisition solely to audience fatigue. Yet slow mobile rendering caused by heavy scripts and unoptimized media frequently drops Largest Contentful Paint (LCP) into multi-second delays before visitors ever interact with the page.',
           'On Meta Ads, bounced clicks starve your pixel of conversion events. On Google Search, slow landing page experience lowers Quality Score—forcing you to bid higher per click for the exact same ad position.',
         ],
       },
@@ -142,52 +142,72 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   {
     slug: 'signs-business-needs-custom-erp',
     index: '03',
-    title: '5 Signs Your Business Has Outgrown Spreadsheets and Needs Custom ERP Management',
-    seoTitle: '5 Signs Your Business Needs Custom ERP Systems | Aurexon',
+    title: '5 Signs Your Business Has Outgrown Spreadsheets and Needs Custom ERP Software',
+    seoTitle: '5 Signs Your Business Needs Custom ERP Software | Aurexon',
     seoDescription:
-      'Outgrowing disconnected Excel sheets? Discover the five operational signals that justify custom ERP management and real-time KPI dashboards.',
+      'Outgrowing disconnected spreadsheets? Review the five operational signs for moving to custom ERP and CRM software connected via REST APIs and dashboards.',
     publishedAt: '2026-11-09',
     readTime: '7 min read',
-    category: 'Operations',
+    category: 'ERP & Software',
     excerpt:
-      'Excel scales brilliantly until multiple departments maintain conflicting versions of stock, quotations, and invoices. Spot the five inflection points before errors compound.',
+      'Spreadsheets work early on until departments maintain conflicting stock, CRM, and billing files. Review the five signs it is time for custom ERP software, APIs, and dashboards.',
     keywords: [
-      'custom ERP development for SMEs',
-      'ERP implementation and management services',
-      'real-time business intelligence dashboard',
+      'custom ERP development in Vadodara',
+      'custom ERP software for business operations',
+      'CRM workflow and API integration',
+      'custom business reporting dashboards',
     ],
-    relatedServiceSlugs: ['erp-management', 'custom-dashboards'],
+    relatedServiceSlugs: [
+      'erp-management',
+      'website-development',
+      'whatsapp-bot-for-business',
+      'custom-dashboards',
+    ],
     sections: [
       {
-        heading: 'Five Signals Your Spreadsheet Stack Is Slowing Growth',
+        heading: 'Five Operational Signs Spreadsheets Are Slowing Your Business',
         paragraphs: [
-          'Spreadsheets feel free until the hidden cost of manual copy-paste errors, delayed invoicing, and unbilled inventory exceeds the investment of a centralized ERP system. Watch for these five operational bottlenecks:',
+          'Spreadsheets feel flexible until manual copy-paste errors, conflicting file versions, and unbilled inventory create daily friction across teams. Five recurring signs point directly toward custom ERP and CRM software:',
         ],
+        inlineLink: {
+          label: 'Explore Custom ERP & CRM Software Development',
+          href: '/services/erp-management',
+        },
         bullets: [
-          '1. Multiple team members maintain separate "Final_v4" stock or pricing files.',
-          '2. Website enquiries and WhatsApp orders must be re-typed manually into billing software.',
-          '3. Sales closes deals without knowing real-time multi-warehouse stock availability.',
-          '4. GST/tax invoicing, vendor payables, and HR attendance live in unconnected silos.',
-          '5. Founders wait until Monday afternoon to learn last week’s actual net cashflow.',
+          '1. Multiple departments edit separate "Final" stock, pricing, or quotation sheets.',
+          '2. Website enquiries, customer approvals, and orders must be re-typed manually into billing tools.',
+          '3. Sales reps quote delivery dates without seeing current multi-warehouse inventory levels.',
+          '4. GST/tax invoicing, vendor payables, approvals, and HR records sit in isolated systems.',
+          '5. Leadership waits days for manually compiled reports to see receivables and margins.',
         ],
       },
       {
-        heading: 'Rolling Out Custom ERP Without Disrupting Daily Operations',
+        heading: 'Connecting Websites, Portals, and Backend REST APIs to Your Core Data Model',
         paragraphs: [
-          'Successful SME ERP rollouts start by sanitizing legacy SKU, vendor, and ledger sheets in staging before turning on role-based approvals and automated web/WhatsApp order sync.',
+          'A custom ERP reaches full value when your customer portal, website forms, and internal web applications read and write against the same normalized data model via documented REST APIs with role-based permissions and safe retries.',
         ],
         inlineLink: {
-          label: 'Explore Custom ERP Management & Integration',
-          href: '/services/erp-management',
+          label: 'See Custom Web Application & Backend API Engineering',
+          href: '/services/website-development',
         },
       },
       {
-        heading: 'Surfacing Live ERP Truth on Executive KPI Dashboards',
+        heading: 'Adding WhatsApp API Notifications and Scoped Workflow Automation',
         paragraphs: [
-          'Once inventory, billing, and sales pipelines live inside a structured ERP database, custom role-secured dashboards replace manual weekly spreadsheet reporting with live margin, stock-turn, and ROAS visibility.',
+          'Structured approval triggers can notify customers or warehouse supervisors on the official WhatsApp Business API and route uploaded invoices or purchase enquiries through scoped AI document extraction with human review before committing ERP entries.',
         ],
         inlineLink: {
-          label: 'Inspect Custom Executive KPI Dashboards',
+          label: 'Explore WhatsApp Business API & Scoped AI Workflows',
+          href: '/services/whatsapp-bot-for-business',
+        },
+      },
+      {
+        heading: 'Replacing Weekly Export Files With Role-Secured Business Dashboards',
+        paragraphs: [
+          'Once ERP records, CRM stages, and web activity sit in one backend architecture, custom dashboards replace manual spreadsheet consolidation with live inventory, pipeline, and financial reporting views scoped by department role.',
+        ],
+        inlineLink: {
+          label: 'Inspect Custom Business Dashboards & Reporting Software',
           href: '/services/custom-dashboards',
         },
       },

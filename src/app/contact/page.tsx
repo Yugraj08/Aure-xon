@@ -5,17 +5,17 @@ import { buildPageMetadata } from '@/lib/pageMetadata';
 
 export const metadata = buildPageMetadata({
   path: '/contact/',
-  title: 'Contact Us & System Audit | Aurexon Technologies',
+  title: 'Contact Aurexon | Discuss Your Software Project',
   description:
-    'Contact Aurexon Technologies for a scoped quote and 72-hour technical audit across performance ads, custom websites, WhatsApp bots, ERP, or KPI dashboards.',
+    'Contact Aurexon Technologies in Vadodara to discuss your software, ERP, API integration, website or AI automation project.',
   ogDescription:
-    'Scope your performance marketing, custom website, WhatsApp API automation, ERP management, or KPI dashboard deployment with Aurexon.',
-  imageAlt: 'Contact Aurexon Technologies',
+    'Contact Aurexon Technologies in Vadodara to discuss your software, ERP, CRM, backend API integration, website, dashboard, or AI automation project.',
+  imageAlt: 'Contact Aurexon Technologies — Discuss Your Software Project',
   keywords: [
     'contact Aurexon',
-    'digital marketing audit quote',
-    'WhatsApp Business API consultation',
+    'software development company Vadodara',
     'custom ERP consultation Vadodara',
+    'API integration and AI automation consultation',
   ],
 });
 
@@ -23,7 +23,7 @@ const CONTACT_PAGE_SCHEMA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
   url: `${SITE_CONFIG.siteUrl}/contact/`,
-  name: 'Contact Us & System Audit | Aurexon Technologies',
+  name: 'Contact Aurexon | Discuss Your Software Project',
   isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
   mainEntity: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
 };

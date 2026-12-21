@@ -48,7 +48,7 @@ export function Header() {
   const pathname = usePathname();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
-  const [previewServiceSlug, setPreviewServiceSlug] = useState<ServiceSlug>('performance-marketing');
+  const [previewServiceSlug, setPreviewServiceSlug] = useState<ServiceSlug>('website-development');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -183,7 +183,7 @@ export function Header() {
                     <div className="col-span-7 p-3.5 flex flex-col justify-between bg-white">
                       <div className="px-2.5 pb-2.5 mb-1.5 border-b border-[#111111]/[0.07] flex items-center justify-between">
                         <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#DB5801]">
-                          Engineering &amp; Growth Stack
+                          Software Engineering &amp; Growth
                         </span>
                       </div>
 

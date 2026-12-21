@@ -78,115 +78,115 @@ export const CASE_STUDIES_FAQS: readonly ServiceFaqItem[] = [
 
 export const BLOG_LIST_FAQS: readonly ServiceFaqItem[] = [
   {
-    question: 'Who are Aurexon engineering and growth playbooks written for?',
+    question: 'Who are Aurexon engineering and growth articles written for?',
     answer:
-      'Every guide is written for founders, marketing leaders, and operations heads who want practical architectural clarity—covering WhatsApp Cloud API compliance, Core Web Vitals impact on ad CPA, ERP readiness, and UGC creative systems.',
+      'Our articles are written for founders, engineering managers, and operations leads looking for practical guidance on custom ERP vs spreadsheet workflows, REST API integrations, WhatsApp Business API architecture, and performance-conscious web builds.',
   },
   {
-    question: 'Can Aurexon audit our website, ad account, or spreadsheets using these frameworks?',
+    question: 'Can Aurexon review our website, spreadsheets, or integration setup based on these guides?',
     answer:
-      'Yes. Every playbook maps directly to our 72-hour technical and funnel audit, where our engineers and growth strategists benchmark your speed, tracking signal loss, and manual operational bottlenecks.',
+      'Yes. You can share your current stack on our Contact Us page so our engineering team in Vadodara can review bottlenecks across workflows, data models, and site performance.',
   },
   {
-    question: 'How often do you publish new technical and growth field notes?',
+    question: 'How does software engineering connect with digital marketing at Aurexon?',
     answer:
-      'We publish new playbooks as we ship production systems—documenting real benchmarks, platform updates across Meta, Google, and WhatsApp Business API, and ERP automation patterns.',
+      'Software and data architecture come first: when websites, CRMs, ERPs, and messaging APIs share clean data, any supporting paid or organic marketing campaign can be tracked cleanly without manual lead exports.',
   },
   {
-    question: 'Why do you connect marketing topics with web engineering and ERP operations?',
+    question: 'Why does Aurexon publish architecture comparisons alongside marketing topics?',
     answer:
-      'Because paid ads only scale profitably when landing pages load in under 2 seconds, WhatsApp replies fire in under 3 seconds, and closed revenue syncs cleanly back to ad attribution.',
+      'Modern businesses rely on fast web applications, clean ERP workflows, and reliable customer communication channels. Documenting practical patterns helps teams choose when to integrate off-the-shelf tools vs build custom software.',
   },
   {
-    question: 'Are the benchmarks shared in these articles based on real implementations?',
+    question: 'Are the examples in these articles general implementation patterns?',
     answer:
-      'Yes. Metrics such as 1.5s mobile LCP, 18%–27% WhatsApp cart recovery, and 20+ weekly hours saved come directly from production deployments.',
+      'Yes. Architectural comparisons and sample scenarios in our articles illustrate common operational trade-offs so teams can evaluate what fits their specific workflows and compliance requirements.',
   },
   {
-    question: 'Can we share these technical playbooks with our internal engineering or marketing team?',
+    question: 'Can we share these guides with our internal engineering or operations team?',
     answer:
-      'Yes. Every article is publicly accessible, cleanly structured for both human teams and AI assistants, and linked directly to its corresponding capability pillar.',
+      'Yes. Every article is publicly accessible and linked directly to related software engineering and supporting capability pages for scoping discussions.',
   },
   {
-    question: 'How do I request a deep-dive on a specific automation or growth bottleneck?',
+    question: 'How do I request guidance on a specific software or integration bottleneck?',
     answer:
-      'Reach out via info@aurexon.tech or our scoping desk with your stack details and we will either share relevant architecture notes or prepare a custom audit.',
+      'Email info@aurexon.tech or submit your project brief via the Contact Us page with details about your current systems and desired workflow.',
   },
 ];
 
 export const BLOG_ARTICLE_FAQS: readonly ServiceFaqItem[] = [
   {
-    question: 'How can we apply the architecture covered in this guide to our business?',
+    question: 'How can we apply the software architecture covered in this guide to our business?',
     answer:
-      'You can request a 72-hour technical scope via our contact desk. We review your current stack—ad pixels, website LCP, WhatsApp workflows, or ERP sheets—and deliver a prioritized implementation roadmap.',
+      'You can request a project scoping call via our Contact Us page. We review your current workflows, databases, and manual bottlenecks and outline a practical implementation plan.',
   },
   {
-    question: 'Does Aurexon handle both implementation and ongoing optimization?',
+    question: 'Does Aurexon handle both backend development and frontend implementation?',
     answer:
-      'Yes. Unlike pure advisory firms, our engineers, designers, and performance marketers build, integrate, and manage the entire pipeline from ad creative and landing pages to WhatsApp API and ERP sync.',
+      'Yes. Our team builds both responsive web interfaces and the underlying backend services, relational schemas, authentication, REST APIs, and third-party webhooks.',
   },
   {
-    question: 'How fast can a single pillar from these playbooks go live?',
+    question: 'Can Aurexon integrate new software modules with our existing ERP, CRM, or storefront?',
     answer:
-      'Focused deployments such as an official WhatsApp Business API qualification bot or a sub-2-second performance landing page typically ship in 10 to 14 days.',
+      'Yes. Rather than forcing unnecessary full-system rewrites, we design documented REST APIs and webhook connectors with validation and retry handling around your existing systems.',
   },
   {
-    question: 'What access or credentials does Aurexon need to begin an audit?',
+    question: 'What details should we prepare before starting a technical scoping discussion?',
     answer:
-      'Read-only analytics, ad account, or staging repository access is sufficient for our initial 72-hour audit—with zero disruption to live production traffic.',
+      'A brief outline of your current tools, user roles, spreadsheet workarounds, and target workflows is sufficient to begin scoping without disrupting live operations.',
   },
   {
-    question: 'Will our team retain full ownership of code, ad accounts, and API numbers?',
+    question: 'Will our organization retain full ownership of source code and infrastructure?',
     answer:
-      'Yes. All domains, Meta/Google ad accounts, official WhatsApp Business API numbers, Git repositories, and cloud infrastructure stay 100% under your company ownership.',
+      'Yes. All source repositories, database schemas, domains, cloud accounts, and official WhatsApp Business API numbers remain under your organization ownership.',
   },
   {
-    question: 'Can we integrate these workflows with our existing Shopify, WooCommerce, or CRM setup?',
+    question: 'Do you support scoped AI workflow automation with human review?',
     answer:
-      'Yes. We build clean webhook and REST connectors around your existing store, CRM, or ERP rather than forcing unnecessary platform rewrites.',
+      'Yes. Where AI steps fit a workflow—such as extracting fields from uploaded documents or routing incoming requests—we enforce strict data privacy boundaries and human approval checkpoints.',
   },
   {
-    question: 'What happens after the initial sprint launches?',
+    question: 'What happens after initial production launch?',
     answer:
-      'We verify Core Web Vitals, webhook reliability, and attribution match quality in live telemetry, then transition into weekly optimization sprints or clean team handoff.',
+      'We verify error handling, access permissions, and reporting accuracy in production, provide team handover documentation, and support iterative feature additions as needed.',
   },
 ];
 
 export const ABOUT_FAQS: readonly ServiceFaqItem[] = [
   {
-    question: 'What makes Aurexon Technologies different from traditional marketing or software agencies?',
+    question: 'What does Aurexon Technologies specialize in as a software company in Vadodara?',
     answer:
-      'Traditional agencies split paid ads, web development, WhatsApp tools, and ERP software across disconnected vendors. Aurexon engineers all seven pillars under one roof so every lead, click, and invoice connects in real time.',
+      'Aurexon Technologies focuses primarily on custom software engineering—building business websites and web applications, backend REST APIs, custom ERP and CRM modules, official WhatsApp Business API integrations, scoped AI workflows, and executive dashboards, supported by digital growth services.',
   },
   {
-    question: 'Where is Aurexon Technologies headquartered and which regions do you serve?',
+    question: 'Where is Aurexon Technologies located and who do you work with?',
     answer:
-      'Our headquarters is in Vadodara, Gujarat (401, Shreeji, 4th Floor, Vasna Road, Vadodara - 391410), and we deliver growth, web, and ERP engineering for clients across India, the UAE, the UK, and the US.',
+      'Our studio is located in Vadodara, Gujarat (401, Shreeji, 4th Floor, Vasna Road, Vadodara - 391410), working with B2B manufacturers, distributors, service businesses, and online brands across India, the UAE, the UK, and the US.',
   },
   {
-    question: 'How does Aurexon structure accountability after launch?',
+    question: 'Do we still need marketing services to work with Aurexon on software engineering?',
     answer:
-      'Every engagement is tied to live executive KPI dashboards and clear operational SLAs—covering mobile LCP speed, server-side event match quality, sub-3-second WhatsApp responses, and clean ERP data sync.',
+      'No. Many clients partner with Aurexon purely for custom software, ERP/CRM modules, backend APIs, integrations, or reporting dashboards, while digital marketing and branding are available when acquisition support is needed.',
   },
   {
-    question: 'What are the five stages of Aurexon delivery?',
+    question: 'How does Aurexon structure software delivery?',
     answer:
-      'Every project moves through five disciplined stages: Discover, Strategise, Engineer, Deploy, and Evolve—ensuring measurable commercial proof at every milestone.',
+      'Projects progress through five clear stages—Discover, Strategise, Engineer, Deploy, and Evolve—with written scope milestones, schema documentation, and clean code handover.',
   },
   {
-    question: 'Do we need to hire Aurexon for all seven services at once?',
+    question: 'Can you connect new web apps or AI workflows to our existing ERP or legacy database?',
     answer:
-      'No. You can start with a single high-impact pillar—like Performance Marketing, Website Development, or WhatsApp API—and expand when your bottlenecks shift.',
+      'Yes. We regularly design REST API bridges, webhook handlers with retry logic, and reconciliation pipelines so modern web applications or dashboards read and write cleanly with existing tools.',
   },
   {
-    question: 'Who leads the engineering and growth work on client accounts?',
+    question: 'Who owns the code, databases, and cloud accounts we build together?',
     answer:
-      'Senior full-stack engineers, performance strategists, and automation architects work directly with founders—without layers of non-technical account managers.',
+      'You do. Every client retains complete ownership of repositories, codebases, schemas, cloud hosting accounts, and third-party API credentials.',
   },
   {
-    question: 'How quickly can we get started with an initial technical audit?',
+    question: 'How do we start a software or automation conversation with Aurexon?',
     answer:
-      'Submit your scope on the Contact Us page or message +91 8271735190 on WhatsApp to receive a structured 72-hour audit and roadmap.',
+      'Submit your project scope on our Contact Us page, email info@aurexon.tech, or message +91 8271735190 on WhatsApp to schedule a scoping conversation.',
   },
 ];
 
@@ -230,38 +230,38 @@ export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
 
 export const CONTACT_FAQS: readonly ServiceFaqItem[] = [
   {
-    question: 'What happens after I submit a quote request on this page?',
+    question: 'What happens after I submit a software or project brief on this page?',
     answer:
-      'Within 72 hours, our senior engineering and growth leads audit your selected bottlenecks—ad tracking, site speed, WhatsApp follow-up, or ERP workflows—and return a scoped roadmap with timelines and deliverables.',
+      'Our engineering leads review your selected capabilities—custom software, ERP/CRM modules, API integrations, web applications, AI workflows, or dashboards—and follow up to schedule a practical scoping conversation and milestone outline.',
   },
   {
-    question: 'Can I select multiple services in one quote request?',
+    question: 'Can I select Custom Requirement if my software project spans multiple systems?',
     answer:
-      'Yes. You can check any combination of our seven capabilities—such as Performance Marketing + Website Development + WhatsApp Bot for Business—and we will scope them as one unified pipeline.',
+      'Yes. Choosing Custom Requirement lets you describe backend APIs, bespoke web portals, CRM workflows, AI document pipelines, or multi-system integrations in your own words without needing to pick a marketing service.',
   },
   {
-    question: 'How can I reach the Aurexon team directly for urgent enquiries?',
+    question: 'How can I reach the Aurexon Vadodara engineering team directly?',
     answer:
-      'You can email info@aurexon.tech or message our direct WhatsApp desk at +91 8271735190 for immediate scheduling and scoping support.',
+      'You can email info@aurexon.tech or message our WhatsApp desk at +91 8271735190 to share project notes, RFPs, or questions.',
   },
   {
-    question: 'Is there any cost or obligation for the 72-hour technical audit?',
+    question: 'Is there any charge or obligation for an initial technical scoping call?',
     answer:
-      'No. Your initial scope review, bottleneck diagnosis, and sprint estimate are completely complimentary so you can evaluate our architectural approach upfront.',
+      'No. Initial requirement discovery and architectural discussion are complimentary so both teams can verify fit, scope, and timeline clearly before committing.',
   },
   {
-    question: 'What details help you prepare the most accurate quote?',
+    question: 'What details help you scope a custom software, ERP, or API project accurately?',
     answer:
-      'Sharing your current website URL, monthly ad spend range, CRM/ERP tools in use, and primary bottleneck (ROAS, page speed, lead follow-up, or manual spreadsheets) helps us tailor exact deliverables.',
+      'Sharing your key user roles, current tools or spreadsheets, integration targets, compliance needs, and desired milestones helps our architects propose realistic deliverables.',
   },
   {
-    question: 'Do you work with international clients outside India?',
+    question: 'Do you work with international clients outside Vadodara and India?',
     answer:
-      'Yes. While headquartered in Vadodara, India, we actively serve B2B and D2C teams across the UAE, the UK, and North America.',
+      'Yes. While based in Vadodara, Gujarat, our software engineers collaborate with teams across the UAE, the UK, and North America.',
   },
   {
-    question: 'How soon after approving a scope can engineering and campaigns begin?',
+    question: 'Can we start with an architecture phase or single module before a broader build?',
     answer:
-      'Kickoff happens within 48 hours of scope approval, with first sprint deliverables shipping in week one.',
+      'Yes. Many teams start with a core workflow module, API integration, or reporting dashboard and expand incrementally once validated in daily operations.',
   },
 ];

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -101,14 +101,16 @@ function CapabilityOptionButton({
 export function QuoteForm() {
   const searchParams = useSearchParams();
   const initialServiceParam = searchParams.get('service');
+  const hasManualToggleRef = useRef(false);
 
   const [fullName, setFullName] = useState('');
   const [workEmail, setWorkEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [companyName, setCompanyName] = useState('');
-  const [selectedServices, setSelectedServices] = useState<ServiceSlug[]>(() =>
-    isValidServiceSlug(initialServiceParam) ? [initialServiceParam] : ['performance-marketing']
-  );
+  const [selectedServices, setSelectedServices] = useState<ServiceSlug[]>(() => {
+    if (initialServiceParam === 'custom') return [];
+    return isValidServiceSlug(initialServiceParam) ? [initialServiceParam] : [];
+  });
   const [customSelected, setCustomSelected] = useState(
     () => initialServiceParam === 'custom'
   );
@@ -125,6 +127,9 @@ export function QuoteForm() {
     const param = searchParams.get('service');
     if (param === 'custom') {
       setCustomSelected(true);
+      if (!hasManualToggleRef.current) {
+        setSelectedServices([]);
+      }
       return;
     }
     if (isValidServiceSlug(param)) {
@@ -133,6 +138,7 @@ export function QuoteForm() {
   }, [searchParams]);
 
   const toggleService = (slug: ServiceSlug) => {
+    hasManualToggleRef.current = true;
     setSelectedServices((prev) =>
       prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug]
     );
@@ -142,6 +148,7 @@ export function QuoteForm() {
   };
 
   const toggleCustom = () => {
+    hasManualToggleRef.current = true;
     setCustomSelected((prev) => !prev);
     if (errors.selectedServices || errors.customRequirement) {
       setErrors((prev) => ({
@@ -232,12 +239,12 @@ export function QuoteForm() {
           <h2 className="!text-[26px] sm:!text-[30px] !leading-tight text-[#111111]">
             {isFallback
               ? 'Your brief is validated—send it directly to our engineering desk.'
-              : 'Request sent! Your 72-hour technical audit begins now.'}
+              : 'Request sent! Our engineering team has received your project brief.'}
           </h2>
           <p className="text-[14.5px] leading-relaxed text-[#454840]">
             {isFallback
               ? 'Could not reach the automated email relay right now. Tap Email or WhatsApp below with your prefilled brief so zero time is lost.'
-              : `We have delivered your capability scope and brief to ${SITE_CONFIG.email}. A senior growth and systems architect will follow up within 72 hours.`}
+              : `We have delivered your capability scope and brief to ${SITE_CONFIG.email}. A senior software architect from our Vadodara team will follow up to schedule scoping.`}
           </p>
         </div>
 
@@ -325,7 +332,7 @@ export function QuoteForm() {
 
         <span className="inline-flex items-center gap-2 rounded-full bg-[#EAF6EE] border border-[#176838]/15 px-3 py-1 text-[11px] font-semibold text-[#176838]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#1F9D55] animate-pulse" aria-hidden="true" />
-          <span>72h Turnaround</span>
+          <span>Technical Scoping</span>
         </span>
       </div>
 
@@ -361,7 +368,7 @@ export function QuoteForm() {
 
           <CapabilityOptionButton
             title="Custom Requirement"
-            subtitle="Other / Bespoke Scope"
+            subtitle="Custom Software · APIs · AI · Bespoke"
             icon={PenLine}
             selected={customSelected}
             onToggle={toggleCustom}
@@ -571,7 +578,7 @@ export function QuoteForm() {
           disabled={isSubmitting}
           className="btn-primary w-full sm:w-auto justify-center touch-manipulation active:scale-[0.98] disabled:opacity-60"
         >
-          <span>{isSubmitting ? 'Sending Brief...' : 'Send Message & Request Audit'}</span>
+          <span>{isSubmitting ? 'Sending Brief...' : 'Send Project Brief'}</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>

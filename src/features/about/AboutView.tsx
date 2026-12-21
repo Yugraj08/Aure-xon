@@ -30,64 +30,64 @@ const PHILOSOPHY_PILLARS = [
   {
     word: 'BUILD.',
     meaning:
-      'Durable technical foundations first—pre-rendered Next.js storefronts, clean schemas, and custom ERP cores engineered for sub-2-second speed.',
+      'Clean software foundations first—structured data models, typed web applications, backend APIs, and custom ERP/CRM modules built to stay maintainable.',
   },
   {
     word: 'INNOVATE.',
     meaning:
-      'Eliminate manual bottlenecks with official WhatsApp Business API automation, server-side CAPI attribution, and real-time executive KPI telemetry.',
+      'Connect isolated systems with reliable API integrations, official WhatsApp Business workflows, and scoped AI automation with clear human oversight.',
   },
   {
     word: 'GROW.',
     meaning:
-      'Compound measurable contribution margin through hook-tested creatives, full-funnel Meta & Google acquisition, and zero-silo accountability.',
+      'Support operational software with executive reporting dashboards and targeted digital marketing when customer acquisition is the next priority.',
   },
 ] as const;
 
 const WORK_STEPS = [
   {
     title: 'Discover',
-    tag: 'Audit & Baseline',
+    tag: 'Workflow & Stack Audit',
     icon: SearchCheck,
     detail:
-      'Audit historical ad spend, pixel loss, website speed, WhatsApp handling, and spreadsheet bottlenecks within 72 hours.',
-    highlights: ['72h Technical Audit', 'Funnel & CWV Baseline'],
+      'Map operational bottlenecks, manual spreadsheet workarounds, existing ERP/CRM data models, and website or integration constraints.',
+    highlights: ['Workflow Audit', 'Data & API Review'],
     gridSpan: 'lg:col-span-2',
   },
   {
     title: 'Strategise',
-    tag: 'Unified Blueprint',
+    tag: 'System Architecture',
     icon: Compass,
     detail:
-      'Map one connected architecture linking customer acquisition, conversion pages, conversational routing, and ERP data models.',
-    highlights: ['System Architecture', 'Conversion Roadmap'],
+      'Design a unified technical blueprint covering database entities, REST APIs, user roles, integrations, and milestone scope.',
+    highlights: ['Database & API Spec', 'Access & Workflow Design'],
     gridSpan: 'lg:col-span-2',
   },
   {
     title: 'Engineer',
-    tag: 'Sprint Execution',
+    tag: 'Sprint Delivery',
     icon: Code2,
     detail:
-      'Build in strict TypeScript sprints—crafting custom web platforms, official WhatsApp API flows, and tailored ERP/BI modules.',
-    highlights: ['Next.js & TypeScript', 'WhatsApp & ERP APIs'],
+      'Build web applications, backend services, official WhatsApp API webhooks, scoped AI workflows, and tailored ERP or dashboard modules.',
+    highlights: ['Custom Web & APIs', 'ERP, CRM & Automation'],
     gridSpan: 'lg:col-span-2',
   },
   {
     title: 'Deploy',
-    tag: 'Production Launch',
+    tag: 'Release & Handover',
     icon: Rocket,
     detail:
-      'Launch into production with server-side CAPI verification, Core Web Vitals checks, role-based access control, and staff onboarding.',
-    highlights: ['CAPI Verified', 'Core Web Vitals Gate', 'Role-Based Access'],
+      'Verify integration tests, role-based access control, retry handling, and team documentation before launching into production.',
+    highlights: ['Automated Checks', 'Role-Based Access', 'Team Onboarding'],
     gridSpan: 'lg:col-span-3',
   },
   {
     title: 'Evolve',
-    tag: 'Compounding Scale',
+    tag: 'Iterate & Support',
     icon: TrendingUp,
     detail:
-      'Iterate weekly on live dashboard telemetry—scaling winning creative hooks, funnel conversion rates, and operational automation.',
-    highlights: ['Live BI Telemetry', 'Weekly CRO Loops', 'ROAS & Margin Scaling'],
+      'Extend software features cleanly as business operations change—adding custom dashboards, automations, or supporting growth campaigns.',
+    highlights: ['Reporting Portals', 'Workflow Extensions', 'Growth Support'],
     gridSpan: 'md:col-span-2 lg:col-span-3',
   },
 ] as const;
@@ -410,8 +410,8 @@ export function AboutView({ serifClassName }: AboutViewProps) {
     <div ref={containerRef} className={`${serifClassName} bg-[#E3E4DB] text-[#111111]`}>
       {/* 1. Compact Case-Studies-Aligned Intro */}
       <PageHeader
-        title="Engineering unified growth and software systems."
-        description="Aurexon Technologies unifies performance marketing, high-speed web engineering, official WhatsApp Business API automation, custom ERPs, and executive KPI dashboards under one roof."
+        title="Building Software for Real Business Problems"
+        description="Based in Vadodara, Aurexon Technologies builds custom business software, backend APIs, ERP and CRM systems, workflow automation, and reporting dashboards—supported by digital growth services."
         meta={
           <Breadcrumbs
             items={[
@@ -460,19 +460,19 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                   style={SERIF_STYLE}
                   className="font-normal text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] text-[#F4F4EE]"
                 >
-                  Turn fragmented marketing and manual ops into one{' '}
+                  Replace fragmented tools and manual work with{' '}
                   <span className="italic text-[#CC6B32] inline-block transition-transform duration-300 group-hover:translate-x-0.5">
-                    accountable
+                    connected
                   </span>{' '}
-                  engine.
+                  software.
                 </h3>
                 <p
                   data-mv-text
                   className="text-[15px] leading-relaxed !text-[#F4F4EE]/80"
                 >
-                  We help B2B firms and D2C brands attract qualified buyers, convert them on fast
-                  web experiences, and automate follow-ups, inventory, and billing through connected
-                  software.
+                  We help businesses connect data and simplify operations through custom software,
+                  backend APIs, ERP and CRM workflows, practical AI automation, and clear reporting
+                  dashboards.
                 </p>
               </div>
 
@@ -563,17 +563,17 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                 >
                   A standard where software precision powers every{' '}
                   <span className="italic text-[#111111] inline-block transition-transform duration-300 group-hover:translate-x-0.5">
-                    growth
+                    operational
                   </span>{' '}
-                  decision.
+                  workflow.
                 </h3>
                 <p
                   data-mv-text
                   className="text-[15px] leading-relaxed !text-[#F4F4EE]/90"
                 >
-                  To be the long-term engineering and growth partner of choice for founders across
-                  India and global markets—making high-speed web infrastructure, WhatsApp API
-                  automation, and live ERP clarity effortless.
+                  To be a trusted software engineering partner from Vadodara for teams across India
+                  and global markets—building reliable web applications, API integrations, ERP/CRM
+                  systems, and AI automation backed by growth execution when needed.
                 </p>
               </div>
 
@@ -680,12 +680,12 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                 style={SERIF_STYLE}
                 className="font-normal text-[clamp(2.4rem,5.2vw,4.4rem)] leading-[0.95] tracking-[-0.02em] !text-[#111111]"
               >
-                Engineering-first rigor, built for <span className="italic">commercial</span> proof.
+                Software-first rigor, built for <span className="italic">operational</span> clarity.
               </h2>
             </div>
             <p className="lg:col-start-9 lg:col-span-4 text-[14px] !text-[#111111]/75">
-              Four structural commitments separating Aurexon from siloed creative or software
-              vendors.
+              Four engineering commitments guiding how Aurexon architectures, integrates, and
+              maintains business systems.
             </p>
           </div>
 
@@ -732,8 +732,8 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                 style={SERIF_STYLE}
                 className="font-normal text-[clamp(2.35rem,5vw,4.25rem)] leading-[0.95] tracking-[-0.02em] !text-[#111111]"
               >
-                Five disciplined stages from{' '}
-                <span className="italic text-[#CC6B32]">audit</span> to scale.
+                Five disciplined stages from <span className="italic text-[#CC6B32]">discovery</span> to{' '}
+                release.
               </h2>
             </div>
 
@@ -884,9 +884,9 @@ export function AboutView({ serifClassName }: AboutViewProps) {
 
       <div className="bg-[#F4F4EE]">
         <ContactRedirectBand
-          eyebrow="Partner With Us"
-          title="Ready to unify marketing and software under one roof?"
-          description="Share your project requirements on our Contact Us page and receive a structured technical roadmap within 72 hours."
+          eyebrow="Work With Aurexon"
+          title="Need custom software, ERP modules, or API integrations?"
+          description="Share your operational requirements on our Contact Us page to discuss system architecture, timelines, and deliverables with our Vadodara engineering team."
           borderedTop={false}
         />
       </div>

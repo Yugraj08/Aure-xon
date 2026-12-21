@@ -33,11 +33,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: 'Aurexon Technologies | Growth, Web & ERP Engineering',
+    default: 'Software Development Company in Vadodara | Aurexon Technologies',
     template: '%s',
   },
   description:
-    'Aurexon Technologies unifies Meta & Google performance marketing, custom websites, WhatsApp Business API bots, ERP management, and live KPI dashboards.',
+    'Aurexon Technologies develops business websites, custom software, backend APIs, ERP and CRM systems, AI automation, and dashboards in Vadodara, supported by digital growth services.',
   authors: [{ name: SITE_CONFIG.brandName, url: SITE_CONFIG.siteUrl }],
   creator: SITE_CONFIG.brandName,
   publisher: SITE_CONFIG.brandName,
@@ -56,23 +56,23 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: SITE_CONFIG.siteUrl,
     siteName: SITE_CONFIG.brandName,
-    title: 'Aurexon Technologies | Build · Innovate · Grow',
+    title: 'Aurexon Technologies | Software Engineering, ERP & AI Automation',
     description:
-      'End-to-end growth engineering, bespoke websites, WhatsApp Business API bots, ERP management, and executive KPI dashboards.',
+      'Based in Vadodara, Aurexon engineers custom software, backend APIs, custom ERP/CRM platforms, AI workflow automation, and business dashboards, supported by digital growth services.',
     images: [
       {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Aurexon Technologies — Growth, Web & ERP Engineering',
+        alt: 'Aurexon Technologies — Software Development Company in Vadodara',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aurexon Technologies | Growth, Web & ERP Engineering',
+    title: 'Aurexon Technologies | Software Engineering, ERP & AI Automation',
     description:
-      'Unified performance marketing, web engineering, WhatsApp API automation, and custom ERP systems.',
+      'Custom software, web applications, backend APIs, ERP/CRM systems, AI workflow automation, and dashboards engineered in Vadodara.',
     images: ['/images/og-image.png'],
   },
   robots: {
@@ -118,15 +118,20 @@ const ORGANIZATION_SCHEMA: Record<string, unknown> = {
     postalCode: '391410',
     addressCountry: 'IN',
   },
+  description:
+    'Aurexon Technologies is a software development company in Vadodara building custom software, web applications, backend APIs, ERP and CRM systems, AI workflow automation, and business dashboards, supported by digital growth services.',
   areaServed: ['IN', 'AE', 'GB', 'US'],
   knowsAbout: [
+    'Custom Software Development',
+    'Website and Web Application Development',
+    'Backend and REST API Engineering',
+    'Custom ERP and CRM Software',
+    'AI Workflow Automation',
+    'WhatsApp Business API Integration',
+    'Custom Business Dashboards and BI Reporting',
     'Performance Marketing',
     'Social Media Marketing',
     'Branding and Creative',
-    'Website Development',
-    'WhatsApp Business API Automation',
-    'ERP Implementation and Management',
-    'Custom Business Intelligence Dashboards',
   ],
 };
 
@@ -137,7 +142,7 @@ const WEBSITE_SCHEMA: Record<string, unknown> = {
   url: `${SITE_CONFIG.siteUrl}/`,
   name: SITE_CONFIG.brandName,
   description:
-    'Unified digital marketing, sub-2-second website engineering, official WhatsApp Business API bots, custom ERPs, and executive KPI dashboards.',
+    'Software development company in Vadodara building business websites, custom ERP software, AI automation, backend APIs, and custom dashboards, supported by digital growth services.',
   publisher: {
     '@id': `${SITE_CONFIG.siteUrl}/#organization`,
   },

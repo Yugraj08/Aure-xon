@@ -1,6 +1,6 @@
 # Aurexon Technologies
 
-> Aurexon Technologies is a revenue, web, and operations engineering firm headquartered in Vadodara, India, serving B2B and D2C businesses across India, UAE, UK, and North America. We unify Meta & Google performance marketing, sub-2-second websites, official WhatsApp Business API bots, custom ERP systems, and live executive KPI dashboards under one accountable roof.
+> Aurexon Technologies is a software development company in Vadodara, India, serving B2B and D2C businesses across India, UAE, UK, and North America. Our primary capabilities include custom websites and web applications, backend REST APIs, custom ERP and CRM software, official WhatsApp Business API integrations, scoped AI workflow automation, and business reporting dashboards—supported by performance marketing, social media, and branding services.
 
 - Website: https://www.aurexon.tech/
 - Sitemap: https://www.aurexon.tech/sitemap.xml
@@ -8,28 +8,31 @@
 - WhatsApp: +91 8271735190
 - Headquarters: 401, Shreeji, 4th Floor, Vasna Road, Vadodara - 391410, Gujarat, India
 
-## Core Services
+## Software Engineering Capabilities
 
-- [Performance Marketing](https://www.aurexon.tech/services/performance-marketing/): Meta Ads, Google Search & Shopping, YouTube, and GMB local lead pipelines wired to server-side CAPI tracking.
-- [Social Media Marketing](https://www.aurexon.tech/services/social-media-marketing/): LinkedIn B2B demand generation, Instagram Reels, and short-form content engines.
-- [Branding & Creative](https://www.aurexon.tech/services/branding-creative/): Identity systems, UGC ad creatives, and conversion-focused messaging.
-- [Website Development](https://www.aurexon.tech/services/website-development/): Custom Next.js web applications, Shopify/WooCommerce builds, and sub-2-second SEO architecture.
-- [WhatsApp Bot for Business](https://www.aurexon.tech/services/whatsapp-bot-for-business/): Official WhatsApp Cloud API lead qualification, appointment booking, cart recovery, and CRM/ERP webhook sync.
-- [ERP Management](https://www.aurexon.tech/services/erp-management/): Custom inventory, billing, HR, and website-to-ERP automation.
-- [Custom Dashboards](https://www.aurexon.tech/services/custom-dashboards/): Live executive KPI, ROAS, and sales pipeline intelligence portals.
+- [Website & Web App Development](https://www.aurexon.tech/services/website-development/): Custom websites, full-stack web applications, custom software engineering, backend REST APIs, authentication, safe retries, and technical SEO.
+- [Custom ERP & CRM Development](https://www.aurexon.tech/services/erp-management/): Custom ERP modules, CRM customer workflows, role-based access control (RBAC), billing, inventory, and API integrations.
+- [WhatsApp Business API & AI Automation](https://www.aurexon.tech/services/whatsapp-bot-for-business/): Official WhatsApp Cloud API integrations, webhook workflows, scoped AI document/workflow automation, privacy boundaries, and human review controls.
+- [Custom Business Dashboards & BI](https://www.aurexon.tech/services/custom-dashboards/): Custom reporting portals, executive BI dashboards, normalized ETL pipelines, and role-secured operational views.
+
+## Supporting Digital Growth Capabilities
+
+- [Performance Marketing](https://www.aurexon.tech/services/performance-marketing/): Meta Ads, Google Search & Shopping, and local lead generation connected to tracked CRM/ERP pipelines.
+- [Social Media Marketing](https://www.aurexon.tech/services/social-media-marketing/): LinkedIn B2B executive positioning and Instagram short-form brand channels.
+- [Branding & Creative](https://www.aurexon.tech/services/branding-creative/): Brand guidelines, UI design systems, product messaging, and campaign creative assets.
 
 ## Company & Proof
 
 - [Software Products](https://www.aurexon.tech/products/): Operational software modules including Aurexon Pulse BI, Aurexon Flow API, and Aurexon Core Sync.
-- [Case Studies](https://www.aurexon.tech/case-studies/): Verified Bottleneck -> Architecture -> Outcome transformation blueprints.
-- [About Us](https://www.aurexon.tech/about/): Operating philosophy, engineering standards, and company overview.
+- [Case Studies](https://www.aurexon.tech/case-studies/): Bottleneck -> Architecture -> Outcome blueprints.
+- [About Us](https://www.aurexon.tech/about/): Software engineering focus, operating stages, and company overview in Vadodara.
 - [Careers](https://www.aurexon.tech/careers/): Open full-time hybrid roles in Vadodara for UI/UX Designer (Product & Design) and Java Developer (Backend Engineering).
-- [Contact Us & System Audit](https://www.aurexon.tech/contact/): Request a tailored technical audit, sprint architecture, and commercial quote within 72 hours.
+- [Contact Us](https://www.aurexon.tech/contact/): Discuss your custom software, ERP, CRM, API integration, website, dashboard, or AI automation project.
 
 ## Insights & Guides
 
-- [Insights Index](https://www.aurexon.tech/blog/): Engineering and growth playbooks for founders.
-- [WhatsApp Business App vs. Official API Bot](https://www.aurexon.tech/blog/whatsapp-business-api-vs-app-2026/): Technical and operational guide to scaling WhatsApp automation.
-- [How Sub-2s Speed Lowers Ad Costs](https://www.aurexon.tech/blog/page-speed-core-web-vitals-ad-roas/): Core Web Vitals and landing-page speed impact on paid ROAS.
-- [5 Signs You Need Custom ERP](https://www.aurexon.tech/blog/signs-business-needs-custom-erp/): When to replace spreadsheets with unified ERP workflows.
-- [Why UGC Creatives Outperform Agency Ads](https://www.aurexon.tech/blog/ugc-creatives-and-social-funnels/): Short-form creative strategy for paid social funnels.
+- [Insights Index](https://www.aurexon.tech/blog/): Technical and operational articles for business leaders.
+- [WhatsApp Business App vs. Official API Bot](https://www.aurexon.tech/blog/whatsapp-business-api-vs-app-2026/): Technical comparison for multi-agent messaging and webhook sync.
+- [How Core Web Vitals Affect Page Speed & Ad Costs](https://www.aurexon.tech/blog/page-speed-core-web-vitals-ad-roas/): Core Web Vitals and web architecture fundamentals.
+- [5 Signs You Need Custom ERP](https://www.aurexon.tech/blog/signs-business-needs-custom-erp/): When to transition from spreadsheets to custom ERP, CRM, APIs, and dashboards.
+- [Why UGC Creatives Outperform Generic Ads](https://www.aurexon.tech/blog/ugc-creatives-and-social-funnels/): Creative testing concepts for supporting paid social channels.

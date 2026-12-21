@@ -67,7 +67,7 @@ const SAGE_THEME: CardTheme = {
 };
 
 const CARD_PLACEMENTS: Record<ServiceSlug, CardPlacement> = {
-  'performance-marketing': {
+  'website-development': {
     row: 1,
     restAngle: -4.2,
     offsetY: 12,
@@ -75,7 +75,7 @@ const CARD_PLACEMENTS: Record<ServiceSlug, CardPlacement> = {
     mobileTiltClass: '-rotate-1 sm:-rotate-2',
     theme: DARK_THEME,
   },
-  'social-media-marketing': {
+  'erp-management': {
     row: 1,
     restAngle: 2.6,
     offsetY: -8,
@@ -83,7 +83,7 @@ const CARD_PLACEMENTS: Record<ServiceSlug, CardPlacement> = {
     mobileTiltClass: 'rotate-1 sm:rotate-2 sm:translate-y-4',
     theme: LIGHT_THEME,
   },
-  'branding-creative': {
+  'whatsapp-bot-for-business': {
     row: 1,
     restAngle: -2.1,
     offsetY: 16,
@@ -91,7 +91,7 @@ const CARD_PLACEMENTS: Record<ServiceSlug, CardPlacement> = {
     mobileTiltClass: '-rotate-1 sm:-rotate-1',
     theme: ORANGE_THEME,
   },
-  'website-development': {
+  'custom-dashboards': {
     row: 1,
     restAngle: 3.9,
     offsetY: -4,
@@ -99,7 +99,7 @@ const CARD_PLACEMENTS: Record<ServiceSlug, CardPlacement> = {
     mobileTiltClass: 'rotate-1 sm:rotate-2 sm:translate-y-4',
     theme: SAGE_THEME,
   },
-  'whatsapp-bot-for-business': {
+  'performance-marketing': {
     row: 2,
     restAngle: 3.2,
     offsetY: -4,
@@ -107,7 +107,7 @@ const CARD_PLACEMENTS: Record<ServiceSlug, CardPlacement> = {
     mobileTiltClass: '-rotate-1 sm:-rotate-2',
     theme: LIGHT_THEME,
   },
-  'erp-management': {
+  'social-media-marketing': {
     row: 2,
     restAngle: -3.5,
     offsetY: 12,
@@ -115,7 +115,7 @@ const CARD_PLACEMENTS: Record<ServiceSlug, CardPlacement> = {
     mobileTiltClass: 'rotate-1 sm:rotate-1 sm:translate-y-4',
     theme: ORANGE_THEME,
   },
-  'custom-dashboards': {
+  'branding-creative': {
     row: 2,
     restAngle: 2.4,
     offsetY: 0,
@@ -525,8 +525,8 @@ export function CapabilityLedger() {
           </div>
 
           <p className="max-w-xl text-[14px] sm:text-[15px] text-[#111111]/80">
-            Seven specialized engineering, automation, and growth disciplines—click any board to
-            bring it forward or explore its full roadmap.
+            Core software engineering, API integration, and AI automation disciplines—supported by
+            digital growth services. Click any board to bring it forward or explore its full scope.
           </p>
           <div className="sm:hidden inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#A64814]">
             <span>Swipe boards left / right →</span>

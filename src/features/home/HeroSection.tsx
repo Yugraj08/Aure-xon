@@ -1,18 +1,19 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
-import { MessageCircle, Search } from 'lucide-react';
+import { ArrowRight, MessageCircle, Search } from 'lucide-react';
 import { useGsapContext } from '@/hooks/useGsapContext';
 
 type DashboardTab =
   | 'Overview'
-  | 'Ads & Growth'
-  | 'Web & Brand'
+  | 'Web & APIs'
+  | 'ERP & CRM'
   | 'WhatsApp API'
-  | 'ERP & Ops'
-  | 'AI & BI';
+  | 'AI Workflows'
+  | 'Ads & Growth';
 
 interface DashboardMetricSet {
   primaryLabel: string;
@@ -34,26 +35,26 @@ interface DashboardMetricSet {
 
 const DASHBOARD_TABS: readonly DashboardTab[] = [
   'Overview',
-  'Ads & Growth',
-  'Web & Brand',
+  'Web & APIs',
+  'ERP & CRM',
   'WhatsApp API',
-  'ERP & Ops',
-  'AI & BI',
+  'AI Workflows',
+  'Ads & Growth',
 ];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] as const;
 
 const TAB_DATA: Record<DashboardTab, DashboardMetricSet> = {
   Overview: {
-    primaryLabel: 'ROAS',
-    primaryValue: '4.6x',
-    primaryDelta: '+28%',
-    secondaryLabel: 'Net Revenue',
-    secondaryValue: '$148.2k',
-    secondaryDelta: '+14.5%',
-    chartLabel: 'WhatsApp Reply',
-    chartValue: '< 3s',
-    chartStatus: 'Response Time',
+    primaryLabel: 'Sample API Latency',
+    primaryValue: '185ms',
+    primaryDelta: 'Demo Metric',
+    secondaryLabel: 'Connected Systems',
+    secondaryValue: '6 Synced',
+    secondaryDelta: 'ERP · CRM · BI',
+    chartLabel: 'Sample Workflow Runs',
+    chartValue: '1,420',
+    chartStatus: 'Demo data · Architecture preview',
     linePath: 'M 10 132 L 106 108 L 202 102 L 298 84 L 394 48 L 490 14',
     areaPath: 'M 10 132 L 106 108 L 202 102 L 298 84 L 394 48 L 490 14 L 490 148 L 10 148 Z',
     points: [
@@ -64,44 +65,20 @@ const TAB_DATA: Record<DashboardTab, DashboardMetricSet> = {
       { x: 394, y: 48 },
       { x: 490, y: 14 },
     ],
-    floatingLeftTitle: 'Lead Qualified',
-    floatingLeftSub: 'Order intent confirmed',
-    floatingRightText: 'ERP Order Synced',
+    floatingLeftTitle: 'Webhook Verified',
+    floatingLeftSub: 'Sample API workflow',
+    floatingRightText: 'ERP Record Synced (Demo)',
   },
-  'Ads & Growth': {
-    primaryLabel: 'Meta & Google ROAS',
-    primaryValue: '4.9x',
-    primaryDelta: '+31%',
-    secondaryLabel: 'Cost Per Lead',
-    secondaryValue: '$11.4',
-    secondaryDelta: '-24%',
-    chartLabel: 'Qualified Leads',
-    chartValue: '1,840',
-    chartStatus: 'Search · Social · UGC',
-    linePath: 'M 10 134 L 106 116 L 202 92 L 298 78 L 394 56 L 490 16',
-    areaPath: 'M 10 134 L 106 116 L 202 92 L 298 78 L 394 56 L 490 16 L 490 148 L 10 148 Z',
-    points: [
-      { x: 10, y: 134 },
-      { x: 106, y: 116 },
-      { x: 202, y: 92 },
-      { x: 298, y: 78 },
-      { x: 394, y: 56 },
-      { x: 490, y: 16 },
-    ],
-    floatingLeftTitle: 'Campaign Scaled',
-    floatingLeftSub: 'UGC creative winning',
-    floatingRightText: 'CAPI Events Verified',
-  },
-  'Web & Brand': {
-    primaryLabel: 'Conversion Rate',
-    primaryValue: '6.8%',
-    primaryDelta: '+34%',
-    secondaryLabel: 'Mobile LCP',
-    secondaryValue: '1.4s',
-    secondaryDelta: '-42%',
-    chartLabel: 'Organic Sessions',
+  'Web & APIs': {
+    primaryLabel: 'Sample Endpoint Latency',
+    primaryValue: '140ms',
+    primaryDelta: 'REST API',
+    secondaryLabel: 'Schema Validation',
+    secondaryValue: 'Active',
+    secondaryDelta: 'Auth + Retries',
+    chartLabel: 'Sample Request Volume',
     chartValue: '24.8k',
-    chartStatus: 'SEO · Identity · Speed',
+    chartStatus: 'Demo data · Web & backend apps',
     linePath: 'M 10 124 L 106 112 L 202 88 L 298 74 L 394 42 L 490 18',
     areaPath: 'M 10 124 L 106 112 L 202 88 L 298 74 L 394 42 L 490 18 L 490 148 L 10 148 Z',
     points: [
@@ -112,44 +89,20 @@ const TAB_DATA: Record<DashboardTab, DashboardMetricSet> = {
       { x: 394, y: 42 },
       { x: 490, y: 18 },
     ],
-    floatingLeftTitle: 'Core Web Vitals',
-    floatingLeftSub: '99 Performance Score',
-    floatingRightText: 'Static HTML Live',
+    floatingLeftTitle: 'API Route Checked',
+    floatingLeftSub: 'Sample integration view',
+    floatingRightText: 'Typed Payload Synced',
   },
-  'WhatsApp API': {
-    primaryLabel: 'Auto-Reply Speed',
-    primaryValue: '< 3s',
-    primaryDelta: '+36%',
-    secondaryLabel: 'Cart Recovery',
-    secondaryValue: '31.5%',
-    secondaryDelta: '+19%',
-    chartLabel: 'Bot Conversations',
-    chartValue: '8,420',
-    chartStatus: 'Official Cloud API',
-    linePath: 'M 10 128 L 106 106 L 202 90 L 298 66 L 394 38 L 490 12',
-    areaPath: 'M 10 128 L 106 106 L 202 90 L 298 66 L 394 38 L 490 12 L 490 148 L 10 148 Z',
-    points: [
-      { x: 10, y: 128 },
-      { x: 106, y: 106 },
-      { x: 202, y: 90 },
-      { x: 298, y: 66 },
-      { x: 394, y: 38 },
-      { x: 490, y: 12 },
-    ],
-    floatingLeftTitle: 'Lead Qualified',
-    floatingLeftSub: 'Booked via WhatsApp',
-    floatingRightText: 'CRM Webhook Synced',
-  },
-  'ERP & Ops': {
-    primaryLabel: 'Manual Ops Saved',
-    primaryValue: '68%',
-    primaryDelta: '+22%',
-    secondaryLabel: 'Sync Latency',
-    secondaryValue: '420ms',
-    secondaryDelta: '-38%',
-    chartLabel: 'Automated Workflows',
-    chartValue: '99.9%',
-    chartStatus: 'Inventory · Billing · HR',
+  'ERP & CRM': {
+    primaryLabel: 'Role-Based Modules',
+    primaryValue: '5 Teams',
+    primaryDelta: 'ERP · CRM',
+    secondaryLabel: 'Sync Queue',
+    secondaryValue: 'Healthy',
+    secondaryDelta: 'Idempotent',
+    chartLabel: 'Sample Records Processed',
+    chartValue: '640',
+    chartStatus: 'Demo data · Inventory & Billing',
     linePath: 'M 10 102 L 106 90 L 202 74 L 298 54 L 394 34 L 490 16',
     areaPath: 'M 10 102 L 106 90 L 202 74 L 298 54 L 394 34 L 490 16 L 490 148 L 10 148 Z',
     points: [
@@ -161,19 +114,43 @@ const TAB_DATA: Record<DashboardTab, DashboardMetricSet> = {
       { x: 490, y: 16 },
     ],
     floatingLeftTitle: 'Inventory Updated',
-    floatingLeftSub: 'Web-to-ERP bridge live',
-    floatingRightText: 'Invoice Dispatched',
+    floatingLeftSub: 'Sample ERP bridge',
+    floatingRightText: 'Invoice Synced (Demo)',
   },
-  'AI & BI': {
-    primaryLabel: 'Live KPI Streams',
-    primaryValue: '18',
-    primaryDelta: '+60%',
-    secondaryLabel: 'Decision Speed',
-    secondaryValue: '3.2x',
-    secondaryDelta: '+41%',
-    chartLabel: 'Product Telemetry',
-    chartValue: '100%',
-    chartStatus: 'AI Products · Dashboards',
+  'WhatsApp API': {
+    primaryLabel: 'Webhook Routing',
+    primaryValue: 'Queued',
+    primaryDelta: 'Official API',
+    secondaryLabel: 'CRM Handshake',
+    secondaryValue: 'Connected',
+    secondaryDelta: 'Audit Logged',
+    chartLabel: 'Sample API Threads',
+    chartValue: '3,280',
+    chartStatus: 'Demo data · Official Cloud API',
+    linePath: 'M 10 128 L 106 106 L 202 90 L 298 66 L 394 38 L 490 12',
+    areaPath: 'M 10 128 L 106 106 L 202 90 L 298 66 L 394 38 L 490 12 L 490 148 L 10 148 Z',
+    points: [
+      { x: 10, y: 128 },
+      { x: 106, y: 106 },
+      { x: 202, y: 90 },
+      { x: 298, y: 66 },
+      { x: 394, y: 38 },
+      { x: 490, y: 12 },
+    ],
+    floatingLeftTitle: 'Lead Captured',
+    floatingLeftSub: 'Sample WhatsApp event',
+    floatingRightText: 'CRM Webhook Synced',
+  },
+  'AI Workflows': {
+    primaryLabel: 'Human Review Gate',
+    primaryValue: 'Enabled',
+    primaryDelta: 'Scoped AI',
+    secondaryLabel: 'Document Routing',
+    secondaryValue: 'Structured',
+    secondaryDelta: 'Privacy First',
+    chartLabel: 'Sample Workflow Runs',
+    chartValue: '910',
+    chartStatus: 'Demo data · AI & BI pipelines',
     linePath: 'M 10 130 L 106 114 L 202 84 L 298 62 L 394 36 L 490 14',
     areaPath: 'M 10 130 L 106 114 L 202 84 L 298 62 L 394 36 L 490 14 L 490 148 L 10 148 Z',
     points: [
@@ -184,9 +161,33 @@ const TAB_DATA: Record<DashboardTab, DashboardMetricSet> = {
       { x: 394, y: 36 },
       { x: 490, y: 14 },
     ],
-    floatingLeftTitle: 'AI Workflow Ready',
-    floatingLeftSub: 'Custom product modules',
-    floatingRightText: 'Executive BI Live',
+    floatingLeftTitle: 'Doc Extracted',
+    floatingLeftSub: 'Queued for team review',
+    floatingRightText: 'Approval Logged (Demo)',
+  },
+  'Ads & Growth': {
+    primaryLabel: 'Supporting Channels',
+    primaryValue: 'Meta & Ads',
+    primaryDelta: 'Growth Add-on',
+    secondaryLabel: 'Attribution Pipeline',
+    secondaryValue: 'Server CAPI',
+    secondaryDelta: 'CRM Linked',
+    chartLabel: 'Sample Tracked Leads',
+    chartValue: '840',
+    chartStatus: 'Demo data · Supporting growth',
+    linePath: 'M 10 134 L 106 116 L 202 92 L 298 78 L 394 56 L 490 16',
+    areaPath: 'M 10 134 L 106 116 L 202 92 L 298 78 L 394 56 L 490 16 L 490 148 L 10 148 Z',
+    points: [
+      { x: 10, y: 134 },
+      { x: 106, y: 116 },
+      { x: 202, y: 92 },
+      { x: 298, y: 78 },
+      { x: 394, y: 56 },
+      { x: 490, y: 16 },
+    ],
+    floatingLeftTitle: 'Attribution Linked',
+    floatingLeftSub: 'Sample lead conversion',
+    floatingRightText: 'Pipeline Updated (Demo)',
   },
 };
 
@@ -364,7 +365,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Aurexon Revenue, AI Products and Operations Engineering"
+      aria-label="Custom Software, Web and AI Solutions for Businesses"
       className="relative w-full overflow-hidden bg-[#E2E4DB] border-b border-[#111111]/[0.12] pt-16 sm:pt-20"
     >
       {/* Top horizontal hairline separating seamless header area from hero grid */}
@@ -387,16 +388,34 @@ export function HeroSection() {
           <div className="h-full" />
         </div>
 
-        {/* Left-Aligned Hero Display Headline */}
+        {/* Left-Aligned Hero Display Headline, Supporting Copy & CTA */}
         <div
           ref={headlineScrollRef}
-          className="relative z-10 max-w-4xl pt-5 sm:pt-10 lg:pt-12 pb-6 sm:pb-9 text-left will-change-transform"
+          className="relative z-10 max-w-4xl pt-4 sm:pt-8 lg:pt-10 pb-5 sm:pb-7 text-left space-y-4 will-change-transform"
         >
-          <h1 className="font-display font-medium !text-[clamp(2.15rem,5.2vw,4.25rem)] !leading-[1.14] !tracking-[-0.038em] text-[#111111]">
-            <span className="block">Growth, web &amp; AI{' '}</span>
-            <span className="block text-[#A64814]">systems built to scale,{' '}</span>
-            <span className="block">not just reports</span>
+          <h1 className="font-display font-medium !text-[clamp(2.05rem,4.9vw,4.1rem)] !leading-[1.12] !tracking-[-0.038em] text-[#111111]">
+            <span className="block">Custom Software,{' '}</span>
+            <span className="block text-[#A64814]">Web &amp; AI Solutions{' '}</span>
+            <span className="block">for Businesses</span>
           </h1>
+
+          <p className="max-w-2xl text-[15px] sm:text-[16.5px] leading-relaxed text-[#3D4039]">
+            Based in Vadodara, Aurexon builds backend systems, custom applications, ERP, CRM and
+            workflow automation that help businesses connect data and simplify operations.
+          </p>
+
+          <div className="pt-0.5 flex flex-wrap items-center gap-3">
+            <Link
+              href="/contact/?service=custom"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-[#111111] hover:bg-[#A64814] text-[#FAFBF8] px-5 sm:px-6 py-3 text-[13.5px] sm:text-[14px] font-semibold tracking-[-0.01em] shadow-[0_10px_24px_rgba(17,17,17,0.14)] transition-all duration-200 touch-manipulation active:scale-[0.98]"
+            >
+              <span>Discuss your software project</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
         </div>
 
         {/* Lower Centerpiece — Live Interactive Dashboard Showcase (Option B) */}
@@ -454,20 +473,25 @@ export function HeroSection() {
               ref={dashboardParallaxRef}
               className="rounded-2xl bg-white border border-[#111111]/[0.11] shadow-[0_24px_70px_rgba(17,17,17,0.09)] overflow-hidden will-change-transform"
             >
-            {/* Window chrome */}
-            <div className="px-4 py-2.5 bg-[#F5F5F2] border-b border-[#111111]/[0.07] flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
+            {/* Window chrome + Demo Data label */}
+            <div className="px-4 py-2.5 bg-[#F5F5F2] border-b border-[#111111]/[0.07] flex items-center justify-between gap-3">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
+              </div>
+              <span className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#5B5E55]">
+                Demo Data · Sample System Preview
+              </span>
             </div>
 
             {/* Interactive Dashboard Tab Strip — exact navbar-style gliding white pill + orange text */}
-            <div className="px-3 sm:px-6 py-2.5 bg-[#FAFBF8] border-b border-[#111111]/[0.07] flex items-center justify-between gap-3">
+            <div className="px-3 sm:px-5 py-2.5 bg-[#FAFBF8] border-b border-[#111111]/[0.07] flex items-center justify-between gap-2.5">
               <div
                 role="tablist"
                 aria-label="Aurexon capabilities dashboard views"
                 onMouseLeave={() => setHoveredTab(null)}
-                className="flex items-center gap-1 rounded-full bg-[#E2E4DB]/60 border border-[#111111]/[0.06] p-1 overflow-x-auto no-scrollbar snap-x snap-mandatory max-w-full"
+                className="flex items-center gap-0.5 sm:gap-1 rounded-full bg-[#E2E4DB]/60 border border-[#111111]/[0.06] p-1 overflow-x-auto no-scrollbar snap-x snap-mandatory max-w-full"
               >
                 {DASHBOARD_TABS.map((tab) => {
                   const isHighlighted = pillTarget === tab;
@@ -482,7 +506,7 @@ export function HeroSection() {
                       onFocus={() => setHoveredTab(tab)}
                       onBlur={() => setHoveredTab(null)}
                       onClick={() => setActiveTab(tab)}
-                      className={`relative z-10 snap-start px-3.5 py-1.5 rounded-full text-[12px] touch-manipulation active:scale-95 transition-all duration-200 whitespace-nowrap focus:outline-none ${
+                      className={`relative z-10 snap-start px-2.5 sm:px-3 py-1.5 rounded-full text-[11.5px] sm:text-[12px] touch-manipulation active:scale-95 transition-all duration-200 whitespace-nowrap focus:outline-none ${
                         isHighlighted
                           ? 'text-gold-primary font-semibold'
                           : 'text-stone hover:text-pearl font-medium'
@@ -501,7 +525,7 @@ export function HeroSection() {
                 })}
               </div>
 
-              <div className="hidden lg:flex items-center gap-2 rounded-full border border-[#111111]/[0.09] bg-white px-3 py-1.5 text-[11px] text-[#5B5E55] w-36 shrink-0">
+              <div className="hidden lg:flex items-center gap-2 rounded-full border border-[#111111]/[0.09] bg-white px-3 py-1.5 text-[11px] text-[#5B5E55] w-28 shrink-0">
                 <Search className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>Search...</span>
               </div>
@@ -528,7 +552,7 @@ export function HeroSection() {
                     <span className="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[10.5px] font-semibold">
                       {metrics.primaryDelta}
                     </span>
-                    <span className="text-[11px] text-[#5B5E55]">vs last month</span>
+                    <span className="text-[11px] text-[#5B5E55]">Illustrative example</span>
                   </div>
                 </div>
 
@@ -549,7 +573,7 @@ export function HeroSection() {
                     <span className="inline-flex items-center rounded-full bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[10.5px] font-semibold">
                       {metrics.secondaryDelta}
                     </span>
-                    <span className="text-[11px] text-[#5B5E55]">vs last month</span>
+                    <span className="text-[11px] text-[#5B5E55]">Demo data</span>
                   </div>
                 </div>
               </div>

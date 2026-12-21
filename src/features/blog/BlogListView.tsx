@@ -9,8 +9,8 @@ export function BlogListView() {
   return (
     <>
       <PageHeader
-        title="Engineering & growth playbooks."
-        description="Practical field notes on WhatsApp Cloud API, sub-2s web performance, custom ERPs, and UGC creative strategy."
+        title="Software engineering & systems insights."
+        description="Practical guides on custom ERP and CRM software, REST API integrations, WhatsApp Business API automation, web performance, and supporting growth."
         meta={
           <Breadcrumbs
             items={[
@@ -27,8 +27,8 @@ export function BlogListView() {
 
       <ContactRedirectBand
         eyebrow="Need Technical Help?"
-        title="Apply these systems directly to your business."
-        description="Talk with our engineers and performance strategists for a tailored 72-hour stack and funnel audit."
+        title="Apply these software architectures directly to your operations."
+        description="Talk with our Vadodara engineering team about custom ERP workflows, backend APIs, web applications, or scoped automation."
       />
 
       <div className="hairline-t">

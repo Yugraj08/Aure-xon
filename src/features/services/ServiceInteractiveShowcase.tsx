@@ -185,8 +185,8 @@ export function ServiceInteractiveShowcase({
               </p>
 
               <div data-svc-hero className="pt-1.5 flex flex-wrap items-center gap-3">
-                <Link href={`/contact?service=${service.slug}`} className="btn-primary">
-                  <span>Contact Us</span>
+                <Link href={`/contact/?service=${service.slug}`} className="btn-primary">
+                  <span>Discuss Your Project</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a href="#deliverables" className="btn-secondary">
@@ -226,7 +226,7 @@ export function ServiceInteractiveShowcase({
       </section>
 
       {/* Outcome Metrics Strip */}
-      <section aria-label="Target operational benchmarks" className="bg-canvas">
+      <section aria-label="Core service specifications" className="bg-canvas">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gold-primary/20 hairline-b">
             {service.outcomes.map((outcome) => (
@@ -254,11 +254,11 @@ export function ServiceInteractiveShowcase({
             <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">
               Scope &amp; Deliverables · {service.name}
             </div>
-            <h2>Built to ship with measurable business accountability.</h2>
+            <h2>Engineered for reliability and operational fit.</h2>
           </div>
           <p className="max-w-md text-[14px]">
-            Every engagement is scoped against clear technical milestones, attribution hygiene, and
-            downstream pipeline velocity.
+            Every build is scoped around clear functional specifications, maintainable architecture,
+            and clean ownership transfer.
           </p>
         </div>
 
@@ -304,9 +304,9 @@ export function ServiceInteractiveShowcase({
       <section className="mx-auto max-w-7xl px-6 py-10 sm:py-14 hairline-t">
         <div className="pb-6 sm:pb-8 space-y-2.5 max-w-2xl">
           <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">
-            Execution Cadence
+            Delivery Process
           </div>
-          <h2>From audit to live production in structured sprints.</h2>
+          <h2>From discovery and architecture to tested release.</h2>
         </div>
 
         <div className="relative pt-6 sm:pt-8">

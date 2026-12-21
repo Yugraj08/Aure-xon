@@ -6,17 +6,17 @@ import { buildPageMetadata } from '@/lib/pageMetadata';
 
 export const metadata = buildPageMetadata({
   path: '/blog/',
-  title: 'Marketing & Technology Insights | Aurexon Blog',
+  title: 'Software Engineering & Technology Insights | Aurexon',
   description:
-    'Practical buyer guides on WhatsApp Business API bots, sub-2-second Core Web Vitals for ad ROAS, custom ERP workflows, and UGC creative strategy.',
+    'Technical guides on custom ERP software, REST API integrations, WhatsApp Business API automation, Core Web Vitals, and supporting digital growth systems.',
   ogDescription:
-    'Field notes and technical buyer guides covering WhatsApp API automation, sub-2s web speed, custom ERPs, and UGC performance creatives.',
-  imageAlt: 'Aurexon Technologies Insights & Blog',
+    'Practical engineering and operational guides covering custom ERPs, WhatsApp Business API automation, web architecture, and supporting growth workflows.',
+  imageAlt: 'Aurexon Technologies — Software Engineering & Technology Insights',
   keywords: [
-    'digital marketing and technology blog',
-    'WhatsApp Business API guides',
-    'Core Web Vitals ad ROAS insights',
-    'custom ERP playbooks',
+    'software engineering insights blog',
+    'custom ERP software guides',
+    'WhatsApp Business API integration',
+    'Core Web Vitals and web performance',
   ],
 });
 
@@ -24,7 +24,7 @@ const BLOG_INDEX_SCHEMA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
   url: `${SITE_CONFIG.siteUrl}/blog/`,
-  name: 'Marketing & Technology Insights | Aurexon Blog',
+  name: 'Software Engineering & Technology Insights | Aurexon',
   publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
   blogPost: BLOG_POSTS.map((post) => ({
     '@type': 'BlogPosting',

@@ -59,8 +59,8 @@ export function Footer() {
             </Link>
 
             <p className="max-w-md text-[14px] text-stone leading-relaxed">
-              End-to-end growth engineering, bespoke websites, WhatsApp Business API bots, ERP
-              systems, and executive KPI dashboards built under one accountable roof.
+              Custom software, backend APIs, ERP and CRM systems, AI workflow automation, and
+              business dashboards engineered in Vadodara—supported by digital growth services.
             </p>
 
             <div className="pt-5 border-t border-black/[0.08] space-y-2.5 text-[13px]">

@@ -18,7 +18,7 @@ export function HomeView() {
 
       <FaqAccordion
         eyebrow="FAQs"
-        heading="Common questions before consolidating your growth & operations stack."
+        heading="Common questions about our software engineering & automation approach."
         items={HOME_FAQS}
         variant="editorial"
       />

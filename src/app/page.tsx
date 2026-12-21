@@ -6,18 +6,19 @@ import { buildPageMetadata } from '@/lib/pageMetadata';
 
 export const metadata = buildPageMetadata({
   path: '/',
-  title: 'Aurexon Technologies | Digital Marketing, Web & ERP Software',
+  title: 'Software Development Company in Vadodara | Aurexon',
   description:
-    'Digital marketing, sub-2-second website development, WhatsApp Business API automation, custom ERP systems, and live KPI dashboards by Aurexon.',
+    'Aurexon Technologies develops business websites, custom ERP software, AI automation and dashboards in Vadodara, supported by digital growth services.',
   ogDescription:
-    'Bring in qualified customers, convert on sub-2-second websites, and automate operations with WhatsApp API bots, custom ERPs, and live KPI dashboards.',
-  imageAlt: 'Aurexon Technologies — Digital Marketing, Web & ERP Engineering',
+    'Based in Vadodara, Aurexon develops custom software, backend APIs, custom ERP and CRM systems, AI workflow automation, and business dashboards, supported by digital growth services.',
+  imageAlt: 'Aurexon Technologies — Software Development Company in Vadodara',
   keywords: [
-    'digital marketing and software development',
-    'performance marketing agency India',
-    'custom website development Next.js',
-    'WhatsApp Business API automation',
-    'custom ERP development and KPI dashboards',
+    'software development company in Vadodara',
+    'custom software development Vadodara',
+    'custom ERP software',
+    'backend API development',
+    'AI workflow automation',
+    'custom business dashboards',
   ],
 });
 
@@ -26,12 +27,14 @@ const HOME_SERVICE_CATALOG_SCHEMA: Record<string, unknown> = {
   '@type': 'WebPage',
   '@id': `${SITE_CONFIG.siteUrl}/#webpage`,
   url: `${SITE_CONFIG.siteUrl}/`,
-  name: 'Aurexon Technologies | Digital Marketing, Web & ERP Software',
+  name: 'Software Development Company in Vadodara | Aurexon',
+  description:
+    'Aurexon Technologies develops business websites, custom ERP software, AI automation and dashboards in Vadodara, supported by digital growth services.',
   isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
   about: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
   mainEntity: {
     '@type': 'ItemList',
-    name: 'Aurexon Capabilities',
+    name: 'Aurexon Software Engineering & Growth Capabilities',
     itemListElement: SERVICES.map((service, index) => ({
       '@type': 'ListItem',
       position: index + 1,

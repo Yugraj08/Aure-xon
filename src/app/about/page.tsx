@@ -14,16 +14,17 @@ const editorialSerif = Instrument_Serif({
 
 export const metadata = buildPageMetadata({
   path: '/about/',
-  title: 'About Aurexon | Growth Marketing, Web & ERP Studio',
+  title: 'About Aurexon | Software Engineering in Vadodara',
   description:
-    'Learn about Aurexon Technologies and how we unify performance marketing, sub-2-second websites, WhatsApp Business API bots, custom ERPs, and KPI dashboards.',
+    'Learn about Aurexon Technologies in Vadodara and how we engineer business software, backend APIs, ERP and CRM systems, AI workflow automation, and dashboards.',
   ogDescription:
-    'One engineering and growth partner eliminating agency silos across Meta/Google Ads, web speed, WhatsApp automation, and custom ERPs.',
-  imageAlt: 'About Aurexon Technologies',
+    'Software engineering team in Vadodara building custom software, web applications, backend APIs, ERP/CRM integrations, workflow automation, and reporting portals.',
+  imageAlt: 'About Aurexon Technologies — Software Engineering in Vadodara',
   keywords: [
     'about Aurexon Technologies',
-    'growth and software engineering agency Vadodara',
-    'unified digital marketing and ERP team',
+    'software engineering in Vadodara',
+    'custom ERP and API integration team',
+    'custom software company Vadodara',
   ],
 });
 
@@ -31,7 +32,7 @@ const ABOUT_PAGE_SCHEMA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   url: `${SITE_CONFIG.siteUrl}/about/`,
-  name: 'About Aurexon | Growth Marketing, Web & ERP Studio',
+  name: 'About Aurexon | Software Engineering in Vadodara',
   isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
   mainEntity: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
 };

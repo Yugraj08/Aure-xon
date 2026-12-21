@@ -37,47 +37,47 @@ export const SITE_CONFIG: SiteConfig = {
   whatsappHref: 'https://wa.me/918271735190',
   headquarters: '401, Shreeji, 4th Floor, Vasna Road, Vadodara - 391410',
   announcement: {
-    text: 'Unified Growth, Web Engineering & Business Automation Under One Roof',
+    text: 'Custom Software, Web Applications, ERP & AI Automation Engineered in Vadodara',
     ctaLabel: 'Contact Us',
-    ctaHref: '/contact',
+    ctaHref: '/contact?service=custom',
   },
 };
 
 export const SERVICE_NAV_LINKS: readonly NavLinkItem[] = [
   {
-    label: 'Performance Marketing',
-    href: '/services/performance-marketing',
-    description: 'Meta Ads, Google Search & Shopping, GMB local lead pipelines',
-  },
-  {
-    label: 'Social Media Marketing',
-    href: '/services/social-media-marketing',
-    description: 'LinkedIn B2B demand, Instagram Reels & short-form engines',
-  },
-  {
-    label: 'Branding & Creative',
-    href: '/services/branding-creative',
-    description: 'Identity systems, UGC ad creatives & conversion messaging',
-  },
-  {
     label: 'Website Development',
     href: '/services/website-development',
-    description: 'Custom web apps, Shopify/WooCommerce & sub-2s SEO architecture',
-  },
-  {
-    label: 'WhatsApp Bot for Business',
-    href: '/services/whatsapp-bot-for-business',
-    description: 'Official WhatsApp API lead capture, booking & cart recovery',
+    description: 'Custom web applications, backend APIs, data architecture & technical SEO',
   },
   {
     label: 'ERP Management',
     href: '/services/erp-management',
-    description: 'Custom inventory, billing, HR & website-to-ERP automation',
+    description: 'Custom ERP & CRM modules, role permissions, billing & legacy sync',
+  },
+  {
+    label: 'WhatsApp Business API',
+    href: '/services/whatsapp-bot-for-business',
+    description: 'Official WhatsApp API integrations, webhooks & scoped AI workflows',
   },
   {
     label: 'Custom Dashboards',
     href: '/services/custom-dashboards',
-    description: 'Live executive KPI, ROAS & sales pipeline intelligence portals',
+    description: 'Custom business reporting portals, BI views & operational metrics',
+  },
+  {
+    label: 'Performance Marketing',
+    href: '/services/performance-marketing',
+    description: 'Supporting Meta & Google acquisition connected to tracked lead pipelines',
+  },
+  {
+    label: 'Social Media Marketing',
+    href: '/services/social-media-marketing',
+    description: 'Supporting LinkedIn B2B & Instagram brand channels for growth',
+  },
+  {
+    label: 'Branding & Creative',
+    href: '/services/branding-creative',
+    description: 'Supporting product positioning, interface copy & visual identity systems',
   },
 ];
 

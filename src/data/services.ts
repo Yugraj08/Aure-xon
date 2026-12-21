@@ -75,701 +75,725 @@ export interface FeaturedBlogPreview {
 export const SERVICES: readonly ServiceDefinition[] = [
   {
     index: '01',
-    slug: 'performance-marketing',
-    href: '/services/performance-marketing',
-    name: 'Performance Marketing',
-    shortTitle: 'Performance Ads',
-    eyebrow: '01 · ACQUISITION ENGINE',
-    headline: 'Performance marketing & paid acquisition built for measurable margin.',
+    slug: 'website-development',
+    href: '/services/website-development',
+    name: 'Website Development',
+    shortTitle: 'Custom Web, Software & APIs',
+    eyebrow: '01 · SOFTWARE & WEB ENGINEERING',
+    headline: 'Custom Website & Web Application Development',
     summary:
-      'Meta Ads, Google Search, Shopping, YouTube, and Google My Business campaigns wired to server-side CAPI tracking and instant lead capture.',
-    seoTitle: 'Performance Marketing Agency: Meta, Google Ads | Aurexon',
+      'Business websites, custom web applications, custom software engineering, and backend REST APIs built in Vadodara with clean data models, authentication, safe retries, and technical SEO.',
+    seoTitle: 'Website Development Company in Vadodara | Aurexon',
     seoDescription:
-      'Scale qualified leads and D2C ROAS with Meta CAPI, Google Search, Shopping, YouTube & GMB local campaigns built for lower CPA and fast conversion.',
+      'Custom website and web application development in Vadodara paired with custom software discovery, backend REST APIs, authentication, data models and technical SEO.',
     keywords: [
-      'performance marketing agency',
-      'Meta ads and Google ads management',
-      'Google My Business local lead generation',
-      'Facebook and Instagram ads agency India',
-      'Google Shopping and YouTube ads',
+      'website development company in Vadodara',
+      'custom web application development Vadodara',
+      'custom software development company',
+      'backend REST API development',
+      'Next.js and Shopify development India',
     ],
     deliverables: [
       {
-        title: 'Meta Ads (Facebook & Instagram)',
-        detail: 'Full-funnel prospect, retargeting, and dynamic catalog campaigns with Conversions API (CAPI) deduplication.',
+        title: 'Custom Business Websites & Web Applications',
+        detail:
+          'Responsive TypeScript and Next.js websites, client portals, and custom web apps engineered for crawlability, accessibility, and clean search structure.',
       },
       {
-        title: 'Google Search, Shopping & YouTube',
-        detail: 'High-intent exact-match search capture, Merchant Center feed sculpting, and YouTube demand generation.',
+        title: 'Custom Software Discovery & Architecture',
+        detail:
+          'Functional requirements mapping, relational database modeling, user role workflows, and phased build planning for tailor-made business software.',
       },
       {
-        title: 'Google My Business (GMB) Local Leads',
-        detail: 'Map-pack ranking, citation hygiene, call-tracking, and hyperlocal radius bidding for regional dominance.',
+        title: 'Backend & REST API Development',
+        detail:
+          'Documented REST APIs, token and session authentication, third-party system integrations, structured logging, and idempotent retry handling.',
       },
       {
-        title: 'Server-Side Conversion Tracking & Retargeting',
-        detail: 'First-party event pipelines, UTM attribution governance, and cross-channel creative testing sprints.',
+        title: 'Testing, E-Commerce & Technical SEO Foundations',
+        detail:
+          'Automated input and API contract verification, custom Shopify/WooCommerce integrations, semantic JSON-LD schema, and clean mobile layouts.',
       },
     ],
     process: [
       {
         step: '01',
-        title: 'Signal & Funnel Audit',
-        summary: 'Audit historical ad spend, pixel loss, landing speed, and CRM close rates to isolate wasted budget.',
+        title: 'Discovery & Data Architecture',
+        summary:
+          'Define functional requirements, database entities, API boundaries, authentication rules, and SEO route hierarchy before coding.',
       },
       {
         step: '02',
-        title: 'Server-Side Attribution Setup',
-        summary: 'Deploy Meta CAPI, Google Enhanced Conversions, and WhatsApp webhook events before scaling spend.',
+        title: 'Application & Backend API Engineering',
+        summary:
+          'Build accessible frontend interfaces alongside authenticated REST APIs, system integrations, and safe retry queues.',
       },
       {
         step: '03',
-        title: 'Weekly Creative & Bid Sprints',
-        summary: 'Pair fresh UGC hooks with granular audience bidding and daily ROAS/CPL threshold guardrails.',
+        title: 'Testing, Verification & Repository Handover',
+        summary:
+          'Run type checks, integration tests, mobile layout QA, and semantic verification before releasing into your owned repository.',
       },
     ],
     outcomes: [
-      { label: 'Event Match Quality', value: '9.1 / 10' },
-      { label: 'Target CPA Reduction', value: '28% – 42%' },
-      { label: 'Attribution Window', value: 'Real-Time' },
+      { label: 'Core Scope', value: 'Web Apps + REST APIs' },
+      { label: 'Engineering Rigor', value: 'Auth + Retries + Tests' },
+      { label: 'Repository Control', value: '100% Client Owned' },
     ],
     faqs: [
       {
-        question: 'How do Meta CAPI and server-side tracking reduce cost per lead?',
+        question: 'Does Aurexon build both business websites and custom backend web applications?',
         answer:
-          'Browser pixels lose 20% to 35% of conversion signals due to iOS privacy limits and ad blockers. Server-side Meta Conversions API sends verified CRM and WhatsApp lead events directly back to Meta, allowing the bidding algorithm to optimize for buyers rather than low-intent clicks.',
+          'Yes. From our Vadodara office we engineer fast static/SSR business websites as well as full-stack custom software applications complete with databases, REST APIs, authentication, and internal or customer-facing portals.',
       },
       {
-        question: 'When should a business combine Google Search Ads with Meta Ads?',
+        question: 'What is included in your backend and REST API engineering?',
         answer:
-          'Google Search captures existing high-intent buyers actively searching for your service, while Meta creates demand and retargets visitors visually. Running both shares intent data so cold Meta traffic is captured on branded search and search visitors convert via social proof retargeting.',
+          'We design normalized data models, documented REST endpoints, input validation schemas, authentication and role-based access checks, third-party integrations, safe idempotent retries, and automated tests.',
       },
       {
-        question: 'How do you optimize Google My Business for high-intent local enquiries?',
+        question: 'How do you scope a custom software project before development starts?',
         answer:
-          'We align primary and secondary GMB categories, structure localized service catalogs, enforce weekly geo-tagged updates and review velocity workflows, and connect GMB click-to-call and messaging directly to tracked lead pipelines.',
+          'Every custom software build begins with a discovery phase mapping user roles, edge cases, existing spreadsheets or tools, API dependencies, and milestone deliverables so scope stays transparent.',
       },
       {
-        question: 'How do you test ad creatives without wasting budget?',
+        question: 'When should a business choose a custom web application vs. Shopify or WooCommerce?',
         answer:
-          'We isolate opening 3-second hooks, core offers, and CTA formats in structured testing batches—scaling winners strictly against verified CRM/WhatsApp lead quality rather than vanity clicks.',
+          'Choose custom application engineering for bespoke B2B workflows, portals, ERP/CRM frontends, or custom software tools. Choose Shopify or WooCommerce when standard retail SKU catalogs and off-the-shelf payment apps fit best, paired with custom API integrations where needed.',
       },
       {
-        question: 'Can you integrate paid lead forms directly into WhatsApp or our CRM?',
+        question: 'Can you connect new web apps to our existing ERP, CRM, or accounting tools?',
         answer:
-          'Yes. Every Meta Lead Form, Google Search call/form, and landing page submission triggers instant WhatsApp qualification and syncs UTM attribution into your CRM or ERP.',
+          'Yes. We design clean webhook and REST integration layers so web forms, customer portals, and e-commerce orders exchange validated records with your existing systems.',
       },
       {
-        question: 'What reporting cadence do clients receive for Meta and Google Ads?',
+        question: 'How do you ensure technical SEO and AI search readability on websites you build?',
         answer:
-          'Beyond weekly optimization notes, you get live access to blended ROAS, CPA, and pipeline conversion telemetry rather than static end-of-month PDFs.',
+          'We output clean pre-rendered HTML with single clear H1 headings, descriptive meta titles and descriptions, self-canonicals, semantic Service/FAQPage/BreadcrumbList JSON-LD, and mobile-accessible navigation.',
       },
       {
-        question: 'What minimum monthly ad budget works best with Aurexon?',
+        question: 'Who owns the source code, database schemas, and cloud infrastructure?',
         answer:
-          'We structure campaigns efficiently for growth-stage SMEs and scaling D2C brands alike, ensuring tracking hygiene and landing conversion speed are fixed before scaling daily spend.',
+          'Your company retains complete ownership of all Git repositories, source code, schemas, domains, and cloud hosting accounts from day one.',
       },
     ],
-    complementarySlugs: ['website-development', 'branding-creative'],
+    complementarySlugs: ['erp-management', 'custom-dashboards'],
     featuredCaseStudySlug: 'd2c-roas-and-checkout-velocity',
   },
   {
     index: '02',
-    slug: 'social-media-marketing',
-    href: '/services/social-media-marketing',
-    name: 'Social Media Marketing',
-    shortTitle: 'Social & Demand',
-    eyebrow: '02 · ORGANIC AUTHORITY',
-    headline: 'Social media marketing for LinkedIn, Instagram Reels & brand demand.',
-    summary:
-      'End-to-end monthly social management, executive LinkedIn B2B positioning, Instagram Reels production systems, and creator partnerships.',
-    seoTitle: 'Social Media Marketing: Reels & LinkedIn B2B | Aurexon',
-    seoDescription:
-      'End-to-end social media management, B2B LinkedIn authority, Instagram Reels strategy, content calendars, and creator collabs for inbound sales.',
-    keywords: [
-      'social media marketing agency',
-      'Instagram Reels marketing strategy',
-      'B2B LinkedIn content management',
-      'social media management and content calendar',
-      'influencer marketing agency',
-    ],
-    deliverables: [
-      {
-        title: 'LinkedIn B2B Executive Marketing',
-        detail: 'Founder ghostwriting, carousel playbooks, and decision-maker outreach sequences built for enterprise trust.',
-      },
-      {
-        title: 'Instagram & Facebook Growth Systems',
-        detail: 'Editorial grid direction, Reels hooks, story conversion sequences, and DM keyword triggers.',
-      },
-      {
-        title: 'Short-Form Reels Strategy & Calendars',
-        detail: 'Monthly scripting, retention pacing, motion typography templates, and batch shooting briefs.',
-      },
-      {
-        title: 'Community & Influencer Collaborations',
-        detail: 'Creator vetting, whitelisting rights negotiation, and measurable promo-code or UTM attribution.',
-      },
-    ],
-    process: [
-      {
-        step: '01',
-        title: 'Voice & Pillar Architecture',
-        summary: 'Define 4 core content pillars aligned with buyer objections, product proof, and category authority.',
-      },
-      {
-        step: '02',
-        title: '30-Day Production Calendar',
-        summary: 'Batch script hooks, design carousels, and approve monthly publishing queues in one review cycle.',
-      },
-      {
-        step: '03',
-        title: 'DM & Inbound Pipeline Routing',
-        summary: 'Convert engagement spikes into qualified profile visits, WhatsApp conversations, and discovery calls.',
-      },
-    ],
-    outcomes: [
-      { label: 'Publishing Cadence', value: '16–24 / mo' },
-      { label: 'Hook Retention Target', value: '> 38% 3s' },
-      { label: 'Inbound Channel Focus', value: 'LI + IG' },
-    ],
-    faqs: [
-      {
-        question: 'How do short-form Reels and LinkedIn content drive inbound sales?',
-        answer:
-          'Reels expand top-of-funnel discovery among problem-aware audiences, while LinkedIn builds authority with founders and procurement leads. Each post funnels attention into clear DM triggers, case-study links, or WhatsApp consultation flows.',
-      },
-      {
-        question: 'What is included in end-to-end monthly social media management?',
-        answer:
-          'Every retainer covers strategy, monthly content calendars, copywriting, carousel and static design, Reels editing guidelines, scheduled publishing, community response playbooks, and monthly attribution reporting.',
-      },
-      {
-        question: 'How do you measure ROI from organic social and influencer collabs?',
-        answer:
-          'Beyond reach and saves, we track profile-to-site UTM clicks, branded search lift, DM-to-lead conversion rates, creator discount usage, and top-performing organic hooks promoted directly into paid Meta ads.',
-      },
-      {
-        question: 'Do you handle founder ghostwriting on LinkedIn?',
-        answer:
-          'Yes. We interview founders briefly each month and transform operational insights, client wins, and industry breakdowns into high-authority LinkedIn posts and carousels.',
-      },
-      {
-        question: 'How many Reels and posts are typically shipped per month?',
-        answer:
-          'Most retainers ship 16 to 24 coordinated assets per month across LinkedIn, Instagram Reels, carousels, and story conversion sequences.',
-      },
-      {
-        question: 'Can top-performing organic Reels be boosted into paid Meta campaigns?',
-        answer:
-          'Yes. Organic Reels with strong 3-second retention and save rates are promoted directly into Meta Ads Manager as proven top-of-funnel winners.',
-      },
-      {
-        question: 'Do we review and approve the content calendar before publishing?',
-        answer:
-          'Yes. Every 30-day calendar, script batch, and visual carousel is reviewed and approved in one streamlined cycle ahead of scheduled publishing.',
-      },
-    ],
-    complementarySlugs: ['branding-creative', 'performance-marketing'],
-    featuredCaseStudySlug: 'b2b-linkedin-and-whatsapp-pipeline',
-  },
-  {
-    index: '03',
-    slug: 'branding-creative',
-    href: '/services/branding-creative',
-    name: 'Branding & Creative',
-    shortTitle: 'Brand & UGC',
-    eyebrow: '03 · VISUAL POSITIONING',
-    headline: 'Branding & creative systems engineered for identity and lower CPA.',
-    summary:
-      'Category-defining visual guidelines, conversion copy frameworks, high-converting static ads, and UGC video creative built for performance.',
-    seoTitle: 'Branding & Creative Studio | UGC Ad Creatives | Aurexon',
-    seoDescription:
-      'Complete brand identity systems, UGC ad creative production, static and video ad testing, and conversion messaging frameworks that lift ROAS and trust.',
-    keywords: [
-      'branding and creative agency',
-      'UGC ad creative production',
-      'high-converting static and video ad creatives',
-      'brand identity and messaging framework',
-      'visual brand guidelines studio',
-    ],
-    deliverables: [
-      {
-        title: 'Brand Identity & Positioning',
-        detail: 'Logomarks, typography hierarchy, color systems, and architectural visual guidelines built for digital scale.',
-      },
-      {
-        title: 'Static & UGC Ad Creatives',
-        detail: 'Modular 3-second visual hooks, native creator scripts, comparison statics, and offer-led motion variations.',
-      },
-      {
-        title: 'Copy & Messaging Frameworks',
-        detail: 'Value proposition matrices, objection-busting headlines, and landing page wireframes grounded in buyer research.',
-      },
-      {
-        title: 'Design System & Packaging Guidelines',
-        detail: 'Reusable Figma tokens, social templates, pitch decks, and print/digital brand books.',
-      },
-    ],
-    process: [
-      {
-        step: '01',
-        title: 'Market & Competitor Teardown',
-        summary: 'Map category visual clichés so your brand occupies distinct, high-trust territory.',
-      },
-      {
-        step: '02',
-        title: 'Identity & Messaging Build',
-        summary: 'Craft the core visual mark, typographic voice, and conversion narrative across web and ads.',
-      },
-      {
-        step: '03',
-        title: 'Creative Testing Matrix',
-        summary: 'Ship multi-angle ad packs with modular hooks, bodies, and CTAs ready for live media testing.',
-      },
-    ],
-    outcomes: [
-      { label: 'Creative Hook Variants', value: '12+ / batch' },
-      { label: 'CTR Lift Benchmark', value: '1.8x – 2.4x' },
-      { label: 'Design Handoff', value: 'Figma + SVG' },
-    ],
-    faqs: [
-      {
-        question: 'Why do custom UGC and hook-tested creatives lower Meta/Google CPA?',
-        answer:
-          'Modern ad algorithms target buyers primarily through creative engagement signals. Testing 3 distinct opening hooks against clear product proof raises thumb-stop ratio and click-through rate, lowering CPMs and cost per acquisition.',
-      },
-      {
-        question: 'What deliverables are included in a complete brand identity system?',
-        answer:
-          'You receive vector logo lockups, color and contrast tokens, primary and display typography pairings, brand voice rules, social and ad templates, and a comprehensive digital brand guideline book.',
-      },
-      {
-        question: 'How do messaging frameworks improve landing page conversion rates?',
-        answer:
-          'Instead of vague slogans, structured messaging puts the buyer problem, architectural proof, deliverables, and risk reversal above the fold—matching the exact promise made in your ads.',
-      },
-      {
-        question: 'Do you design static ad packs as well as short-form video creatives?',
-        answer:
-          'Yes. Every creative sprint can combine comparison statics, offer-led carousel graphics, and UGC/founder video hooks formatted for Meta, LinkedIn, and YouTube.',
-      },
-      {
-        question: 'Will we receive editable Figma files and vector brand assets?',
-        answer:
-          'Yes. You receive full ownership of SVG logos, Figma component tokens, typography rules, social templates, and ad creative source files.',
-      },
-      {
-        question: 'Can Aurexon refresh an existing brand without losing customer recognition?',
-        answer:
-          'Yes. We evolve typography, color contrast, visual hierarchy, and messaging clarity while preserving recognizable equity from your existing mark.',
-      },
-      {
-        question: 'How fast can a creative testing batch go live for paid ads?',
-        answer:
-          'Once positioning is locked, a 12-variant creative hook batch typically moves from brief to ad-ready export within 7 to 10 business days.',
-      },
-    ],
-    complementarySlugs: ['performance-marketing', 'website-development'],
-    featuredCaseStudySlug: 'd2c-roas-and-checkout-velocity',
-  },
-  {
-    index: '04',
-    slug: 'website-development',
-    href: '/services/website-development',
-    name: 'Website Development',
-    shortTitle: 'Web Engineering',
-    eyebrow: '04 · DIGITAL FLAGSHIP',
-    headline: 'Website development for businesses and e-commerce',
-    summary:
-      'Custom Next.js business platforms, high-converting landing pages, and Shopify or WooCommerce stores engineered for SEO, AEO, Core Web Vitals, and conversion.',
-    seoTitle: 'Custom Website Development & Shopify Agency | Aurexon',
-    seoDescription:
-      'Fast SEO-optimized custom websites, Next.js static builds, Shopify & WooCommerce stores, and high-converting landing pages built in Vadodara, India.',
-    keywords: [
-      'custom website development agency',
-      'Shopify and WooCommerce store development',
-      'high-converting landing page design',
-      'fast SEO-optimized web development',
-      'web development company in Vadodara India',
-    ],
-    deliverables: [
-      {
-        title: 'Custom Business Websites (Next.js)',
-        detail: 'Pre-rendered static HTML architecture, zero layout shift, structured JSON-LD schema, and bespoke dark/light UI.',
-      },
-      {
-        title: 'High-Converting Landing Pages',
-        detail: 'Message-matched paid traffic destinations engineered for sub-second mobile LCP and frictionless lead capture.',
-      },
-      {
-        title: 'Shopify & WooCommerce Stores',
-        detail: 'Custom storefront themes, bundle upsells, COD/UPI checkout optimization, and WhatsApp cart triggers.',
-      },
-      {
-        title: 'Speed, Mobile SEO, AEO & GEO',
-        detail: 'Technical crawl hygiene, FAQ/Service schema, AI Answer Engine readability, and local regional SEO landing pages.',
-      },
-    ],
-    process: [
-      {
-        step: '01',
-        title: 'Information Architecture & SEO Map',
-        summary: 'Structure every URL, heading hierarchy, internal link pathway, and schema block before coding.',
-      },
-      {
-        step: '02',
-        title: 'Performance-First Engineering',
-        summary: 'Build with strict TypeScript, static HTML rendering, compressed WebP imagery, and zero render-blocking scripts.',
-      },
-      {
-        step: '03',
-        title: 'CWV Audit & CRM Integration',
-        summary: 'Verify LCP, TBT, CLS, analytics tags, and direct form/WhatsApp webhook sync before launch.',
-      },
-    ],
-    outcomes: [
-      { label: 'Target LCP', value: '< 1.8 sec' },
-      { label: 'Layout Shift (CLS)', value: '0.00' },
-      { label: 'HTML Crawlability', value: '100% SSR/SSG' },
-    ],
-    faqs: [
-      {
-        question: 'Why do Core Web Vitals (LCP, TBT, CLS) directly impact Google rankings and ad ROAS?',
-        answer:
-          'Google uses Core Web Vitals as an organic ranking signal and factors landing page experience into Quality Score. Every second of mobile delay drops conversion rate sharply, meaning faster pages directly reduce both CPC and wasted ad clicks.',
-      },
-      {
-        question: 'When should a business choose a custom-coded website vs. Shopify or WooCommerce?',
-        answer:
-          'Choose custom Next.js engineering for B2B authority sites, lead-gen funnels, and bespoke web portals requiring top speed and SEO control. Choose Shopify or WooCommerce when managing multi-SKU D2C catalogs, shipping rules, and native payment gateways.',
-      },
-      {
-        question: 'How long does it take to build and launch an SEO-ready website?',
-        answer:
-          'Focused high-converting landing pages ship in 10 to 14 days, while complete multi-route corporate architectures or custom e-commerce storefronts typically launch within 3 to 5 weeks.',
-      },
-      {
-        question: 'Are Aurexon websites optimized for AI search and Answer Engine Optimization (AEO)?',
-        answer:
-          'Yes. We ship pre-rendered HTML, structured JSON-LD schema (Service, FAQPage, Organization, BreadcrumbList), llms.txt, and clean semantic headings so both Google and AI engines parse every page accurately.',
-      },
-      {
-        question: 'Can you integrate WhatsApp widgets, CRMs, and ERP webhooks into our site?',
-        answer:
-          'Yes. Every form, checkout event, and Click-to-WhatsApp trigger connects straight into your CRM, WhatsApp Cloud API bot, and ERP backend.',
-      },
-      {
-        question: 'Do you support Shopify and WooCommerce speed optimization as well?',
-        answer:
-          'Yes. We strip render-blocking apps, optimize Liquid/theme assets, compress media, and streamline COD/UPI checkouts to lift mobile conversion rates.',
-      },
-      {
-        question: 'Who owns the source code and hosting after launch?',
-        answer:
-          'Your company retains 100% ownership of the Git repository, domain, Vercel/cloud hosting, and all design assets.',
-      },
-    ],
-    complementarySlugs: ['performance-marketing', 'whatsapp-bot-for-business'],
-    featuredCaseStudySlug: 'd2c-roas-and-checkout-velocity',
-  },
-  {
-    index: '05',
-    slug: 'whatsapp-bot-for-business',
-    href: '/services/whatsapp-bot-for-business',
-    name: 'WhatsApp Bot for Business',
-    shortTitle: 'WhatsApp API',
-    eyebrow: '05 · CONVERSATIONAL AUTOMATION',
-    headline: 'Official WhatsApp Business API bots that qualify, book & sync 24/7.',
-    summary:
-      'Eliminate slow manual follow-ups with automated lead qualification, instant appointment booking, cart recovery, and ERP webhook sync.',
-    seoTitle: 'WhatsApp Bot for Business & API Integration | Aurexon',
-    seoDescription:
-      'Automate lead qualification, appointment booking, abandoned cart recovery, and CRM/ERP webhook sync with official WhatsApp Business API bot engineering.',
-    keywords: [
-      'WhatsApp bot for business',
-      'WhatsApp Business API integration',
-      'custom WhatsApp chatbot development',
-      'automated WhatsApp lead generation',
-      'WhatsApp CRM and ERP automation',
-    ],
-    deliverables: [
-      {
-        title: 'Official WhatsApp Business API Setup',
-        detail: 'Meta Business verification, green-tick readiness, approved template workflows, and compliant opt-in governance.',
-      },
-      {
-        title: 'Automated Lead Qualification Flows',
-        detail: 'Instant Click-to-WhatsApp ad responses capturing budget, service scope, location, and timeline in under 60 seconds.',
-      },
-      {
-        title: 'Appointment Booking & Cart Recovery',
-        detail: 'Calendar slot confirmations, automated reminders, and multi-step Shopify/WooCommerce abandoned cart nudges.',
-      },
-      {
-        title: 'CRM & ERP Webhook Sync',
-        detail: 'Two-way API integration pushing qualified transcripts, order updates, and invoices directly into your ERP.',
-      },
-    ],
-    process: [
-      {
-        step: '01',
-        title: 'Conversation & Routing Blueprint',
-        summary: 'Map buyer decision trees, escalation triggers to human sales reps, and multilingual prompt logic.',
-      },
-      {
-        step: '02',
-        title: 'API & Template Engineering',
-        summary: 'Connect Meta Cloud API webhooks, interactive list/button payloads, and verified utility templates.',
-      },
-      {
-        step: '03',
-        title: 'CRM / ERP Sync & Live QA',
-        summary: 'Test edge-case inputs, fallback handoffs, and real-time record creation inside your backend systems.',
-      },
-    ],
-    outcomes: [
-      { label: 'First Response Speed', value: '< 3 sec' },
-      { label: 'Cart Recovery Lift', value: '18% – 27%' },
-      { label: 'Lead Sync Accuracy', value: '100% API' },
-    ],
-    faqs: [
-      {
-        question: 'How does an official WhatsApp Business API bot differ from the free WhatsApp Business app?',
-        answer:
-          'The free app is tied to one phone, allows only basic away messages, and risks bans during high-volume broadcasts. The official WhatsApp Business API runs on cloud servers with multi-agent inboxes, interactive buttons, webhook integrations, and Meta-compliant automation.',
-      },
-      {
-        question: 'Can a WhatsApp bot qualify leads, book calls, and sync directly into our ERP?',
-        answer:
-          'Yes. Our API workflows ask structured qualification questions, check live calendar availability or product stock, and immediately create a tagged lead, quotation, or ticket inside your CRM or custom ERP via webhooks.',
-      },
-      {
-        question: 'How does WhatsApp automation recover abandoned e-commerce carts?',
-        answer:
-          'When a shopper drops off at checkout, your store webhook triggers a timed WhatsApp reminder containing their cart summary, COD/UPI quick-checkout link, and instant FAQ support—typically recovering 18% to 27% of lost carts.',
-      },
-      {
-        question: 'Can human sales reps jump into a WhatsApp conversation anytime?',
-        answer:
-          'Yes. Once the bot qualifies budget, location, and intent, it routes the thread with full context into a shared multi-agent inbox for seamless human handoff.',
-      },
-      {
-        question: 'Do you handle Meta Business verification and green-tick readiness?',
-        answer:
-          'Yes. We guide Meta Business Manager verification, Cloud API phone provisioning, and utility/marketing template approvals end-to-end.',
-      },
-      {
-        question: 'Can the WhatsApp bot send automated order confirmations and GST invoices?',
-        answer:
-          'Yes. Connected to your store or ERP webhook, the bot automatically dispatches order confirmations, tracking links, and PDF invoices on WhatsApp.',
-      },
-      {
-        question: 'How fast does the WhatsApp bot respond to incoming leads?',
-        answer:
-          'Cloud API webhooks respond in under 3 seconds 24/7, ensuring zero lead decay from late-night or weekend ad clicks.',
-      },
-    ],
-    complementarySlugs: ['erp-management', 'custom-dashboards'],
-    featuredCaseStudySlug: 'b2b-linkedin-and-whatsapp-pipeline',
-  },
-  {
-    index: '06',
     slug: 'erp-management',
     href: '/services/erp-management',
     name: 'ERP Management',
-    shortTitle: 'ERP Systems',
-    eyebrow: '06 · OPERATIONS BACKBONE',
-    headline: 'Replace fragmented spreadsheets with unified ERP operations.',
+    shortTitle: 'Custom ERP & CRM Systems',
+    eyebrow: '02 · ERP, CRM & CORE OPERATIONS',
+    headline: 'Custom ERP Software for Business Operations',
     summary:
-      'Custom ERP setup and management uniting inventory, GST/tax billing, HR workflows, website orders, and WhatsApp leads under strict role access.',
-    seoTitle: 'Custom ERP Development & Management Services | Aurexon',
+      'Custom ERP and CRM software built in Vadodara to unite lead and customer workflows, role-based access, inventory, billing, records, notifications, and reporting.',
+    seoTitle: 'Custom ERP Development in Vadodara | Aurexon',
     seoDescription:
-      'Custom ERP setup and management for SMEs: inventory, billing, HR modules, website & WhatsApp lead-to-ERP sync, data migration, and staff onboarding.',
+      'Custom ERP and CRM development in Vadodara covering inventory, billing, lead and customer workflows, role-based access, notifications and operational reporting.',
     keywords: [
-      'ERP implementation and management services',
-      'custom ERP development for SMEs',
-      'inventory and billing ERP automation',
-      'website and WhatsApp to ERP integration',
+      'custom ERP development in Vadodara',
+      'custom ERP software for business operations',
+      'custom CRM workflow development',
+      'role-based ERP inventory and billing system',
     ],
     deliverables: [
       {
-        title: 'Custom ERP Setup & Architecture',
-        detail: 'Tailored ERPNext/Odoo or bespoke cloud ERP modules configured around your exact operational SOPs.',
+        title: 'Custom ERP Modules (Inventory, Billing & Operations)',
+        detail:
+          'Structured multi-location stock ledgers, purchase and sales workflows, GST/tax invoicing, approvals, and vendor or production records.',
       },
       {
-        title: 'Inventory, Billing & HR Modules',
-        detail: 'Real-time multi-warehouse stock ledgers, automated invoicing, purchase orders, payroll, and attendance tracking.',
+        title: 'CRM Lead & Customer Workflows',
+        detail:
+          'Lead assignment, deal stage tracking, quotation generation, follow-up reminders, support history, and internal alert notifications.',
       },
       {
-        title: 'Website & WhatsApp Lead-to-ERP Sync',
-        detail: 'Zero manual re-entry: online orders, quote requests, and WhatsApp leads flow straight into sales pipelines.',
+        title: 'Role-Based Access Control & Audit Records',
+        detail:
+          'Department-level permissions (RBAC), approval gates, searchable record histories, and validation rules that prevent silent data drift.',
       },
       {
-        title: 'Role Permissions & Team Onboarding',
-        detail: 'Department-level approval gates, audit logs, clean spreadsheet migration, and hands-on staff training.',
+        title: 'Legacy Data Migration & System Integrations',
+        detail:
+          'Structured cleansing of Excel/CSV masters plus REST API and webhook bridges linking websites, storefronts, WhatsApp, and accounting tools.',
       },
     ],
     process: [
       {
         step: '01',
-        title: 'Workflow & Bottleneck Mapping',
-        summary: 'Shadow finance, warehouse, and sales teams to eliminate duplicate spreadsheet entry and approval delays.',
+        title: 'Workflow, Role & Bottleneck Mapping',
+        summary:
+          'Review sales, operations, warehouse, and finance workflows to map user roles, approvals, and duplicate spreadsheet entries.',
       },
       {
         step: '02',
-        title: 'Data Cleansing & Module Build',
-        summary: 'Sanitize legacy SKU, vendor, and ledger sheets before configuring automated tax, stock, and CRM rules.',
+        title: 'Data Model, Migration & CRM/ERP Build',
+        summary:
+          'Clean SKU, customer, and ledger tables in staging while building validated ERP, CRM, and notification modules.',
       },
       {
         step: '03',
-        title: 'API Sync & Staff Rollout',
-        summary: 'Connect web/WhatsApp webhooks, enforce role-based access, and run department training sprints.',
+        title: 'API Integration, Testing & Team Onboarding',
+        summary:
+          'Connect web forms, messaging APIs, and reporting views, verify role permissions, and train staff for smooth cutover.',
       },
     ],
     outcomes: [
-      { label: 'Manual Entry Saved', value: '18+ hrs/wk' },
-      { label: 'Stock Visibility', value: 'Multi-Site Live' },
-      { label: 'Access Governance', value: 'RBAC + Logs' },
+      { label: 'Workflow Scope', value: 'ERP + CRM + RBAC' },
+      { label: 'Data Governance', value: 'Role Access + Audit Logs' },
+      { label: 'System Sync', value: 'Bi-Directional APIs' },
     ],
     faqs: [
       {
-        question: 'When should a growing company replace Excel spreadsheets with a custom ERP?',
+        question: 'When should a business move from spreadsheets to custom ERP or CRM software?',
         answer:
-          'Once multiple teams edit disconnected sheets for stock, quotations, and invoices—causing stockouts, delayed billing, or lost leads—an ERP becomes essential to enforce a single source of truth.',
+          'When sales, inventory, and finance teams maintain separate spreadsheets, re-enter website or WhatsApp enquiries manually, or lack visibility into approvals and stock balances, custom ERP and CRM software establishes one reliable record system.',
       },
       {
-        question: 'Can our website orders, Shopify store, and WhatsApp leads sync automatically into our ERP?',
+        question: 'Do you build custom CRM workflows alongside ERP modules?',
         answer:
-          'Yes. We build bidirectional API connectors so every website enquiry, e-commerce order, and qualified WhatsApp conversation generates an ERP lead, sales order, and inventory reservation automatically.',
+          'Yes. We build lead intake, stage pipelines, customer records, quotation approvals, task notifications, and operational reports so CRM customer workflows flow straight into billing and fulfillment.',
       },
       {
-        question: 'How do you handle data migration and staff training during ERP rollout?',
+        question: 'Can you integrate with an existing ERP or accounting platform instead of replacing everything?',
         answer:
-          'We clean and validate legacy CSV/Excel masters in staging first, run parallel verification before cutover, and deliver role-specific SOP videos and live onboarding sessions for your operations team.',
+          'Yes. When an existing ERP works well for finance or accounting, we build API integrations, custom web portals, and CRM or workflow modules that sync cleanly with your core system.',
       },
       {
-        question: 'Do you build on ERPNext/Odoo or custom cloud ERP architectures?',
+        question: 'How does role-based access control protect sensitive company records?',
         answer:
-          'We recommend the best fit for your workflow complexity—deploying tailored ERPNext/Odoo stacks or bespoke Next.js + PostgreSQL operational portals when custom rules demand it.',
+          'Each staff member receives permissions scoped to their department and role—separating warehouse operations, sales follow-up, approval authorities, and financial reporting, backed by audit trails.',
       },
       {
-        question: 'Can department heads have strict approval gates and role permissions?',
+        question: 'How do you handle migrating historical Excel data without disrupting daily work?',
         answer:
-          'Yes. Granular RBAC ensures warehouse staff, sales reps, finance controllers, and founders only view and approve actions relevant to their role, backed by audit logs.',
+          'We deduplicate and validate legacy SKU, customer, and vendor sheets in a staging environment, run reconciliation checks alongside your team, and schedule cutover only after records align.',
       },
       {
-        question: 'Does the ERP support multi-warehouse inventory and GST billing?',
+        question: 'Can ERP and CRM events trigger automated notifications and reports?',
         answer:
-          'Yes. Stock transfers, reorder thresholds, purchase orders, vendor ledgers, and tax-compliant invoicing are tracked in real time across locations.',
+          'Yes. Custom notifications can alert teams on low inventory, pending approvals, overdue follow-ups, or order updates via email, dashboard flags, or official WhatsApp API templates.',
       },
       {
-        question: 'How long does a typical SME ERP implementation take?',
+        question: 'Do you support on-site and remote collaboration from Vadodara?',
         answer:
-          'Core inventory, billing, and web/WhatsApp lead sync modules typically go live in 4 to 6 weeks via phased weekly rollouts.',
+          'Yes. Our engineering team is based on Vasna Road in Vadodara for local discovery and onboarding workshops, and works remotely with businesses across India and abroad.',
       },
     ],
-    complementarySlugs: ['custom-dashboards', 'whatsapp-bot-for-business'],
+    complementarySlugs: ['custom-dashboards', 'website-development'],
     featuredCaseStudySlug: 'sme-spreadsheet-to-erp-unification',
   },
   {
-    index: '07',
-    slug: 'custom-dashboards',
-    href: '/services/custom-dashboards',
-    name: 'Custom Dashboards',
-    shortTitle: 'BI Dashboards',
-    eyebrow: '07 · EXECUTIVE INTELLIGENCE',
-    headline: 'Custom KPI dashboards & BI portals built for decisive leadership.',
+    index: '03',
+    slug: 'whatsapp-bot-for-business',
+    href: '/services/whatsapp-bot-for-business',
+    name: 'WhatsApp Business API',
+    shortTitle: 'API Integrations & AI Workflows',
+    eyebrow: '03 · API INTEGRATIONS & AI AUTOMATION',
+    headline: 'WhatsApp Business API Integration & Automation',
     summary:
-      'Consolidate Meta Ads, Google Ads, CRM pipelines, inventory velocity, and financial cashflow into one role-secured real-time portal.',
-    seoTitle: 'Custom Dashboard Development & BI KPI Portals | Aurexon',
+      'Official WhatsApp Business API integrations and scoped AI workflow automation—combining webhook sync, document processing, privacy controls, and human review.',
+    seoTitle: 'WhatsApp Business API Integration | Aurexon',
     seoDescription:
-      'Real-time executive KPI dashboards, multi-channel ROAS portals, sales pipeline tracking, and ERP inventory/cashflow views with role-based access control.',
+      'Official WhatsApp Business API integration, CRM/ERP webhook sync, and scoped AI workflow automation with document processing, privacy rules and human review.',
     keywords: [
-      'custom dashboard development',
-      'real-time business intelligence dashboard',
-      'executive KPI and sales pipeline portal',
-      'multi-channel marketing ROAS dashboard',
+      'WhatsApp Business API integration',
+      'WhatsApp automation and CRM sync',
+      'AI workflow automation Vadodara',
+      'document processing automation with human review',
     ],
     deliverables: [
       {
-        title: 'Executive KPI & Cashflow Portals',
-        detail: 'Daily margin, receivables, burn, and unit-economics snapshots tailored for founders and finance leads.',
+        title: 'Official WhatsApp Business API Integration',
+        detail:
+          'Meta Cloud API onboarding, approved message templates, interactive quick replies, and multi-agent team routing.',
       },
       {
-        title: 'Multi-Channel ROAS & Funnel Analytics',
-        detail: 'Blended Meta Ads, Google Ads, GA4, and closed-won CRM revenue in one unified attribution ledger.',
+        title: 'CRM & ERP Webhook Synchronization',
+        detail:
+          'Signed two-way REST webhooks with validation, idempotent deduplication, and safe retries syncing records into your CRM or ERP.',
       },
       {
-        title: 'Sales Pipeline & Rep Velocity Views',
-        detail: 'Stage aging, WhatsApp response SLAs, follow-up compliance, and deal-size forecasting.',
+        title: 'Scoped AI Workflows & Document Processing',
+        detail:
+          'Bounded AI classification, enquiry triage, and structured data extraction from uploaded invoices, forms, or messages.',
       },
       {
-        title: 'Role-Based Access & Automated Alerts',
-        detail: 'Granular department views, scheduled WhatsApp/email digest alerts, and threshold anomaly flags.',
+        title: 'Privacy Boundaries & Human Review Controls',
+        detail:
+          'Explicit confidence thresholds, PII handling rules, audit logs, and human-in-the-loop approval queues before critical updates or replies.',
+      },
+    ],
+    process: [
+      {
+        step: '01',
+        title: 'Workflow Scope & Guardrail Definition',
+        summary:
+          'Identify deterministic triggers, scoped AI extraction or routing steps, data privacy rules, and mandatory human checkpoints.',
+      },
+      {
+        step: '02',
+        title: 'Cloud API & Integration Engineering',
+        summary:
+          'Implement Meta Cloud API handlers, webhook signature verification, retry queues, and CRM/ERP payload mapping.',
+      },
+      {
+        step: '03',
+        title: 'Human Review Testing & Deployment',
+        summary:
+          'Validate edge cases, fallback routing, logging, and operator controls before going live with business workflows.',
+      },
+    ],
+    outcomes: [
+      { label: 'Automation Guardrails', value: 'Human Review + Logs' },
+      { label: 'Integration Hygiene', value: 'Signed + Safe Retries' },
+      { label: 'Data Boundaries', value: 'Scoped Privacy Rules' },
+    ],
+    faqs: [
+      {
+        question: 'How does the official WhatsApp Business API differ from the mobile WhatsApp Business app?',
+        answer:
+          'The mobile app ties communication to one physical device with limited automation. The official WhatsApp Business API runs through cloud webhooks supporting multi-agent inboxes, approved templates, interactive flows, and direct CRM or ERP integrations.',
+      },
+      {
+        question: 'What kind of AI automation does Aurexon build on top of APIs and workflows?',
+        answer:
+          'We focus on scoped, practical AI workflows—such as extracting structured fields from uploaded PDFs or purchase enquiries, categorizing support requests, and drafting summaries for team review—rather than unconstrained autonomous bots.',
+      },
+      {
+        question: 'How do you handle privacy and prevent AI mistakes in customer or ERP workflows?',
+        answer:
+          'Sensitive fields stay within scoped API boundaries with strict validation against database schemas. Unsure extractions, financial modifications, or sensitive replies route to a human review queue with audit logging before final execution.',
+      },
+      {
+        question: 'Can WhatsApp events create or update records in our CRM or ERP automatically?',
+        answer:
+          'Yes. Webhook handlers verify incoming payloads, retry cleanly on temporary downstream errors, and push qualified leads, ticket IDs, or approved status notifications between WhatsApp and your CRM/ERP.',
+      },
+      {
+        question: 'Can human agents take over a conversation from automated flows at any point?',
+        answer:
+          'Yes. Automated qualification collects initial context such as service category or order ID and routes seamlessly into your shared agent queue whenever a customer requests human help or hits an escalation condition.',
+      },
+      {
+        question: 'Do you assist with Meta Business Manager verification and template approvals?',
+        answer:
+          'Yes. We guide official API setup, phone number registration, webhook verification, and utility/notification template submissions end-to-end.',
+      },
+      {
+        question: 'Can AI document processing integrate with internal portals without WhatsApp?',
+        answer:
+          'Yes. We implement scoped document extraction and workflow automation inside web portals, internal dashboards, and REST backend pipelines based on your operational setup.',
+      },
+    ],
+    complementarySlugs: ['erp-management', 'website-development'],
+    featuredCaseStudySlug: 'b2b-linkedin-and-whatsapp-pipeline',
+  },
+  {
+    index: '04',
+    slug: 'custom-dashboards',
+    href: '/services/custom-dashboards',
+    name: 'Custom Dashboards',
+    shortTitle: 'BI & Reporting Software',
+    eyebrow: '04 · BUSINESS DASHBOARDS & BI',
+    headline: 'Custom Business Dashboards & Reporting Software',
+    summary:
+      'Custom reporting software and BI dashboards uniting ERP operations, CRM pipelines, web metrics, and financial summaries behind role-based permissions.',
+    seoTitle: 'Custom Dashboard Development & BI | Aurexon',
+    seoDescription:
+      'Custom business dashboards and reporting software developed in Vadodara—connecting ERP records, CRM pipelines, automated data pipelines and role-based permissions.',
+    keywords: [
+      'custom dashboard development Vadodara',
+      'custom business dashboards and reporting software',
+      'BI portal engineering',
+      'ERP and CRM analytics dashboard',
+    ],
+    deliverables: [
+      {
+        title: 'Operational & Executive Reporting Portals',
+        detail:
+          'Role-specific web dashboards aggregating ERP orders, stock balances, invoicing summaries, and operational SLA tracking.',
+      },
+      {
+        title: 'CRM Pipeline & Team Activity Views',
+        detail:
+          'Stage conversion breakdowns, lead follow-up aging, departmental workload views, and structured export tables.',
+      },
+      {
+        title: 'ETL & Multi-Source Integration Pipelines',
+        detail:
+          'Normalized backend sync jobs joining PostgreSQL/ERP tables, billing systems, WhatsApp webhooks, and optional ad feeds.',
+      },
+      {
+        title: 'Role-Based Access & Scheduled Digests',
+        detail:
+          'Strict role permissions, filter presets, anomaly threshold notifications, and clean CSV/PDF reporting exports.',
       },
     ],
     process: [
       {
         step: '01',
         title: 'Metric & Data Source Inventory',
-        summary: 'Define the exact north-star KPIs and map API connectors across ads, stores, CRMs, and ERPs.',
+        summary:
+          'Define decision metrics clearly and inspect exact schemas across ERP tables, CRMs, storefronts, or marketing platforms.',
       },
       {
         step: '02',
-        title: 'ETL Pipeline & Warehouse Modeling',
-        summary: 'Normalize currencies, SKU IDs, and UTM parameters so every department reads identical numbers.',
+        title: 'Normalization & API Aggregation',
+        summary:
+          'Reconcile identifiers, tax treatment, and date boundaries so departments work from one consistent dataset.',
       },
       {
         step: '03',
-        title: 'Portal Build & RBAC Hardening',
-        summary: 'Ship responsive, fast-loading interactive views secured by strict role permissions and audit trails.',
+        title: 'Portal UI, Alerts & Access Hardening',
+        summary:
+          'Build responsive dashboards, scheduled notification digests, and department-scoped permissions tested on real records.',
       },
     ],
     outcomes: [
-      { label: 'Reporting Latency', value: 'Live / 15m' },
-      { label: 'Connected Sources', value: 'Ads + ERP + CRM' },
-      { label: 'Security Model', value: 'Scoped RBAC' },
+      { label: 'Connected Sources', value: 'ERP + CRM + Web' },
+      { label: 'Access Security', value: 'Scoped RBAC Views' },
+      { label: 'Reporting Outputs', value: 'Portals + Exports' },
     ],
     faqs: [
       {
-        question: 'Can a custom dashboard unify live data from Meta Ads, Google Ads, CRM, and ERP?',
+        question: 'Can a custom dashboard pull data from our existing ERP, CRM, and database together?',
         answer:
-          'Yes. We build automated data pipelines that pull ad spend and clicks alongside actual CRM deal stages and ERP net revenue, giving you true blended ROAS rather than inflated platform-reported numbers.',
+          'Yes. We build scheduled sync jobs and backend aggregation endpoints that normalize IDs, dates, and statuses across ERPs, CRMs, billing tools, and web apps into one consistent dashboard.',
       },
       {
-        question: 'How do role-based access permissions protect sensitive financial data?',
+        question: 'How do role-based permissions work inside custom BI portals?',
         answer:
-          'Each user authenticates into scoped views: marketing managers see campaign CPA and creative metrics, sales leads see pipeline velocity, and only founders or finance controllers access gross margins and cashflow.',
+          'Authenticated users only see views and columns permitted for their role—so operations teams inspect dispatch metrics, sales managers track pipelines, and leadership reviews margin and cashflow summaries.',
       },
       {
-        question: 'Why replace manual weekly spreadsheet reports with real-time dashboards?',
+        question: 'Why build custom reporting software instead of assembling weekly spreadsheets?',
         answer:
-          'Manual Monday spreadsheets are outdated before the meeting starts and prone to copy-paste errors. Real-time dashboards surface ad fatigue, stockouts, or pipeline drops immediately so you act the same day.',
+          'Manual CSV exports take hours to clean and break when sheet formulas drift. Custom dashboards query validated data pipelines with uniform filters and traceable definitions.',
       },
       {
-        question: 'Can dashboards trigger automated WhatsApp or email alerts on anomalies?',
+        question: 'Can dashboards send automated notifications when thresholds change?',
         answer:
-          'Yes. We configure threshold alerts—such as CPA spikes, low warehouse stock, or overdue receivables—plus daily executive morning digests.',
+          'Yes. We can configure alert rules for low stock, pending approvals, or overdue receivables alongside scheduled email or WhatsApp summary digests.',
       },
       {
-        question: 'How often does data refresh inside an Aurexon BI portal?',
+        question: 'Can marketing performance data be combined alongside ERP and CRM numbers?',
         answer:
-          'Depending on your source APIs, webhooks stream in real time while ad-platform and ledger syncs refresh every 15 minutes.',
+          'Yes. Where supporting campaigns are running, ad spend and lead source data can sit beside CRM close stages and ERP invoicing so attribution matches booked business.',
       },
       {
-        question: 'Can we track sales rep response SLAs and follow-up velocity?',
+        question: 'Do we need a separate data warehouse before building a custom dashboard?',
         answer:
-          'Yes. Dashboards surface stage aging, WhatsApp first-reply times, follow-up compliance, and weighted revenue forecasts by rep.',
+          'Not necessarily. Depending on query volume, we design structured reporting tables, materialized views, or lightweight ETL pipelines alongside the dashboard frontend.',
       },
       {
-        question: 'Do we need an existing data warehouse before building a custom dashboard?',
+        question: 'Can teams export filtered data to CSV or PDF for accounting and board reviews?',
         answer:
-          'No. We design and deploy the ETL pipelines and normalized database layer alongside the frontend portal.',
+          'Yes. Views support structured filtering by date range, location, or owner alongside audit-friendly exports.',
       },
     ],
-    complementarySlugs: ['erp-management', 'performance-marketing'],
+    complementarySlugs: ['erp-management', 'website-development'],
     featuredCaseStudySlug: 'sme-spreadsheet-to-erp-unification',
+  },
+  {
+    index: '05',
+    slug: 'performance-marketing',
+    href: '/services/performance-marketing',
+    name: 'Performance Marketing',
+    shortTitle: 'Supporting Paid Growth',
+    eyebrow: '05 · SUPPORTING GROWTH',
+    headline: 'Supporting performance marketing wired to tracked lead pipelines',
+    summary:
+      'Supporting Meta Ads, Google Search, Shopping, and local lead campaigns integrated with server-side CAPI tracking and CRM follow-up.',
+    seoTitle: 'Performance Marketing Agency: Meta, Google Ads | Aurexon',
+    seoDescription:
+      'Supporting performance marketing across Meta Ads, Google Search, Shopping, YouTube & GMB connected with server-side tracking and CRM pipelines.',
+    keywords: [
+      'performance marketing agency',
+      'Meta ads and Google ads management',
+      'Google My Business local lead generation',
+      'server-side conversion tracking Meta CAPI',
+    ],
+    deliverables: [
+      {
+        title: 'Meta Ads (Facebook & Instagram)',
+        detail: 'Structured prospect, retargeting, and catalog campaigns paired with Conversions API (CAPI) event deduplication.',
+      },
+      {
+        title: 'Google Search, Shopping & YouTube',
+        detail: 'Intent-focused search capture, Merchant Center feed hygiene, and YouTube demand campaigns.',
+      },
+      {
+        title: 'Google Business Profile Local Visibility',
+        detail: 'Category hygiene, service catalogs, review workflows, and tracked enquiry routing for regional searches.',
+      },
+      {
+        title: 'Server-Side Conversion Tracking & CRM Sync',
+        detail: 'First-party event pipelines, UTM governance, and clean lead handoff into your CRM, WhatsApp, or ERP.',
+      },
+    ],
+    process: [
+      {
+        step: '01',
+        title: 'Tracking & Funnel Hygiene Review',
+        summary: 'Inspect conversion pixel accuracy, landing page compatibility, and CRM lead capture before increasing budget.',
+      },
+      {
+        step: '02',
+        title: 'Server-Side Attribution Wiring',
+        summary: 'Configure Meta CAPI, Google Enhanced Conversions, and clean UTM mapping into downstream software.',
+      },
+      {
+        step: '03',
+        title: 'Iterative Creative & Bid Management',
+        summary: 'Refine keyword match types, creative testing, and audience exclusions against real CRM pipeline quality.',
+      },
+    ],
+    outcomes: [
+      { label: 'Tracking Setup', value: 'Server CAPI + UTM' },
+      { label: 'Core Channels', value: 'Meta · Google · GMB' },
+      { label: 'Downstream Sync', value: 'Direct CRM Handoff' },
+    ],
+    faqs: [
+      {
+        question: 'How do Meta CAPI and server-side tracking improve campaign signal quality?',
+        answer:
+          'Browser scripts frequently drop events due to privacy controls and script blockers. Sending verified server-side lead or purchase events directly from your web backend provides cleaner signal continuity for optimization.',
+      },
+      {
+        question: 'When should a business pair Google Search Ads with Meta Ads?',
+        answer:
+          'Google Search captures buyers actively looking for a solution, while Meta introduces products and retargets site visitors visually. Coordinating UTM tracking across both avoids blind attribution gaps.',
+      },
+      {
+        question: 'How do you connect ad leads cleanly into WhatsApp or CRM software?',
+        answer:
+          'Because Aurexon builds web backends and integrations primarily, ad form submissions and landing page leads route cleanly via webhooks into CRM pipelines or official WhatsApp API flows.',
+      },
+      {
+        question: 'How do you test creatives without unnecessary ad waste?',
+        answer:
+          'We isolate opening hooks, offers, and landing destinations in structured test sets and evaluate results against qualified CRM stages rather than clicks alone.',
+      },
+      {
+        question: 'Can we run software engineering projects without hiring Aurexon for ads?',
+        answer:
+          'Yes. Software development, ERP/CRM, and automation are our core services; performance marketing is an optional supporting capability when you are ready for paid acquisition.',
+      },
+      {
+        question: 'What reporting is provided across active ad campaigns?',
+        answer:
+          'Reporting links channel spend and clicks directly with website or CRM lead stages so teams review real pipeline progress.',
+      },
+      {
+        question: 'Do we retain direct ownership of our Meta and Google ad accounts?',
+        answer:
+          'Yes. All ad accounts, billing settings, pixels, and historical campaign data remain strictly under your company ownership.',
+      },
+    ],
+    complementarySlugs: ['website-development', 'branding-creative'],
+    featuredCaseStudySlug: 'd2c-roas-and-checkout-velocity',
+  },
+  {
+    index: '06',
+    slug: 'social-media-marketing',
+    href: '/services/social-media-marketing',
+    name: 'Social Media Marketing',
+    shortTitle: 'Supporting Social Channels',
+    eyebrow: '06 · SUPPORTING GROWTH',
+    headline: 'Social media marketing supporting B2B credibility and demand',
+    summary:
+      'Supporting LinkedIn B2B content, Instagram Reels workflows, and editorial calendars aligned around your shipped products and customer proof.',
+    seoTitle: 'Social Media Marketing: Reels & LinkedIn B2B | Aurexon',
+    seoDescription:
+      'Supporting social media management, B2B LinkedIn authority, Instagram Reels calendars, and brand storytelling aligned with your digital products.',
+    keywords: [
+      'social media marketing agency',
+      'B2B LinkedIn content management',
+      'Instagram Reels strategy',
+      'social media calendar management',
+    ],
+    deliverables: [
+      {
+        title: 'LinkedIn B2B Executive Positioning',
+        detail: 'Founder thought leadership, technical breakdowns, and structured carousel assets supporting B2B credibility.',
+      },
+      {
+        title: 'Instagram & Short-Form Workflows',
+        detail: 'Editorial direction, Reels scripting frameworks, story sequences, and clear call-to-action routing.',
+      },
+      {
+        title: 'Monthly Content Calendars',
+        detail: 'Coordinated planning, scripting, design templates, and approval workflows shipped cleanly every month.',
+      },
+      {
+        title: 'Creator & Community Coordination',
+        detail: 'Creator outreach, usage rights alignment, and UTM-tracked referral attribution.',
+      },
+    ],
+    process: [
+      {
+        step: '01',
+        title: 'Editorial Pillar Alignment',
+        summary: 'Define key themes grounded in real product workflows, buyer questions, and customer use cases.',
+      },
+      {
+        step: '02',
+        title: 'Monthly Calendar Production',
+        summary: 'Draft scripts, visual carousels, and captions in batches for streamlined team approval.',
+      },
+      {
+        step: '03',
+        title: 'Distribution & Lead Routing',
+        summary: 'Publish consistently and track UTM traffic, DM enquiries, and top-performing content angles.',
+      },
+    ],
+    outcomes: [
+      { label: 'Focus Channels', value: 'LinkedIn · Instagram' },
+      { label: 'Planning Cadence', value: 'Monthly Calendars' },
+      { label: 'Tracking', value: 'Clean UTM Links' },
+    ],
+    faqs: [
+      {
+        question: 'How does B2B LinkedIn content support software and service sales?',
+        answer:
+          'Decision-makers frequently evaluate founder and company credibility on LinkedIn before replying to outreach or submitting an RFP. Clear product breakdowns and practical insights reinforce technical trust.',
+      },
+      {
+        question: 'What is included in monthly social media support?',
+        answer:
+          'Support includes content pillar planning, copywriting, carousel graphics, Reels guidelines, scheduled publishing, and UTM referral summaries.',
+      },
+      {
+        question: 'How do you track whether organic social drives real enquiries?',
+        answer:
+          'We combine tagged bio/post links, CRM lead-source tracking, and enquiry attribution rather than judging performance solely by impressions or likes.',
+      },
+      {
+        question: 'Do you support founder ghostwriting on LinkedIn?',
+        answer:
+          'Yes. Brief monthly interviews help translate your team’s engineering milestones and customer learnings into consistent, accurate posts.',
+      },
+      {
+        question: 'Can top-performing organic concepts be repurposed into supporting paid campaigns?',
+        answer:
+          'Yes. Topics and visual formats that generate strong saves and genuine audience questions often translate cleanly into paid campaign tests.',
+      },
+      {
+        question: 'Do we review every post and calendar before anything is published?',
+        answer:
+          'Yes. All calendars, graphics, and copy go through client review and sign-off prior to scheduling.',
+      },
+      {
+        question: 'Is social media required when working with Aurexon on web or ERP development?',
+        answer:
+          'No. Social media and branding are optional supporting services alongside our core software and web engineering engagements.',
+      },
+    ],
+    complementarySlugs: ['branding-creative', 'performance-marketing'],
+    featuredCaseStudySlug: 'b2b-linkedin-and-whatsapp-pipeline',
+  },
+  {
+    index: '07',
+    slug: 'branding-creative',
+    href: '/services/branding-creative',
+    name: 'Branding & Creative',
+    shortTitle: 'Supporting Identity & UI',
+    eyebrow: '07 · SUPPORTING DESIGN & BRAND',
+    headline: 'Branding, UI design systems, and creative assets built for clarity',
+    summary:
+      'Supporting brand identity guidelines, Figma UI systems, product messaging, and campaign creative assets tailored for digital businesses.',
+    seoTitle: 'Branding & Creative Studio | UI Systems & Ads | Aurexon',
+    seoDescription:
+      'Supporting brand identity guidelines, Figma UI design systems, clear product messaging frameworks, and campaign creative assets built for digital scale.',
+    keywords: [
+      'branding and creative studio',
+      'UI design system Figma',
+      'brand identity and messaging framework',
+      'ad creative production',
+    ],
+    deliverables: [
+      {
+        title: 'Brand Identity & Visual Guidelines',
+        detail: 'Vector logomarks, accessible color palettes, typography hierarchies, and clean digital brand books.',
+      },
+      {
+        title: 'UI Design Systems & Figma Components',
+        detail: 'Reusable interface tokens, responsive page layouts, and developer-ready Figma component libraries.',
+      },
+      {
+        title: 'Product & Conversion Messaging Frameworks',
+        detail: 'Clear value propositions, headline hierarchies, and structured wireframe copy for web apps and sites.',
+      },
+      {
+        title: 'Static & Video Campaign Assets',
+        detail: 'Product explainers, comparison statics, and UGC creative briefs supporting paid and organic channels.',
+      },
+    ],
+    process: [
+      {
+        step: '01',
+        title: 'Audit & Positioning Clarity',
+        summary: 'Review current visual touchpoints and align terminology around what buyers and users actually need to understand.',
+      },
+      {
+        step: '02',
+        title: 'Identity & UI Component Build',
+        summary: 'Create typography, contrast-checked color systems, brand marks, and Figma templates ready for engineering.',
+      },
+      {
+        step: '03',
+        title: 'Asset Handoff & Campaign Support',
+        summary: 'Deliver organized vector/Figma files to your team or pair them directly into web builds and campaigns.',
+      },
+    ],
+    outcomes: [
+      { label: 'Core Outputs', value: 'Identity + Figma UI' },
+      { label: 'Asset Formats', value: 'SVG + Tokens' },
+      { label: 'Accessibility', value: 'Contrast Checked' },
+    ],
+    faqs: [
+      {
+        question: 'How does UI design system work support custom web or software projects?',
+        answer:
+          'Building shared typography scales, accessible contrast tokens, and reusable Figma components ensures custom web applications and ERP portals remain visually consistent as features grow.',
+      },
+      {
+        question: 'What is included in a brand identity package?',
+        answer:
+          'Deliverables typically include vector logo lockups, accessible color tokens, font pairings, tone guidance, digital collateral templates, and brand usage documentation.',
+      },
+      {
+        question: 'Why does clear messaging structure matter before designing a site?',
+        answer:
+          'Accurate headlines, clearly scoped capabilities, and honest proof explain what your software or service actually solves before visual styling begins.',
+      },
+      {
+        question: 'Do you produce creative assets for paid and organic campaigns as well?',
+        answer:
+          'Yes. Alongside core UI and brand guidelines, our design team prepares comparison graphics, social templates, and product creative concepts.',
+      },
+      {
+        question: 'Will we receive editable Figma files and source vectors?',
+        answer:
+          'Yes. Every engagement hands over full source ownership including SVG assets, Figma files, and font/color specifications.',
+      },
+      {
+        question: 'Can Aurexon refine an existing visual identity without a full rebrand?',
+        answer:
+          'Yes. We can modernize typography, color contrast, spacing, and digital templates while retaining your established logo and equity.',
+      },
+      {
+        question: 'How closely do designers work with your web and software engineers?',
+        answer:
+          'Design and engineering collaborate directly inside the same team, avoiding handoff translation gaps between Figma layouts and live code.',
+      },
+    ],
+    complementarySlugs: ['website-development', 'performance-marketing'],
+    featuredCaseStudySlug: 'd2c-roas-and-checkout-velocity',
   },
 ];
 
@@ -784,27 +808,27 @@ export function getServiceBySlug(slug: ServiceSlug): ServiceDefinition {
 export const HOME_KPIS: readonly KpiItem[] = [
   {
     index: '01',
-    figure: '7 Pillars',
-    label: 'Unified Architecture',
-    detail: 'Acquisition, Web, WhatsApp API & ERP under one engineering roof',
+    figure: 'Software First',
+    label: 'Custom Engineering Core',
+    detail: 'Web applications, REST APIs, ERP, CRM & automation built in Vadodara',
   },
   {
     index: '02',
-    figure: '< 1.8s',
-    label: 'Target Mobile LCP',
-    detail: 'Pre-rendered static HTML engineered for Google & paid ad Quality Score',
+    figure: 'Clean APIs',
+    label: 'Integration Reliability',
+    detail: 'Structured data models, authentication, validation & safe retries',
   },
   {
     index: '03',
-    figure: '< 3 sec',
-    label: 'WhatsApp Lead Response',
-    detail: 'Automated 24/7 qualification, booking & direct ERP webhook sync',
+    figure: 'Scoped AI',
+    label: 'Human-Reviewed Workflows',
+    detail: 'Bounded document & messaging automation with clear privacy controls',
   },
   {
     index: '04',
-    figure: '0.00',
-    label: 'Layout Shift Standard',
-    detail: 'Strict Core Web Vitals budgets verified across every route',
+    figure: 'Full Control',
+    label: 'Client Code Ownership',
+    detail: 'Repositories, schemas, domains & cloud accounts remain yours',
   },
 ];
 
@@ -834,12 +858,20 @@ export const HOME_CASE_PREVIEWS: readonly FeaturedCasePreview[] = [
 
 export const HOME_BLOG_PREVIEWS: readonly FeaturedBlogPreview[] = [
   {
+    slug: 'signs-business-needs-custom-erp',
+    category: 'ERP & Operations',
+    title: '5 Signs Your Business Has Outgrown Spreadsheets and Needs Custom ERP Software',
+    readTime: '7 min read',
+    targetServiceHref: '/services/erp-management',
+    targetServiceLabel: 'ERP Management',
+  },
+  {
     slug: 'whatsapp-business-api-vs-app-2026',
-    category: 'Automation',
+    category: 'API Automation',
     title: 'WhatsApp Business App vs. Official WhatsApp API Bot: Which Does Your Business Need?',
     readTime: '6 min read',
     targetServiceHref: '/services/whatsapp-bot-for-business',
-    targetServiceLabel: 'WhatsApp Bot for Business',
+    targetServiceLabel: 'WhatsApp Business API',
   },
   {
     slug: 'page-speed-core-web-vitals-ad-roas',
@@ -850,16 +882,8 @@ export const HOME_BLOG_PREVIEWS: readonly FeaturedBlogPreview[] = [
     targetServiceLabel: 'Website Development',
   },
   {
-    slug: 'signs-business-needs-custom-erp',
-    category: 'Operations',
-    title: '5 Signs Your Business Has Outgrown Spreadsheets and Needs Custom ERP Management',
-    readTime: '7 min read',
-    targetServiceHref: '/services/erp-management',
-    targetServiceLabel: 'ERP Management',
-  },
-  {
     slug: 'ugc-creatives-and-social-funnels',
-    category: 'Creative & Growth',
+    category: 'Supporting Growth',
     title: 'Why Scroll-Stopping UGC Creatives & Reels Outperform Generic Agency Ads',
     readTime: '5 min read',
     targetServiceHref: '/services/branding-creative',
@@ -869,38 +893,38 @@ export const HOME_BLOG_PREVIEWS: readonly FeaturedBlogPreview[] = [
 
 export const HOME_FAQS: readonly ServiceFaqItem[] = [
   {
-    question: 'Why hire one unified partner instead of separate marketing, web, and ERP agencies?',
+    question: 'What software development services does Aurexon provide from Vadodara?',
     answer:
-      'When separate vendors own your ads, website, and software, leads drop between disconnected tools and nobody owns true revenue attribution. Aurexon connects creative, landing pages, WhatsApp API automation, ERP workflows, and live KPI dashboards into one accountable revenue pipeline.',
+      'Aurexon builds custom websites and web applications, backend REST APIs, custom ERP and CRM software, official WhatsApp Business API and scoped AI workflow automation, and business reporting dashboards—supported by performance marketing, social media, and branding services.',
   },
   {
-    question: 'Do you work with both D2C e-commerce brands and B2B enterprises?',
+    question: 'How do you scope and estimate the cost of a custom software project?',
     answer:
-      'Yes. For D2C brands we combine UGC creative production, Meta/Google Shopping, fast Shopify or custom storefronts, and WhatsApp cart recovery. For B2B firms and growing SMEs we engineer LinkedIn demand, high-trust web portals, WhatsApp lead qualification, custom ERPs, and executive BI dashboards.',
+      'We start with a functional discovery phase mapping your user roles, workflows, data entities, and system integrations. From that specification, we break work into concrete milestone deliverables so scope and pricing stay transparent before development begins.',
   },
   {
-    question: 'How quickly can Aurexon audit our current stack and start implementation?',
+    question: 'Can Aurexon integrate new software modules with our existing ERP or legacy database?',
     answer:
-      'Every engagement starts with a scoped technical and growth audit delivered within 72 hours of your quote request. Single-pillar deployments (such as a WhatsApp Business API bot or performance landing page) go live in 10 to 14 days, while full multi-system builds ship in phased weekly sprints.',
+      'Yes. Rather than forcing unnecessary rewrites, we design documented REST APIs, webhook handlers, and data synchronization layers connecting custom web portals, CRM workflows, or reporting views cleanly to ERPNext, Odoo, Zoho, or existing databases.',
   },
   {
-    question: 'Can we start with just one service like Website Development or WhatsApp API?',
+    question: 'How do you keep backend systems, APIs, and integrations reliable in production?',
     answer:
-      'Yes. Every pillar—Performance Marketing, Social Media, Branding, Web Engineering, WhatsApp Bot, ERP Management, or Custom Dashboards—can be deployed independently and connected to other systems later.',
+      'We build normalized database schemas, strict schema validation, role-based access control, idempotent webhook processing with safe retries, error logging, and automated testing prior to release.',
   },
   {
-    question: 'How does Aurexon ensure sub-2-second page loads and Core Web Vitals compliance?',
+    question: 'How does Aurexon implement AI workflow automation safely for businesses?',
     answer:
-      'We engineer static-first Next.js builds with compressed media, zero render-blocking bloat, strict TypeScript, and clean layout geometry—targeting sub-1.8s mobile LCP and 0.00 layout shift.',
+      'We scope AI strictly to bounded tasks—such as document extraction, message triage, or structured summarization—paired with clear data privacy rules, schema validation, audit trails, and human review checkpoints before external messages or database commits.',
   },
   {
-    question: 'Do we keep full ownership of our ad accounts, code, domains, and WhatsApp number?',
+    question: 'Where is Aurexon located and can Vadodara teams collaborate in person?',
     answer:
-      'Yes. 100% of your domains, Git repositories, Meta/Google ad accounts, Cloud API numbers, and ERP data remain under your company ownership at all times.',
+      'Our studio is in Vadodara, Gujarat (401, Shreeji, 4th Floor, Vasna Road, Vadodara - 391410) for local discovery workshops and team onboarding, while also serving remote teams across India, the UAE, the UK, and North America.',
   },
   {
-    question: 'Which regions and time zones does Aurexon Technologies support?',
+    question: 'Do we keep full code ownership, and can we engage Aurexon purely for software?',
     answer:
-      'Headquartered in Vadodara, India, we actively partner with B2B and D2C teams across India, the UAE, the United Kingdom, and North America.',
+      'Yes. All Git repositories, source code, schemas, and cloud accounts stay under your organization ownership, and marketing services are completely optional whenever you want to add customer acquisition later.',
   },
 ];

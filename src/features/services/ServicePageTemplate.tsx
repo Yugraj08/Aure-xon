@@ -85,17 +85,17 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
 
       {/* Contact Us Redirect Card */}
       <ContactRedirectBand
-        eyebrow="Scope Your Build"
-        title={`Ready to launch ${service.name} with Aurexon?`}
-        description="Share your current bottlenecks and targets—our engineering and growth leads will return a tailored roadmap within 72 hours."
-        href={`/contact?service=${service.slug}`}
+        eyebrow="Discuss Your Project"
+        title={`Need ${service.name} engineered for your business?`}
+        description="Share your workflows, existing tools, and target deliverables—our Vadodara engineering team will follow up to scope architecture and next steps."
+        href={`/contact/?service=${service.slug}`}
       />
 
       {/* Buyer Architecture FAQ */}
       <div className="hairline-t">
         <FaqAccordion
           eyebrow={`FAQs · ${service.name}`}
-          heading="Key implementation and ROI questions answered."
+          heading="Common architecture, integration, and delivery questions."
           items={service.faqs}
         />
       </div>

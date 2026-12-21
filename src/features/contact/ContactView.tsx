@@ -22,21 +22,21 @@ import { useGsapContext } from '@/hooks/useGsapContext';
 const DIAGNOSTIC_PROMISES = [
   {
     icon: Search,
-    title: 'Channel & Stack Audit',
+    title: 'Architecture & Stack Review',
     detail:
-      'We inspect ad tracking signal loss, website Core Web Vitals, WhatsApp workflows, and manual spreadsheet leaks.',
+      'We inspect existing workflows, data models, API integrations, web architecture, and reporting bottlenecks before proposing any build.',
   },
   {
     icon: Compass,
-    title: 'Sprint & Systems Blueprint',
+    title: 'System Blueprint & Scope',
     detail:
-      'Receive concrete technical architecture, API integrations, and milestone sprints mapped to commercial ROI.',
+      'Receive a practical technical plan covering backend services, permissions, integrations, and milestone sprints tied to operational goals.',
   },
   {
     icon: ShieldCheck,
-    title: 'Transparent Commercials',
+    title: 'Full Code & Data Ownership',
     detail:
-      'Fixed-milestone scope without agency lock-in—you retain 100% ownership of source code, data, and ad accounts.',
+      'Clear milestone delivery without vendor lock-in—you retain 100% ownership of source code, repositories, infrastructure, and business data.',
   },
 ] as const;
 
@@ -121,7 +121,7 @@ export function ContactView() {
     <div ref={containerRef} className="bg-[#F3F3EC]">
       <PageHeader
         title="Contact Aurexon Technologies"
-        description="Let’s build your next growth & software leap. Configure your scope below or reach our engineering leads directly for a tailored technical audit, sprint architecture, and commercial quote within 72 hours."
+        description="Contact our Vadodara engineering team to discuss your custom software, ERP, CRM, backend API integration, website, dashboard, or AI automation project—and get a clear technical scope."
         meta={
           <Breadcrumbs
             items={[
@@ -170,7 +170,7 @@ export function ContactView() {
                       {SITE_CONFIG.whatsappDisplay}
                     </div>
                     <p className="text-[12.5px] leading-snug text-[#454840]">
-                      Fastest channel · Typically replies under 2 hours
+                      Direct channel to our engineering team for quick scoping questions
                     </p>
                   </div>
                 </div>
@@ -197,7 +197,7 @@ export function ContactView() {
                       {SITE_CONFIG.email}
                     </div>
                     <p className="text-[12.5px] leading-snug text-[#454840]">
-                      Share RFPs, decks, or architecture docs directly
+                      Share RFPs, specifications, or architecture notes directly
                     </p>
                   </div>
                 </div>
@@ -208,7 +208,7 @@ export function ContactView() {
               </a>
             </div>
 
-            {/* 72-Hour Diagnostic Promise Card */}
+            {/* Initial Discovery & Technical Scope Card */}
             <div
               data-contact-card
               className="rounded-[24px] bg-[#E3E4DB]/85 border border-[#111111]/[0.09] p-5 sm:p-6 space-y-5 will-change-transform"
@@ -216,15 +216,15 @@ export function ContactView() {
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-[#DB5801]">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>72-Hour Diagnostic</span>
+                  <span>Discovery &amp; Scoping</span>
                 </span>
                 <span className="rounded-full bg-white/80 border border-[#111111]/[0.08] px-2.5 py-0.5 text-[11px] font-medium text-[#111111]">
-                  Zero cost audit
+                  Technical review
                 </span>
               </div>
 
               <h2 className="!text-[22px] !leading-snug text-[#111111]">
-                What your initial scope &amp; technical audit includes.
+                What your initial software &amp; architecture review includes.
               </h2>
 
               <ul className="space-y-4">
