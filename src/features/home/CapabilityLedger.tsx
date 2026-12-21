@@ -490,7 +490,9 @@ export function CapabilityLedger() {
                 onClick={(e) => e.stopPropagation()}
                 className={`group inline-flex items-center gap-1 text-[13px] font-semibold transition-colors focus:outline-none focus-visible:underline ${theme.linkColor}`}
               >
-                <span>Explore</span>
+                <span>
+                  Explore <span className="sr-only">{service.name}</span>
+                </span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"

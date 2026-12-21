@@ -80,7 +80,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
     name: 'Performance Marketing',
     shortTitle: 'Performance Ads',
     eyebrow: '01 · ACQUISITION ENGINE',
-    headline: 'Paid acquisition engineered for measurable contribution margin.',
+    headline: 'Performance marketing & paid acquisition built for measurable margin.',
     summary:
       'Meta Ads, Google Search, Shopping, YouTube, and Google My Business campaigns wired to server-side CAPI tracking and instant lead capture.',
     seoTitle: 'Performance Marketing Agency: Meta, Google Ads | Aurexon',
@@ -180,7 +180,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
     name: 'Social Media Marketing',
     shortTitle: 'Social & Demand',
     eyebrow: '02 · ORGANIC AUTHORITY',
-    headline: 'Consistent brand demand across LinkedIn, Instagram & short-form video.',
+    headline: 'Social media marketing for LinkedIn, Instagram Reels & brand demand.',
     summary:
       'End-to-end monthly social management, executive LinkedIn B2B positioning, Instagram Reels production systems, and creator partnerships.',
     seoTitle: 'Social Media Marketing: Reels & LinkedIn B2B | Aurexon',
@@ -280,7 +280,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
     name: 'Branding & Creative',
     shortTitle: 'Brand & UGC',
     eyebrow: '03 · VISUAL POSITIONING',
-    headline: 'Luxury identity systems and hook-tested ad creatives that lower CPA.',
+    headline: 'Branding & creative systems engineered for identity and lower CPA.',
     summary:
       'Category-defining visual guidelines, conversion copy frameworks, high-converting static ads, and UGC video creative built for performance.',
     seoTitle: 'Branding & Creative Studio | UGC Ad Creatives | Aurexon',
@@ -679,7 +679,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
     name: 'Custom Dashboards',
     shortTitle: 'BI Dashboards',
     eyebrow: '07 · EXECUTIVE INTELLIGENCE',
-    headline: 'Live KPI, ROAS & cashflow portals built for decisive leadership.',
+    headline: 'Custom KPI dashboards & BI portals built for decisive leadership.',
     summary:
       'Consolidate Meta Ads, Google Ads, CRM pipelines, inventory velocity, and financial cashflow into one role-secured real-time portal.',
     seoTitle: 'Custom Dashboard Development & BI KPI Portals | Aurexon',

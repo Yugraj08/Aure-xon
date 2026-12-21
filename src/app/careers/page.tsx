@@ -6,33 +6,50 @@ import { buildPageMetadata } from '@/lib/pageMetadata';
 
 export const metadata = buildPageMetadata({
   path: '/careers/',
-  title: 'Careers at Aurexon | Engineering & Growth Roles',
+  title: 'Careers at Aurexon | UI/UX Designer & Java Developer',
   description:
-    'Explore careers at Aurexon Technologies across Next.js software engineering, WhatsApp API automation, performance marketing, and creative roles.',
+    'Explore open careers at Aurexon Technologies in Vadodara for UI/UX Designer and Java Developer roles across design systems, backend APIs, and ERP software.',
   ogDescription:
-    'Join Aurexon Technologies to build Next.js systems, custom ERPs, WhatsApp Business API bots, and high-ROAS acquisition engines.',
+    'Join Aurexon Technologies in Vadodara as a UI/UX Designer or Java Developer building web platforms, SaaS dashboards, and Spring Boot backend systems.',
   imageAlt: 'Careers at Aurexon Technologies',
-  keywords: [
-    'careers at Aurexon',
-    'Next.js developer jobs Vadodara',
-    'WhatsApp automation engineer roles',
-    'performance marketer jobs India',
-  ],
 });
 
 const CAREERS_SCHEMA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   url: `${SITE_CONFIG.siteUrl}/careers/`,
-  name: 'Careers at Aurexon | Engineering & Growth Roles',
+  name: 'Careers at Aurexon | UI/UX Designer & Java Developer',
   isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
   mainEntity: {
     '@type': 'ItemList',
     itemListElement: OPEN_ROLES.map((role, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
-      name: role.title,
-      description: role.summary,
+      item: {
+        '@type': 'JobPosting',
+        title: role.title,
+        description: `${role.summary} Requirements: ${role.requirements.join('; ')}.`,
+        datePosted: '2026-12-18',
+        validThrough: '2027-06-30',
+        employmentType: 'FULL_TIME',
+        hiringOrganization: {
+          '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+          '@type': 'Organization',
+          name: SITE_CONFIG.brandName,
+          sameAs: SITE_CONFIG.siteUrl,
+        },
+        jobLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: '401, Shreeji, 4th Floor, Vasna Road',
+            addressLocality: 'Vadodara',
+            addressRegion: 'Gujarat',
+            postalCode: '391410',
+            addressCountry: 'IN',
+          },
+        },
+      },
     })),
   },
 };

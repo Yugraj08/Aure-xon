@@ -60,6 +60,12 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       {
         '@type': 'ListItem',
         position: 2,
+        name: 'Capabilities',
+        item: `${SITE_CONFIG.siteUrl}/#capabilities`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
         name: service.name,
         item: canonicalUrl,
       },

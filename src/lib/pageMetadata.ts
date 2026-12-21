@@ -16,7 +16,6 @@ export function buildPageMetadata({
   description,
   ogDescription,
   imageAlt,
-  keywords,
 }: BuildPageMetadataOptions): Metadata {
   const normalizedPath = path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
   const canonicalUrl = `${SITE_CONFIG.siteUrl}${normalizedPath}`;
@@ -26,7 +25,6 @@ export function buildPageMetadata({
   return {
     title,
     description,
-    keywords: keywords ? [...keywords] : undefined,
     alternates: {
       canonical: normalizedPath,
     },

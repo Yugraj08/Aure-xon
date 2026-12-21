@@ -23,7 +23,7 @@
 - [Software Products](https://www.aurexon.tech/products/): Operational software modules including Aurexon Pulse BI, Aurexon Flow API, and Aurexon Core Sync.
 - [Case Studies](https://www.aurexon.tech/case-studies/): Verified Bottleneck -> Architecture -> Outcome transformation blueprints.
 - [About Us](https://www.aurexon.tech/about/): Operating philosophy, engineering standards, and company overview.
-- [Careers](https://www.aurexon.tech/careers/): Open roles across Next.js engineering, performance marketing, WhatsApp API automation, and creative strategy.
+- [Careers](https://www.aurexon.tech/careers/): Open full-time hybrid roles in Vadodara for UI/UX Designer (Product & Design) and Java Developer (Backend Engineering).
 - [Contact Us & System Audit](https://www.aurexon.tech/contact/): Request a tailored technical audit, sprint architecture, and commercial quote within 72 hours.
 
 ## Insights & Guides

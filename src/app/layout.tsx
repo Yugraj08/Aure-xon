@@ -38,15 +38,6 @@ export const metadata: Metadata = {
   },
   description:
     'Aurexon Technologies unifies Meta & Google performance marketing, custom websites, WhatsApp Business API bots, ERP management, and live KPI dashboards.',
-  keywords: [
-    'digital marketing agency',
-    'software development company',
-    'website development agency',
-    'WhatsApp Business API bot',
-    'custom ERP development',
-    'custom KPI dashboards',
-    'Aurexon Technologies',
-  ],
   authors: [{ name: SITE_CONFIG.brandName, url: SITE_CONFIG.siteUrl }],
   creator: SITE_CONFIG.brandName,
   publisher: SITE_CONFIG.brandName,

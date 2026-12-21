@@ -393,8 +393,8 @@ export function HeroSection() {
           className="relative z-10 max-w-4xl pt-5 sm:pt-10 lg:pt-12 pb-6 sm:pb-9 text-left will-change-transform"
         >
           <h1 className="font-display font-medium !text-[clamp(2.15rem,5.2vw,4.25rem)] !leading-[1.14] !tracking-[-0.038em] text-[#111111]">
-            <span className="block">Growth, web &amp; AI</span>
-            <span className="block text-[#A64814]">systems built to scale,</span>
+            <span className="block">Growth, web &amp; AI{' '}</span>
+            <span className="block text-[#A64814]">systems built to scale,{' '}</span>
             <span className="block">not just reports</span>
           </h1>
         </div>

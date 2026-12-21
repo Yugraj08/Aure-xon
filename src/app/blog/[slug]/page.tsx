@@ -22,7 +22,6 @@ export function generateMetadata({ params }: BlogArticlePageProps): Metadata {
   return {
     title: post.seoTitle,
     description: post.seoDescription,
-    keywords: [...post.keywords],
     alternates: {
       canonical: canonicalPath,
     },
