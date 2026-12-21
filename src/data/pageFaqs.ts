@@ -192,34 +192,34 @@ export const ABOUT_FAQS: readonly ServiceFaqItem[] = [
 
 export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
-    question: 'What does Aurexon look for when hiring designers and software engineers?',
+    question: 'What does Aurexon look for when hiring engineers, designers, and interns?',
     answer:
-      'We value ownership, shipped proof over buzzwords, and systems thinking—whether that is intuitive UI/UX design systems in Figma, scalable Java & Spring Boot backend services, or reliable API integrations.',
+      'We value ownership, real shipped projects over buzzwords, and clean fundamentals—whether that is intuitive UI/UX systems in Figma, responsive React/Next.js frontend interfaces, or scalable Java & Spring Boot APIs.',
   },
   {
     question: 'How does the Aurexon hiring process work?',
     answer:
-      'Our process is fast and practical: an initial portfolio or GitHub review, a focused real-world design or coding exercise, and a direct founder/lead conversation—with zero multi-week committee delays.',
+      'Our process is fast and practical: an initial portfolio or GitHub review, a focused real-world design or coding exercise, and a direct team conversation—with zero multi-week committee delays.',
   },
   {
     question: 'Can I apply if my exact role is not listed on the Careers page?',
     answer:
-      'Yes. Use the Open Talent Track or send your Figma portfolio or GitHub to info@aurexon.tech—we regularly evaluate strong designers and engineers who raise our product bar.',
+      'Yes. Use the Open Talent Track or send your Figma portfolio or GitHub to info@aurexon.tech—we regularly evaluate strong designers, developers, and interns who raise our product bar.',
   },
   {
-    question: 'Are roles remote, hybrid, or on-site in Vadodara?',
+    question: 'Are full-time roles and internships remote, hybrid, or on-site in Vadodara?',
     answer:
-      'UI/UX design and engineering roles are hybrid from our Vadodara studio, with flexible coordination options discussed during founder alignment based on seniority and collaboration needs.',
+      'Our UI/UX Design, Backend Java, and Frontend Developer Intern roles are hybrid from our Vadodara studio, with coordination expectations discussed upfront based on the role.',
   },
   {
     question: 'How quickly do candidates hear back after applying?',
     answer:
-      'Every application is reviewed directly by team leads—we respond to shortlisted portfolios and GitHub profiles within 5 business days.',
+      'Every application is reviewed directly by team leads—shortlisted portfolios and GitHub profiles typically hear back within a few business days.',
   },
   {
-    question: 'What kind of projects will I work on in my first 30 days?',
+    question: 'What kind of projects will new hires and frontend interns work on?',
     answer:
-      'You will ship production work immediately—from designing conversion-focused product interfaces and component libraries to building scalable Java APIs, database workflows, and client integrations.',
+      'Team members and interns work on live web applications, Tailwind CSS component libraries, SaaS reporting dashboards, Java backend APIs, and client system integrations alongside senior engineers.',
   },
   {
     question: 'What should I include in my application?',

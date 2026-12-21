@@ -26,7 +26,7 @@
 - [Software Products](https://www.aurexon.tech/products/): Operational software modules including Aurexon Pulse BI, Aurexon Flow API, and Aurexon Core Sync.
 - [Case Studies](https://www.aurexon.tech/case-studies/): Bottleneck -> Architecture -> Outcome blueprints.
 - [About Us](https://www.aurexon.tech/about/): Software engineering focus, operating stages, and company overview in Vadodara.
-- [Careers](https://www.aurexon.tech/careers/): Open full-time hybrid roles in Vadodara for UI/UX Designer (Product & Design) and Java Developer (Backend Engineering).
+- [Careers](https://www.aurexon.tech/careers/): Open hybrid roles and internships in Vadodara for UI/UX Designer (Product & Design), Java Developer (Backend Engineering), and Frontend Developer Intern (Frontend Engineering).
 - [Contact Us](https://www.aurexon.tech/contact/): Discuss your custom software, ERP, CRM, API integration, website, dashboard, or AI automation project.
 
 ## Insights & Guides

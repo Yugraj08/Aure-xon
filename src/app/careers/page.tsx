@@ -6,11 +6,11 @@ import { buildPageMetadata } from '@/lib/pageMetadata';
 
 export const metadata = buildPageMetadata({
   path: '/careers/',
-  title: 'Careers at Aurexon | UI/UX Designer & Java Developer',
+  title: 'Careers at Aurexon | Engineering, Internships & Design',
   description:
-    'Explore open careers at Aurexon Technologies in Vadodara for UI/UX Designer and Java Developer roles across design systems, backend APIs, and ERP software.',
+    'Explore open careers at Aurexon Technologies in Vadodara for UI/UX Designer, Java Developer, and Frontend Developer Intern roles across web apps, APIs, and ERP software.',
   ogDescription:
-    'Join Aurexon Technologies in Vadodara as a UI/UX Designer or Java Developer building web platforms, SaaS dashboards, and Spring Boot backend systems.',
+    'Join Aurexon Technologies in Vadodara as a UI/UX Designer, Java Developer, or Frontend Developer Intern building web applications, SaaS dashboards, and backend systems.',
   imageAlt: 'Careers at Aurexon Technologies',
 });
 
@@ -18,7 +18,7 @@ const CAREERS_SCHEMA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   url: `${SITE_CONFIG.siteUrl}/careers/`,
-  name: 'Careers at Aurexon | UI/UX Designer & Java Developer',
+  name: 'Careers at Aurexon | Engineering, Internships & Design',
   isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
   mainEntity: {
     '@type': 'ItemList',
@@ -29,9 +29,9 @@ const CAREERS_SCHEMA: Record<string, unknown> = {
         '@type': 'JobPosting',
         title: role.title,
         description: `${role.summary} Requirements: ${role.requirements.join('; ')}.`,
-        datePosted: '2026-12-18',
+        datePosted: role.slug === 'frontend-developer-intern' ? '2026-12-22' : '2026-12-18',
         validThrough: '2027-06-30',
-        employmentType: 'FULL_TIME',
+        employmentType: role.type.toLowerCase().includes('intern') ? 'INTERN' : 'FULL_TIME',
         hiringOrganization: {
           '@id': `${SITE_CONFIG.siteUrl}/#organization`,
           '@type': 'Organization',

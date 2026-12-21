@@ -16,7 +16,7 @@ export function CareersView() {
     <div className="bg-[#F3F3EC]">
       <PageHeader
         title="Careers at Aurexon Technologies"
-        description="Build systems that scale — join a lean team of engineers, performance marketers, automation builders, and creative strategists shipping measurable impact."
+        description="Join our Vadodara software engineering and design studio—open roles for full-time engineers, designers, and frontend developer interns."
         meta={
           <Breadcrumbs
             items={[
@@ -82,7 +82,7 @@ export function CareersView() {
       <ContactRedirectBand
         eyebrow="Work With Aurexon"
         title="Looking to partner with our engineering team on a build?"
-        description="If you are a founder scoping performance marketing, Next.js web speed, WhatsApp API bots, or custom ERPs, reach out on our Contact Us page."
+        description="If you are scoping custom software, web applications, ERP/CRM systems, API integrations, or supporting digital growth, reach out on our Contact Us page."
         borderedTop={false}
       />
 

@@ -118,6 +118,21 @@ export const OPEN_ROLES: readonly OpenRole[] = [
       'Clean object-oriented code discipline, unit testing, and collaborative Git-based delivery',
     ],
   },
+  {
+    index: '03',
+    slug: 'frontend-developer-intern',
+    title: 'Frontend Developer Intern',
+    department: 'Frontend Engineering',
+    location: 'Vadodara / Hybrid',
+    type: 'Internship',
+    summary:
+      'Build responsive React and Next.js web interfaces, reusable Tailwind CSS components, and interactive dashboard views alongside senior engineers.',
+    requirements: [
+      'Solid foundations in HTML5, CSS3/Tailwind CSS, modern JavaScript (ES6+), and TypeScript fundamentals',
+      'Hands-on personal or academic projects built with React or Next.js demonstrating responsive mobile and desktop layouts',
+      'Attention to UI detail, basic Git workflow familiarity, and eagerness to ship real production features',
+    ],
+  },
 ];
 
 export const HIRING_PROCESS: readonly HiringStep[] = [
@@ -131,7 +146,7 @@ export const HIRING_PROCESS: readonly HiringStep[] = [
     index: '02',
     title: 'Practical Build or Design Task',
     detail:
-      'A focused, real-world exercise (UI/UX flow critique or Java backend problem) aligned with what you would ship here.',
+      'A focused, real-world exercise (UI/UX flow critique, frontend component build, or Java backend problem) aligned with what you would ship here.',
   },
   {
     index: '03',
