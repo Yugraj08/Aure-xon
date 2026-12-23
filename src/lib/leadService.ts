@@ -113,10 +113,79 @@ export function validateQuotePayload(payload: QuotePayload): QuoteValidationErro
   return errors;
 }
 
+const SECONDARY_NOTIFICATION_EMAIL = 'aurexontechno@gmail.com';
+
 interface EmailDispatchMeta {
   subject: string;
   replyTo: string;
   fields: Record<string, string>;
+}
+
+async function postJsonRequest(
+  url: string,
+  payload: Record<string, unknown>,
+  options: { corsSimpleText?: boolean; modeNoCors?: boolean } = {}
+): Promise<boolean> {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      ...(options.modeNoCors ? { mode: 'no-cors' as const } : {}),
+      headers: options.corsSimpleText
+        ? { 'Content-Type': 'text/plain;charset=utf-8' }
+        : { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+
+    if (options.modeNoCors) {
+      return response.type === 'opaque' || response.ok;
+    }
+
+    if (!response.ok) {
+      return false;
+    }
+
+    const data = (await response.json().catch(() => null)) as {
+      success?: boolean | string;
+      ok?: boolean;
+    } | null;
+
+    if (!data) return true;
+    if (data.success !== undefined) {
+      return data.success === true || data.success === 'true';
+    }
+    if (data.ok !== undefined) {
+      return data.ok === true;
+    }
+    return true;
+  } catch {
+    return false;
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+}
+
+function postWeb3Forms(accessKey: string, emailMeta: EmailDispatchMeta): Promise<boolean> {
+  return postJsonRequest('https://api.web3forms.com/submit', {
+    access_key: accessKey,
+    subject: emailMeta.subject,
+    from_name: 'Aurexon Website',
+    replyto: emailMeta.replyTo,
+    ...emailMeta.fields,
+  });
+}
+
+function postFormSubmit(recipientEmail: string, emailMeta: EmailDispatchMeta): Promise<boolean> {
+  return postJsonRequest(`https://formsubmit.co/ajax/${recipientEmail}`, {
+    ...emailMeta.fields,
+    _replyto: emailMeta.replyTo,
+    _subject: emailMeta.subject,
+    _template: 'table',
+    _captcha: 'false',
+  });
 }
 
 async function dispatchSubmission(
@@ -126,72 +195,55 @@ async function dispatchSubmission(
 ): Promise<{ ok: true; mode: 'webhook' | 'email' | 'fallback'; referenceId: string }> {
   const customWebhookUrl = process.env.NEXT_PUBLIC_LEAD_WEBHOOK_URL?.trim();
   const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+  const backupWeb3FormsKey = process.env.NEXT_PUBLIC_BACKUP_WEB3FORMS_KEY?.trim();
 
-  const useWebhook = Boolean(customWebhookUrl && customWebhookUrl.length > 0);
-  const useWeb3Forms = !useWebhook && Boolean(web3FormsKey && web3FormsKey.length > 0);
+  const tasks: Array<{ kind: 'webhook' | 'email'; promise: Promise<boolean> }> = [
+    {
+      kind: 'email',
+      promise: web3FormsKey
+        ? postWeb3Forms(web3FormsKey, emailMeta)
+        : postFormSubmit(SITE_CONFIG.email, emailMeta),
+    },
+  ];
 
-  const endpointUrl = useWebhook
-    ? (customWebhookUrl as string)
-    : useWeb3Forms
-      ? 'https://api.web3forms.com/submit'
-      : `https://formsubmit.co/ajax/${SITE_CONFIG.email}`;
-
-  const bodyPayload = useWebhook
-    ? webhookPayload
-    : useWeb3Forms
-      ? {
-          access_key: web3FormsKey,
-          subject: emailMeta.subject,
-          from_name: 'Aurexon Website',
-          replyto: emailMeta.replyTo,
-          ...emailMeta.fields,
-        }
-      : {
-          ...emailMeta.fields,
-          _replyto: emailMeta.replyTo,
-          _subject: emailMeta.subject,
-          _template: 'table',
-          _captcha: 'false',
-        };
-
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 10000);
-
-  try {
-    const response = await fetch(endpointUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(bodyPayload),
-      signal: controller.signal,
+  // Always dispatch a parallel copy to aurexontechno@gmail.com
+  if (SECONDARY_NOTIFICATION_EMAIL.toLowerCase() !== SITE_CONFIG.email.toLowerCase()) {
+    tasks.push({
+      kind: 'email',
+      promise: backupWeb3FormsKey
+        ? postWeb3Forms(backupWeb3FormsKey, emailMeta)
+        : postFormSubmit(SECONDARY_NOTIFICATION_EMAIL, emailMeta),
     });
-
-    if (!response.ok) {
-      return { ok: true, mode: 'fallback', referenceId };
-    }
-
-    if (!useWebhook) {
-      const data = (await response.json().catch(() => null)) as {
-        success?: boolean | string;
-      } | null;
-      const delivered = data?.success === true || data?.success === 'true';
-      if (!delivered) {
-        return { ok: true, mode: 'fallback', referenceId };
-      }
-    }
-
-    return {
-      ok: true,
-      mode: useWebhook ? 'webhook' : 'email',
-      referenceId,
-    };
-  } catch {
-    return { ok: true, mode: 'fallback', referenceId };
-  } finally {
-    window.clearTimeout(timeoutId);
   }
+
+  if (customWebhookUrl) {
+    const isAppsScript = customWebhookUrl.includes('script.google.com');
+    tasks.push({
+      kind: 'webhook',
+      promise: postJsonRequest(customWebhookUrl, webhookPayload, {
+        corsSimpleText: isAppsScript,
+        modeNoCors: isAppsScript,
+      }),
+    });
+  }
+
+  const settled = await Promise.all(
+    tasks.map(async (task) => ({
+      kind: task.kind,
+      ok: await task.promise,
+    }))
+  );
+
+  const succeededWebhook = settled.some((entry) => entry.kind === 'webhook' && entry.ok);
+  const succeededEmail = settled.some((entry) => entry.kind === 'email' && entry.ok);
+
+  if (succeededEmail) {
+    return { ok: true, mode: 'email', referenceId };
+  }
+  if (succeededWebhook) {
+    return { ok: true, mode: 'webhook', referenceId };
+  }
+  return { ok: true, mode: 'fallback', referenceId };
 }
 
 export async function submitQuoteRequest(
