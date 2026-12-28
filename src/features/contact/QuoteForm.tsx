@@ -20,6 +20,9 @@ import {
 import { SITE_CONFIG } from '@/data/navigation';
 import { SERVICES, type ServiceSlug } from '@/data/services';
 import {
+  extractIndianPhoneDigits,
+  formatIndianPhoneInput,
+  INDIAN_PHONE_PREFIX,
   isValidServiceSlug,
   MAX_BRIEF_LENGTH,
   submitQuoteRequest,
@@ -491,24 +494,42 @@ export function QuoteForm() {
           </div>
 
           <div className="space-y-1.5">
-            <label
-              htmlFor="phone"
-              className="block text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
-            >
-              Phone / WhatsApp *
-            </label>
+            <div className="flex items-center justify-between gap-2">
+              <label
+                htmlFor="phone"
+                className="block text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+              >
+                Phone / WhatsApp *
+              </label>
+              <span
+                className={`shrink-0 whitespace-nowrap font-mono text-[11px] tabular-nums ${
+                  extractIndianPhoneDigits(phone).length === 10
+                    ? 'text-[#176838] font-semibold'
+                    : 'text-[#6E7167]'
+                }`}
+              >
+                {extractIndianPhoneDigits(phone).length} / 10
+              </span>
+            </div>
             <input
               id="phone"
               name="phone"
               type="tel"
+              inputMode="numeric"
               required
               autoComplete="tel"
               value={phone}
+              onFocus={() => {
+                if (!phone) setPhone(INDIAN_PHONE_PREFIX);
+              }}
+              onBlur={() => {
+                if (extractIndianPhoneDigits(phone).length === 0) setPhone('');
+              }}
               onChange={(e) => {
-                setPhone(e.target.value);
+                setPhone(formatIndianPhoneInput(e.target.value));
                 if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
               }}
-              className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] focus:outline-none transition-all"
+              className="w-full rounded-xl bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-3 text-[16px] sm:text-[15px] text-[#111111] tabular-nums focus:outline-none transition-all"
             />
             {errors.phone ? (
               <p role="alert" className="text-[12px] font-medium text-[#DB5801]">

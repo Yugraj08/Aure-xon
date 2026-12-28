@@ -87,7 +87,50 @@ export interface CareerSubmissionResult {
 
 const VALID_SERVICE_SLUGS = new Set<ServiceSlug>(SERVICES.map((service) => service.slug));
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_FORMAT_REGEX = /^[+\d\s()-]{7,24}$/;
+export const INDIAN_PHONE_PREFIX = '+91 ';
+const INDIAN_PHONE_REGEX = /^\+91 \d{5} \d{5}$/;
+
+export function extractIndianPhoneDigits(raw: string): string {
+  const trimmed = raw.trimStart();
+  let digits = raw.replace(/\D/g, '');
+
+  if (trimmed.startsWith('+91')) {
+    digits = digits.slice(2);
+  }
+
+  if (digits.length > 10 && digits.startsWith('91')) {
+    digits = digits.slice(2);
+  }
+  if (digits.length === 11 && digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+
+  return digits.slice(0, 10);
+}
+
+export function formatIndianPhoneInput(raw: string): string {
+  const trimmed = raw.trimStart();
+  const local = extractIndianPhoneDigits(raw);
+
+  if (local.length === 0) {
+    return raw === INDIAN_PHONE_PREFIX || (trimmed.startsWith('+91') && raw.endsWith(' '))
+      ? INDIAN_PHONE_PREFIX
+      : '';
+  }
+
+  if (local.length <= 5) {
+    return `${INDIAN_PHONE_PREFIX}${local}`;
+  }
+
+  return `${INDIAN_PHONE_PREFIX}${local.slice(0, 5)} ${local.slice(5)}`;
+}
+
+export function validateIndianPhone(phone: string): string | undefined {
+  if (!INDIAN_PHONE_REGEX.test(phone.trim())) {
+    return 'Please enter exactly 10 digits after +91 (e.g. +91 82717 35190).';
+  }
+  return undefined;
+}
 
 export function isValidServiceSlug(value: string | null): value is ServiceSlug {
   if (!value) return false;
@@ -98,8 +141,6 @@ export function validateQuotePayload(payload: QuotePayload): QuoteValidationErro
   const errors: QuoteValidationErrors = {};
   const trimmedName = payload.fullName.trim();
   const trimmedEmail = payload.workEmail.trim();
-  const trimmedPhone = payload.phone.trim();
-  const digitCount = trimmedPhone.replace(/\D/g, '').length;
   const trimmedBrief = payload.projectBrief.trim();
 
   if (trimmedName.length < 2 || trimmedName.length > 120) {
@@ -110,8 +151,9 @@ export function validateQuotePayload(payload: QuotePayload): QuoteValidationErro
     errors.workEmail = 'Please enter a valid work email address.';
   }
 
-  if (!PHONE_FORMAT_REGEX.test(trimmedPhone) || digitCount < 7 || digitCount > 16) {
-    errors.phone = 'Please enter a valid phone or WhatsApp number (7–16 digits).';
+  const phoneError = validateIndianPhone(payload.phone);
+  if (phoneError) {
+    errors.phone = phoneError;
   }
 
   if (payload.selectedServices.length === 0 && !payload.customSelected) {
@@ -388,9 +430,9 @@ export async function submitCareerApplication(
   if (!EMAIL_REGEX.test(payload.email.trim())) {
     errors.email = 'Please enter a valid email address.';
   }
-  const digits = payload.phone.trim().replace(/\D/g, '').length;
-  if (!PHONE_FORMAT_REGEX.test(payload.phone.trim()) || digits < 7 || digits > 16) {
-    errors.phone = 'Please enter a valid phone or WhatsApp number.';
+  const phoneError = validateIndianPhone(payload.phone);
+  if (phoneError) {
+    errors.phone = phoneError;
   }
   if (payload.portfolioUrl.trim().length < 5) {
     errors.portfolioUrl = 'Please share a link to your portfolio, GitHub, or LinkedIn.';

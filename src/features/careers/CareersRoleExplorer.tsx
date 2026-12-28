@@ -21,6 +21,9 @@ import { SITE_CONFIG } from '@/data/navigation';
 import { useGsapContext } from '@/hooks/useGsapContext';
 import {
   ALLOWED_RESUME_ACCEPT,
+  extractIndianPhoneDigits,
+  formatIndianPhoneInput,
+  INDIAN_PHONE_PREFIX,
   submitCareerApplication,
   validateResumeFile,
   type CareerSubmissionResult,
@@ -459,7 +462,7 @@ export function CareersRoleExplorer() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleApplySubmit} noValidate className="pt-5 space-y-4">
+                <form onSubmit={handleApplySubmit} encType="multipart/form-data" noValidate className="pt-5 space-y-4">
                   <div className="sr-only" aria-hidden="true">
                     <label htmlFor="career_website">Website</label>
                     <input
@@ -526,22 +529,42 @@ export function CareersRoleExplorer() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label
-                        htmlFor="app-phone"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
-                      >
-                        Phone / WhatsApp *
-                      </label>
+                      <div className="flex items-center justify-between gap-2">
+                        <label
+                          htmlFor="app-phone"
+                          className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+                        >
+                          Phone / WhatsApp *
+                        </label>
+                        <span
+                          className={`shrink-0 whitespace-nowrap font-mono text-[10.5px] tabular-nums ${
+                            extractIndianPhoneDigits(phone).length === 10
+                              ? 'text-[#176838] font-semibold'
+                              : 'text-[#6E7167]'
+                          }`}
+                        >
+                          {extractIndianPhoneDigits(phone).length} / 10
+                        </span>
+                      </div>
                       <input
                         id="app-phone"
+                        name="phone"
                         type="tel"
+                        inputMode="numeric"
+                        autoComplete="tel"
                         required
                         value={phone}
+                        onFocus={() => {
+                          if (!phone) setPhone(INDIAN_PHONE_PREFIX);
+                        }}
+                        onBlur={() => {
+                          if (extractIndianPhoneDigits(phone).length === 0) setPhone('');
+                        }}
                         onChange={(e) => {
-                          setPhone(e.target.value);
+                          setPhone(formatIndianPhoneInput(e.target.value));
                           if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
                         }}
-                        className="w-full rounded-xl bg-[#F3F3EC]/70 focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-2.5 text-[16px] sm:text-[14.5px] text-[#111111] focus:outline-none transition-all"
+                        className="w-full rounded-xl bg-[#F3F3EC]/70 focus:bg-white border border-[#111111]/[0.10] focus:border-[#DB5801] px-4 py-2.5 text-[16px] sm:text-[14.5px] text-[#111111] tabular-nums focus:outline-none transition-all"
                       />
                       {errors.phone ? (
                         <p role="alert" className="text-[12px] text-[#DB5801]">
@@ -605,14 +628,15 @@ export function CareersRoleExplorer() {
 
                   {/* Resume / CV File Upload */}
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-3">
-                      <label
-                        htmlFor="app-resume"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
-                      >
-                        Resume / CV <span className="font-normal text-[#6E7167]">(Optional · PDF, DOC, DOCX · Max 4 MB)</span>
-                      </label>
-                    </div>
+                    <label
+                      htmlFor="app-resume"
+                      className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+                    >
+                      <span>Resume / CV</span>
+                      <span className="font-normal normal-case tracking-normal text-[#6E7167]">
+                        Optional · PDF, DOC, DOCX · Max 4 MB
+                      </span>
+                    </label>
 
                     <input
                       ref={resumeInputRef}
