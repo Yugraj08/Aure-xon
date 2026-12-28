@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from 'react';
 import gsap from 'gsap';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -10,18 +10,29 @@ import {
   ChevronDown,
   Clock,
   ExternalLink,
+  FileText,
   MapPin,
   Sparkles,
+  Upload,
   X,
 } from 'lucide-react';
 import { OPEN_ROLES, type OpenRole } from '@/data/company';
 import { SITE_CONFIG } from '@/data/navigation';
 import { useGsapContext } from '@/hooks/useGsapContext';
 import {
+  ALLOWED_RESUME_ACCEPT,
   submitCareerApplication,
+  validateResumeFile,
   type CareerSubmissionResult,
   type CareerValidationErrors,
 } from '@/lib/leadService';
+
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024 * 1024) {
+    return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  }
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
 
 const DEPARTMENTS = ['All Roles', ...Array.from(new Set(OPEN_ROLES.map((r) => r.department)))];
 
@@ -35,12 +46,15 @@ export function CareersRoleExplorer() {
   const [phone, setPhone] = useState('');
   const [portfolioUrl, setPortfolioUrl] = useState('');
   const [note, setNote] = useState('');
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [isDraggingResume, setIsDraggingResume] = useState(false);
   const [websiteUrl, setWebsiteUrl] = useState('');
   const [errors, setErrors] = useState<CareerValidationErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submission, setSubmission] = useState<CareerSubmissionResult | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const resumeInputRef = useRef<HTMLInputElement>(null);
 
   const visibleRoles: readonly OpenRole[] =
     selectedDepartment === 'All Roles'
@@ -96,9 +110,46 @@ export function CareersRoleExplorer() {
   };
 
   const closeModal = () => {
+    const shouldClearSubmitted = Boolean(submission?.ok);
     setApplyingRole(null);
     setErrors({});
     setSubmission(null);
+    setIsDraggingResume(false);
+    if (shouldClearSubmitted) {
+      setResumeFile(null);
+      if (resumeInputRef.current) resumeInputRef.current.value = '';
+    }
+  };
+
+  const applyResumeFile = (file: File | null) => {
+    if (!file) return;
+    const validationError = validateResumeFile(file);
+    if (validationError) {
+      setErrors((p) => ({ ...p, resume: validationError }));
+      setResumeFile(null);
+      if (resumeInputRef.current) resumeInputRef.current.value = '';
+      return;
+    }
+    setResumeFile(file);
+    setErrors((p) => ({ ...p, resume: undefined }));
+  };
+
+  const handleResumeChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] ?? null;
+    applyResumeFile(file);
+  };
+
+  const handleResumeDrop = (event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    setIsDraggingResume(false);
+    const file = event.dataTransfer.files?.[0] ?? null;
+    applyResumeFile(file);
+  };
+
+  const clearResumeFile = () => {
+    setResumeFile(null);
+    if (resumeInputRef.current) resumeInputRef.current.value = '';
+    setErrors((p) => ({ ...p, resume: undefined }));
   };
 
   const handleApplySubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -113,6 +164,7 @@ export function CareersRoleExplorer() {
       phone,
       portfolioUrl,
       note,
+      resume: resumeFile,
       websiteUrl,
     });
 
@@ -376,12 +428,21 @@ export function CareersRoleExplorer() {
                       : `Your profile and links for ${applyingRole} have been sent directly to ${SITE_CONFIG.formEmail}. Expect a reply within 5 business days.`}
                   </p>
 
+                  {submission.mode !== 'fallback' && resumeFile ? (
+                    <p className="inline-flex items-center gap-2 rounded-xl bg-[#F3F3EC] px-3.5 py-2 text-[12.5px] font-medium text-[#111111]">
+                      <FileText className="h-3.5 w-3.5 text-[#DB5801] shrink-0" aria-hidden="true" />
+                      <span className="truncate">Attached: {resumeFile.name}</span>
+                    </p>
+                  ) : null}
+
                   <div className="flex flex-wrap gap-3 pt-2">
                     <a
                       href={`mailto:${SITE_CONFIG.formEmail}?subject=${encodeURIComponent(
                         `Career Application (${submission.referenceId}): ${applyingRole}`
                       )}&body=${encodeURIComponent(
-                        `Name: ${applicantName}\nEmail: ${email}\nPhone: ${phone}\nPortfolio/GitHub: ${portfolioUrl}\nNote: ${note}`
+                        `Name: ${applicantName}\nEmail: ${email}\nPhone: ${phone}\nPortfolio/GitHub: ${portfolioUrl}${
+                          resumeFile ? `\nResume: ${resumeFile.name} (please attach manually)` : ''
+                        }\nNote: ${note}`
                       )}`}
                       className="btn-secondary !py-2.5 !px-4 !text-[12.5px] inline-flex items-center gap-1.5"
                     >
@@ -538,6 +599,88 @@ export function CareersRoleExplorer() {
                     {errors.note ? (
                       <p role="alert" className="text-[12px] text-[#DB5801]">
                         {errors.note}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  {/* Resume / CV File Upload */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <label
+                        htmlFor="app-resume"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+                      >
+                        Resume / CV <span className="font-normal text-[#6E7167]">(Optional · PDF, DOC, DOCX · Max 4 MB)</span>
+                      </label>
+                    </div>
+
+                    <input
+                      ref={resumeInputRef}
+                      id="app-resume"
+                      name="attachment"
+                      type="file"
+                      accept={ALLOWED_RESUME_ACCEPT}
+                      onChange={handleResumeChange}
+                      className="peer sr-only"
+                    />
+
+                    {resumeFile ? (
+                      <div className="flex items-center justify-between gap-3 rounded-xl bg-[#FBF4EC] border border-[#DB5801]/35 px-4 py-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-[#DB5801]/20 text-[#DB5801]">
+                            <FileText className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-[13.5px] font-semibold text-[#111111] truncate">
+                              {resumeFile.name}
+                            </p>
+                            <p className="text-[11.5px] text-[#5B5E55]">
+                              {formatFileSize(resumeFile.size)} · Ready to attach
+                            </p>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={clearResumeFile}
+                          aria-label="Remove uploaded resume"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white border border-[#111111]/[0.10] text-[#454840] hover:text-[#DB5801] hover:border-[#DB5801]/40 touch-manipulation active:scale-95 transition-colors"
+                        >
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    ) : (
+                      <label
+                        htmlFor="app-resume"
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          setIsDraggingResume(true);
+                        }}
+                        onDragLeave={() => setIsDraggingResume(false)}
+                        onDrop={handleResumeDrop}
+                        className={`flex items-center justify-center gap-3 rounded-xl border border-dashed px-4 py-4 cursor-pointer transition-all touch-manipulation peer-focus-visible:ring-2 peer-focus-visible:ring-[#DB5801]/50 peer-focus-visible:border-[#DB5801] ${
+                          isDraggingResume
+                            ? 'bg-[#FBF4EC] border-[#DB5801] text-[#111111]'
+                            : 'bg-[#F3F3EC]/70 hover:bg-[#F3F3EC] border-[#111111]/[0.20] hover:border-[#DB5801]/60 text-[#454840]'
+                        }`}
+                      >
+                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-[#111111]/[0.08] text-[#DB5801]">
+                          <Upload className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <div className="text-left">
+                          <span className="block text-[13.5px] font-semibold text-[#111111]">
+                            Upload resume or drop file here
+                          </span>
+                          <span className="block text-[11.5px] text-[#5B5E55]">
+                            PDF, DOC, or DOCX up to 4 MB
+                          </span>
+                        </div>
+                      </label>
+                    )}
+
+                    {errors.resume ? (
+                      <p role="alert" className="text-[12px] text-[#DB5801]">
+                        {errors.resume}
                       </p>
                     ) : null}
                   </div>

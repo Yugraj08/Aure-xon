@@ -2,6 +2,25 @@ import { SITE_CONFIG } from '@/data/navigation';
 import { SERVICES, type ServiceSlug } from '@/data/services';
 
 export const MAX_BRIEF_LENGTH = 2000;
+export const MAX_RESUME_SIZE_BYTES = 4 * 1024 * 1024;
+export const ALLOWED_RESUME_ACCEPT =
+  '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+
+const ALLOWED_RESUME_EXT_REGEX = /\.(pdf|doc|docx)$/i;
+
+export function validateResumeFile(file: File | null): string | undefined {
+  if (!file) return undefined;
+  if (!ALLOWED_RESUME_EXT_REGEX.test(file.name)) {
+    return 'Please upload a PDF, DOC, or DOCX file.';
+  }
+  if (file.size === 0) {
+    return 'The selected resume file appears to be empty.';
+  }
+  if (file.size > MAX_RESUME_SIZE_BYTES) {
+    return 'Resume file size must be 4 MB or smaller.';
+  }
+  return undefined;
+}
 
 export type LeadSubmissionMode =
   | 'webhook'
@@ -46,6 +65,7 @@ export interface CareerApplicationPayload {
   phone: string;
   portfolioUrl: string;
   note: string;
+  resume?: File | null;
   websiteUrl: string;
 }
 
@@ -55,6 +75,7 @@ export interface CareerValidationErrors {
   phone?: string;
   portfolioUrl?: string;
   note?: string;
+  resume?: string;
 }
 
 export interface CareerSubmissionResult {
@@ -117,6 +138,7 @@ interface EmailDispatchMeta {
   subject: string;
   replyTo: string;
   fields: Record<string, string>;
+  attachment?: File | null;
 }
 
 async function postJsonRequest(
@@ -176,7 +198,63 @@ function postWeb3Forms(accessKey: string, emailMeta: EmailDispatchMeta): Promise
   });
 }
 
+async function postFormSubmitMultipart(
+  recipientEmail: string,
+  emailMeta: EmailDispatchMeta,
+  attachment: File
+): Promise<boolean> {
+  const formData = new FormData();
+  for (const [key, value] of Object.entries(emailMeta.fields)) {
+    formData.append(key, value);
+  }
+  formData.append('_replyto', emailMeta.replyTo);
+  formData.append('_subject', emailMeta.subject);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  formData.append('attachment', attachment, attachment.name);
+
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+
+  try {
+    // Do NOT set Content-Type manually so the browser injects the multipart boundary.
+    const response = await fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+      },
+      body: formData,
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      return false;
+    }
+
+    const data = (await response.json().catch(() => null)) as {
+      success?: boolean | string;
+      ok?: boolean;
+    } | null;
+
+    if (!data) return true;
+    if (data.success !== undefined) {
+      return data.success === true || data.success === 'true';
+    }
+    if (data.ok !== undefined) {
+      return data.ok === true;
+    }
+    return true;
+  } catch {
+    return false;
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+}
+
 function postFormSubmit(recipientEmail: string, emailMeta: EmailDispatchMeta): Promise<boolean> {
+  if (emailMeta.attachment) {
+    return postFormSubmitMultipart(recipientEmail, emailMeta, emailMeta.attachment);
+  }
   return postJsonRequest(`https://formsubmit.co/ajax/${recipientEmail}`, {
     ...emailMeta.fields,
     _replyto: emailMeta.replyTo,
@@ -194,12 +272,14 @@ async function dispatchSubmission(
   const customWebhookUrl = process.env.NEXT_PUBLIC_LEAD_WEBHOOK_URL?.trim();
   const web3FormsKey = process.env.NEXT_PUBLIC_BACKUP_WEB3FORMS_KEY?.trim();
 
-  // Route every form submission exclusively to SITE_CONFIG.formEmail (aurexontechno@gmail.com)
+  // Route every form submission exclusively to SITE_CONFIG.formEmail (aurexontechno@gmail.com).
+  // Free Web3Forms plans reject binary file attachments, so use FormSubmit multipart whenever a file is attached.
+  const useWeb3Forms = Boolean(web3FormsKey) && !emailMeta.attachment;
   const tasks: Array<{ kind: 'webhook' | 'email'; promise: Promise<boolean> }> = [
     {
       kind: 'email',
-      promise: web3FormsKey
-        ? postWeb3Forms(web3FormsKey, emailMeta)
+      promise: useWeb3Forms
+        ? postWeb3Forms(web3FormsKey as string, emailMeta)
         : postFormSubmit(SITE_CONFIG.formEmail, emailMeta),
     },
   ];
@@ -319,11 +399,17 @@ export async function submitCareerApplication(
     errors.note = 'Please share a short note on work you have shipped (at least 10 characters).';
   }
 
+  const resumeError = validateResumeFile(payload.resume ?? null);
+  if (resumeError) {
+    errors.resume = resumeError;
+  }
+
   if (Object.keys(errors).length > 0) {
     return { ok: false, mode: 'validation_error', referenceId, errors };
   }
 
   const submittedAt = new Date().toISOString();
+  const resumeFile = payload.resume ?? null;
 
   return dispatchSubmission(
     referenceId,
@@ -335,12 +421,14 @@ export async function submitCareerApplication(
       phone: payload.phone.trim(),
       portfolioUrl: payload.portfolioUrl.trim(),
       note: payload.note.trim(),
+      ...(resumeFile ? { resumeFileName: resumeFile.name } : {}),
       submittedAt,
       source: 'aurexon.tech/careers',
     },
     {
       subject: `Career Application (${referenceId}) — ${payload.roleTitle} — ${payload.applicantName.trim()}`,
       replyTo: payload.email.trim(),
+      attachment: resumeFile,
       fields: {
         referenceId,
         role: payload.roleTitle,
@@ -348,6 +436,7 @@ export async function submitCareerApplication(
         email: payload.email.trim(),
         phone: payload.phone.trim(),
         portfolio: payload.portfolioUrl.trim(),
+        ...(resumeFile ? { resumeFile: resumeFile.name } : {}),
         message: payload.note.trim(),
         submittedAt,
         source: 'aurexon.tech/careers',
