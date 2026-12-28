@@ -529,23 +529,12 @@ export function CareersRoleExplorer() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <label
-                          htmlFor="app-phone"
-                          className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
-                        >
-                          Phone / WhatsApp *
-                        </label>
-                        <span
-                          className={`shrink-0 whitespace-nowrap font-mono text-[10.5px] tabular-nums ${
-                            extractIndianPhoneDigits(phone).length === 10
-                              ? 'text-[#176838] font-semibold'
-                              : 'text-[#6E7167]'
-                          }`}
-                        >
-                          {extractIndianPhoneDigits(phone).length} / 10
-                        </span>
-                      </div>
+                      <label
+                        htmlFor="app-phone"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+                      >
+                        Phone / WhatsApp *
+                      </label>
                       <input
                         id="app-phone"
                         name="phone"

@@ -494,23 +494,12 @@ export function QuoteForm() {
           </div>
 
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <label
-                htmlFor="phone"
-                className="block text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
-              >
-                Phone / WhatsApp *
-              </label>
-              <span
-                className={`shrink-0 whitespace-nowrap font-mono text-[11px] tabular-nums ${
-                  extractIndianPhoneDigits(phone).length === 10
-                    ? 'text-[#176838] font-semibold'
-                    : 'text-[#6E7167]'
-                }`}
-              >
-                {extractIndianPhoneDigits(phone).length} / 10
-              </span>
-            </div>
+            <label
+              htmlFor="phone"
+              className="block text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#454840]"
+            >
+              Phone / WhatsApp *
+            </label>
             <input
               id="phone"
               name="phone"
