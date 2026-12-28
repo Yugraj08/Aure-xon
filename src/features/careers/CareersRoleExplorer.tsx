@@ -373,12 +373,12 @@ export function CareersRoleExplorer() {
                   <p className="text-[14px] leading-relaxed text-[#454840]">
                     {submission.mode === 'fallback'
                       ? 'Automated email delivery is currently unreachable. Use the direct links below so our leads review your work immediately.'
-                      : `Your profile and links for ${applyingRole} have been sent directly to ${SITE_CONFIG.email}. Expect a reply within 5 business days.`}
+                      : `Your profile and links for ${applyingRole} have been sent directly to ${SITE_CONFIG.formEmail}. Expect a reply within 5 business days.`}
                   </p>
 
                   <div className="flex flex-wrap gap-3 pt-2">
                     <a
-                      href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
+                      href={`mailto:${SITE_CONFIG.formEmail}?subject=${encodeURIComponent(
                         `Career Application (${submission.referenceId}): ${applyingRole}`
                       )}&body=${encodeURIComponent(
                         `Name: ${applicantName}\nEmail: ${email}\nPhone: ${phone}\nPortfolio/GitHub: ${portfolioUrl}\nNote: ${note}`

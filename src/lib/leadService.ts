@@ -113,8 +113,6 @@ export function validateQuotePayload(payload: QuotePayload): QuoteValidationErro
   return errors;
 }
 
-const SECONDARY_NOTIFICATION_EMAIL = 'aurexontechno@gmail.com';
-
 interface EmailDispatchMeta {
   subject: string;
   replyTo: string;
@@ -194,27 +192,17 @@ async function dispatchSubmission(
   emailMeta: EmailDispatchMeta
 ): Promise<{ ok: true; mode: 'webhook' | 'email' | 'fallback'; referenceId: string }> {
   const customWebhookUrl = process.env.NEXT_PUBLIC_LEAD_WEBHOOK_URL?.trim();
-  const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
-  const backupWeb3FormsKey = process.env.NEXT_PUBLIC_BACKUP_WEB3FORMS_KEY?.trim();
+  const web3FormsKey = process.env.NEXT_PUBLIC_BACKUP_WEB3FORMS_KEY?.trim();
 
+  // Route every form submission exclusively to SITE_CONFIG.formEmail (aurexontechno@gmail.com)
   const tasks: Array<{ kind: 'webhook' | 'email'; promise: Promise<boolean> }> = [
     {
       kind: 'email',
       promise: web3FormsKey
         ? postWeb3Forms(web3FormsKey, emailMeta)
-        : postFormSubmit(SITE_CONFIG.email, emailMeta),
+        : postFormSubmit(SITE_CONFIG.formEmail, emailMeta),
     },
   ];
-
-  // Always dispatch a parallel copy to aurexontechno@gmail.com
-  if (SECONDARY_NOTIFICATION_EMAIL.toLowerCase() !== SITE_CONFIG.email.toLowerCase()) {
-    tasks.push({
-      kind: 'email',
-      promise: backupWeb3FormsKey
-        ? postWeb3Forms(backupWeb3FormsKey, emailMeta)
-        : postFormSubmit(SECONDARY_NOTIFICATION_EMAIL, emailMeta),
-    });
-  }
 
   if (customWebhookUrl) {
     const isAppsScript = customWebhookUrl.includes('script.google.com');

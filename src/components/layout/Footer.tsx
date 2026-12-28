@@ -70,14 +70,22 @@ export function Footer() {
                   {SITE_CONFIG.headquarters}
                 </span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-gold-primary" aria-hidden="true" />
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="font-medium text-pearl hover:text-gold-primary transition-colors"
-                >
-                  {SITE_CONFIG.email}
-                </a>
+              <div className="flex items-start gap-2.5">
+                <Mail className="h-4 w-4 mt-0.5 shrink-0 text-gold-primary" aria-hidden="true" />
+                <div className="flex flex-col gap-1">
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="font-medium text-pearl hover:text-gold-primary transition-colors"
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
+                  <a
+                    href={`mailto:${SITE_CONFIG.formEmail}`}
+                    className="font-medium text-pearl hover:text-gold-primary transition-colors"
+                  >
+                    {SITE_CONFIG.formEmail}
+                  </a>
+                </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <MessageCircle className="h-4 w-4 shrink-0 text-gold-primary" aria-hidden="true" />

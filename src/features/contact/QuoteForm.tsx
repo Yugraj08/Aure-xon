@@ -244,13 +244,13 @@ export function QuoteForm() {
           <p className="text-[14.5px] leading-relaxed text-[#454840]">
             {isFallback
               ? 'Could not reach the automated email relay right now. Tap Email or WhatsApp below with your prefilled brief so zero time is lost.'
-              : `We have delivered your capability scope and brief to ${SITE_CONFIG.email}. A senior software architect from our Vadodara team will follow up to schedule scoping.`}
+              : `We have delivered your capability scope and brief to ${SITE_CONFIG.formEmail}. A senior software architect from our Vadodara team will follow up to schedule scoping.`}
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <a
-            href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
+            href={`mailto:${SITE_CONFIG.formEmail}?subject=${encodeURIComponent(
               `Contact Enquiry ${submission.referenceId}`
             )}&body=${encodeURIComponent(prefilledSummary)}`}
             className="group rounded-2xl bg-[#FBF4EC] border border-[#DB5801]/25 hover:border-[#DB5801]/55 p-4 space-y-1 touch-manipulation active:scale-[0.985] transition-all"
@@ -258,9 +258,9 @@ export function QuoteForm() {
             <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E7167]">
               {isFallback ? 'Send via Email' : 'Email Copy'}
             </div>
-            <div className="text-[15px] font-semibold text-[#DB5801] inline-flex items-center gap-1">
-              <span>{SITE_CONFIG.email}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <div className="text-[15px] font-semibold text-[#DB5801] inline-flex items-center gap-1 break-all">
+              <span>{SITE_CONFIG.formEmail}</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </div>
           </a>
 
