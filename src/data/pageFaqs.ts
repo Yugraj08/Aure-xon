@@ -192,39 +192,39 @@ export const ABOUT_FAQS: readonly ServiceFaqItem[] = [
 
 export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
-    question: 'What does Aurexon look for when hiring engineers, designers, and interns?',
+    question: 'Which positions are currently open at Aurexon Technologies?',
     answer:
-      'We value ownership, real shipped projects over buzzwords, and clean fundamentals—whether that is intuitive UI/UX systems in Figma, responsive React/Next.js frontend interfaces, or scalable Java & Spring Boot APIs.',
+      'We are currently hiring for one active opening: Lead Generator (Business Development, Vadodara / Hybrid). Previous UI/UX Designer, Java Developer, and Frontend Developer Intern openings are now closed.',
+  },
+  {
+    question: 'Can I still submit my resume or portfolio if engineering or design hiring is closed?',
+    answer:
+      'Yes. Our direct application form remains active through the Open Talent Track on this page so you can still share your LinkedIn, portfolio, or GitHub for future openings.',
+  },
+  {
+    question: 'What does the Lead Generator role involve at Aurexon?',
+    answer:
+      'The Lead Generator identifies qualified B2B and SMB software prospects, manages outbound research and outreach on LinkedIn and email, qualifies requirements cleanly, and coordinates discovery calls for our engineering team.',
   },
   {
     question: 'How does the Aurexon hiring process work?',
     answer:
-      'Our process is fast and practical: an initial portfolio or GitHub review, a focused real-world design or coding exercise, and a direct team conversation—with zero multi-week committee delays.',
+      'Our process is fast and practical: an initial LinkedIn, portfolio, or track-record review, a focused real-world prospecting or role exercise, and a direct founder conversation—with zero multi-week committee delays.',
   },
   {
-    question: 'Can I apply if my exact role is not listed on the Careers page?',
+    question: 'Is the Lead Generator role remote, hybrid, or on-site in Vadodara?',
     answer:
-      'Yes. Use the Open Talent Track or send your Figma portfolio or GitHub to info@aurexon.tech—we regularly evaluate strong designers, developers, and interns who raise our product bar.',
+      'The Lead Generator role is Vadodara / Hybrid, working closely with our software and growth leads on Vasna Road.',
   },
   {
-    question: 'Are full-time roles and internships remote, hybrid, or on-site in Vadodara?',
+    question: 'How quickly do applicants hear back after applying?',
     answer:
-      'Our UI/UX Design, Backend Java, and Frontend Developer Intern roles are hybrid from our Vadodara studio, with coordination expectations discussed upfront based on the role.',
-  },
-  {
-    question: 'How quickly do candidates hear back after applying?',
-    answer:
-      'Every application is reviewed directly by team leads—shortlisted portfolios and GitHub profiles typically hear back within a few business days.',
-  },
-  {
-    question: 'What kind of projects will new hires and frontend interns work on?',
-    answer:
-      'Team members and interns work on live web applications, Tailwind CSS component libraries, SaaS reporting dashboards, Java backend APIs, and client system integrations alongside senior engineers.',
+      'Every application sent via the Careers form goes directly to our hiring desk—shortlisted candidates typically receive a response within 5 business days.',
   },
   {
     question: 'What should I include in my application?',
     answer:
-      'Include links to 2–3 shipped projects, Figma case studies, or GitHub repositories along with a brief note on what you built and your specific contribution.',
+      'Include your LinkedIn profile (or portfolio/GitHub for Open Talent Track), contact details, and a brief note highlighting past outreach campaigns, client conversations, or shipped work.',
   },
 ];
 

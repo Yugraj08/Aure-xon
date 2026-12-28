@@ -6,11 +6,11 @@ import { buildPageMetadata } from '@/lib/pageMetadata';
 
 export const metadata = buildPageMetadata({
   path: '/careers/',
-  title: 'Careers at Aurexon | Engineering, Internships & Design',
+  title: 'Careers at Aurexon | Lead Generator Opening in Vadodara',
   description:
-    'Explore open careers at Aurexon Technologies in Vadodara for UI/UX Designer, Java Developer, and Frontend Developer Intern roles across web apps, APIs, and ERP software.',
+    'Explore current careers at Aurexon Technologies in Vadodara. Open role for a Lead Generator supporting custom software, ERP, web application, and automation growth.',
   ogDescription:
-    'Join Aurexon Technologies in Vadodara as a UI/UX Designer, Java Developer, or Frontend Developer Intern building web applications, SaaS dashboards, and backend systems.',
+    'Join Aurexon Technologies in Vadodara as a Lead Generator driving qualified B2B software, web engineering, ERP, and automation conversations.',
   imageAlt: 'Careers at Aurexon Technologies',
 });
 
@@ -18,7 +18,7 @@ const CAREERS_SCHEMA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   url: `${SITE_CONFIG.siteUrl}/careers/`,
-  name: 'Careers at Aurexon | Engineering, Internships & Design',
+  name: 'Careers at Aurexon | Lead Generator Opening in Vadodara',
   isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
   mainEntity: {
     '@type': 'ItemList',
@@ -29,7 +29,7 @@ const CAREERS_SCHEMA: Record<string, unknown> = {
         '@type': 'JobPosting',
         title: role.title,
         description: `${role.summary} Requirements: ${role.requirements.join('; ')}.`,
-        datePosted: role.slug === 'frontend-developer-intern' ? '2026-12-22' : '2026-12-18',
+        datePosted: '2026-12-28',
         validThrough: '2027-06-30',
         employmentType: role.type.toLowerCase().includes('intern') ? 'INTERN' : 'FULL_TIME',
         hiringOrganization: {

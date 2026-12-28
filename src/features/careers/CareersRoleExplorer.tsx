@@ -133,10 +133,13 @@ export function CareersRoleExplorer() {
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#DB5801]">
             <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Open Positions · {OPEN_ROLES.length} Active Roles</span>
+            <span>
+              Open Positions · {OPEN_ROLES.length}{' '}
+              {OPEN_ROLES.length === 1 ? 'Active Role' : 'Active Roles'}
+            </span>
           </div>
           <h2 className="!text-[clamp(24px,3vw,34px)] text-[#111111]">
-            Find your team &amp; apply directly.
+            Current opening &amp; direct application.
           </h2>
         </div>
 
@@ -290,8 +293,8 @@ export function CareersRoleExplorer() {
             Don&apos;t see your exact title listed?
           </h3>
           <p className="text-[14px] text-[#454840]">
-            If you craft intuitive UI/UX systems or build reliable backend software, share your work
-            directly with our leads.
+            Previous technical and design roles are currently closed, though strong builders and
+            business talent can still use the form below to share work for upcoming openings.
           </p>
         </div>
 

@@ -90,47 +90,17 @@ export const COMPANY_PRINCIPLES: readonly CompanyPrinciple[] = [
 export const OPEN_ROLES: readonly OpenRole[] = [
   {
     index: '01',
-    slug: 'ui-ux-designer',
-    title: 'UI/UX Designer',
-    department: 'Product & Design',
+    slug: 'lead-generator',
+    title: 'Lead Generator',
+    department: 'Business Development',
     location: 'Vadodara / Hybrid',
     type: 'Full-time',
     summary:
-      'Design intuitive web platforms, SaaS dashboards, design systems, and user-centered product journeys across web and mobile.',
+      'Identify qualified B2B and SMB software prospects, run targeted outbound outreach, and book qualified discovery calls for custom software, web, ERP, and automation projects.',
     requirements: [
-      '2+ years designing production websites, SaaS dashboards, or mobile-first experiences in Figma',
-      'Strong command of typography, responsive layouts, micro-interactions, and accessibility contrast standards',
-      'Clear component handoff, interactive prototyping, and close collaboration with software engineers',
-    ],
-  },
-  {
-    index: '02',
-    slug: 'java-developer',
-    title: 'Java Developer',
-    department: 'Backend Engineering',
-    location: 'Vadodara / Hybrid',
-    type: 'Full-time',
-    summary:
-      'Build reliable backend services, RESTful APIs, ERP integrations, and scalable workflow automation using Java and Spring Boot.',
-    requirements: [
-      '2+ years production experience with Core Java (17+), Spring Boot, and REST API architecture',
-      'Strong command of PostgreSQL/MySQL query design, authentication, and third-party webhook integrations',
-      'Clean object-oriented code discipline, unit testing, and collaborative Git-based delivery',
-    ],
-  },
-  {
-    index: '03',
-    slug: 'frontend-developer-intern',
-    title: 'Frontend Developer Intern',
-    department: 'Frontend Engineering',
-    location: 'Vadodara / Hybrid',
-    type: 'Internship',
-    summary:
-      'Build responsive React and Next.js web interfaces, reusable Tailwind CSS components, and interactive dashboard views alongside senior engineers.',
-    requirements: [
-      'Solid foundations in HTML5, CSS3/Tailwind CSS, modern JavaScript (ES6+), and TypeScript fundamentals',
-      'Hands-on personal or academic projects built with React or Next.js demonstrating responsive mobile and desktop layouts',
-      'Attention to UI detail, basic Git workflow familiarity, and eagerness to ship real production features',
+      'Hands-on experience generating B2B leads via LinkedIn, email outreach, directories, or outbound calling',
+      'Strong communication skills to qualify client needs for websites, custom ERP/CRM, and automation services',
+      'Disciplined CRM follow-up hygiene, daily outreach tracking, and reliable coordination with engineering leads',
     ],
   },
 ];
@@ -138,20 +108,20 @@ export const OPEN_ROLES: readonly OpenRole[] = [
 export const HIRING_PROCESS: readonly HiringStep[] = [
   {
     index: '01',
-    title: 'Work & Portfolio Review',
+    title: 'Profile & Track Record Review',
     detail:
-      'Send your Figma portfolio, GitHub, or live shipped projects—no generic cover letters required.',
+      'Share your LinkedIn, portfolio, or prior lead-generation experience—no generic cover letters required.',
   },
   {
     index: '02',
-    title: 'Practical Build or Design Task',
+    title: 'Practical Prospecting Task',
     detail:
-      'A focused, real-world exercise (UI/UX flow critique, frontend component build, or Java backend problem) aligned with what you would ship here.',
+      'A focused, real-world exercise on researching B2B prospects, drafting clear outreach notes, and qualifying software enquiries.',
   },
   {
     index: '03',
     title: 'Founder Alignment & Offer',
     detail:
-      'Direct conversation on ownership, growth trajectory, and compensation—with fast turnaround within 5 business days.',
+      'Direct conversation on role ownership, outreach targets, and growth path—with fast turnaround within 5 business days.',
   },
 ];
