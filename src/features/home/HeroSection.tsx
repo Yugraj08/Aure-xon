@@ -473,16 +473,11 @@ export function HeroSection() {
               ref={dashboardParallaxRef}
               className="rounded-2xl bg-white border border-[#111111]/[0.11] shadow-[0_24px_70px_rgba(17,17,17,0.09)] overflow-hidden will-change-transform"
             >
-            {/* Window chrome + Demo Data label */}
-            <div className="px-4 py-2.5 bg-[#F5F5F2] border-b border-[#111111]/[0.07] flex items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
-              </div>
-              <span className="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#5B5E55]">
-                Demo Data · Sample System Preview
-              </span>
+            {/* Window chrome */}
+            <div className="px-4 py-2.5 bg-[#F5F5F2] border-b border-[#111111]/[0.07] flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
             </div>
 
             {/* Interactive Dashboard Tab Strip — exact navbar-style gliding white pill + orange text */}
