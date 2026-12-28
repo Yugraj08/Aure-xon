@@ -304,10 +304,10 @@ export function CapabilityLedger() {
 
       if (isSelected) {
         gsap.to(stackEl, {
-          y: baseY - 14,
-          scale: 1.04,
+          y: isDesktop ? baseY - 14 : -6,
+          scale: isDesktop ? 1.04 : 1,
           opacity: 1,
-          duration: 0.6,
+          duration: isDesktop ? 0.6 : 0.35,
           ease: 'power3.out',
           overwrite: 'auto',
         });
@@ -315,16 +315,16 @@ export function CapabilityLedger() {
           rotation: isDesktop ? placement.restAngle * 0.14 : 0,
           rotateX: 0,
           rotateY: 0,
-          duration: 0.7,
+          duration: isDesktop ? 0.7 : 0.35,
           ease: 'power3.out',
           overwrite: 'auto',
         });
       } else {
         gsap.to(stackEl, {
-          y: hasAnySelection ? baseY + 6 : baseY,
-          scale: hasAnySelection ? 0.965 : 1,
-          opacity: hasAnySelection ? 0.9 : 1,
-          duration: 0.55,
+          y: isDesktop ? (hasAnySelection ? baseY + 6 : baseY) : 0,
+          scale: isDesktop ? (hasAnySelection ? 0.965 : 1) : hasAnySelection ? 0.985 : 1,
+          opacity: hasAnySelection ? (isDesktop ? 0.9 : 0.88) : 1,
+          duration: isDesktop ? 0.55 : 0.35,
           ease: 'power3.out',
           overwrite: 'auto',
         });
@@ -510,9 +510,9 @@ export function CapabilityLedger() {
       ref={sectionRef}
       id="capabilities"
       aria-label="What We Do — Seven Capabilities"
-      className="scroll-mt-16 sm:scroll-mt-20 relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/[0.12] py-8 sm:py-10 lg:py-12 overflow-hidden"
+      className="scroll-mt-16 sm:scroll-mt-20 relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/[0.12] pt-8 pb-5 sm:py-10 lg:py-12 overflow-x-clip"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-5 lg:space-y-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-2 sm:space-y-5 lg:space-y-6">
         {/* Swiss Editorial Section Header */}
         <div className="flex flex-col items-center text-center space-y-4">
           <div className="overflow-hidden">
@@ -528,13 +528,10 @@ export function CapabilityLedger() {
             Core software engineering, API integration, and AI automation disciplines—supported by
             digital growth services. Click any board to bring it forward or explore its full scope.
           </p>
-          <div className="sm:hidden inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#A64814]">
-            <span>Swipe boards left / right →</span>
-          </div>
         </div>
 
         {/* Organic Overlapping Suspended Cluster (horizontal swipe deck on mobile, fanned grid on tablet/desktop) */}
-        <div className="pt-1 pb-2 flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:block sm:overflow-visible">
+        <div className="pt-4 pb-8 sm:pt-3 sm:pb-6 lg:py-4 flex overflow-x-auto snap-x snap-mandatory scroll-px-4 no-scrollbar gap-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:block sm:overflow-visible">
           <div className="contents sm:grid sm:grid-cols-2 lg:flex lg:items-start lg:justify-center sm:gap-5 lg:gap-0">
             {rowOneServices.map((service, idx) =>
               renderCard(service, idx > 0 ? 'lg:-ml-5 xl:-ml-6' : '')
