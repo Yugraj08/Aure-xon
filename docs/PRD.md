@@ -1,6 +1,6 @@
-# PRD.md — Product Requirements Document
+# PRD.md - Product Requirements Document
 **Project:** Aurexon Technologies Official Web Platform (`https://aurexon.tech`)  
-**Brand Identity:** `Λ U R E X O N` — *BUILD · INNOVATE · GROW* (Revenue & Operations Engineering)  
+**Brand Identity:** `Λ U R E X O N` | *BUILD · INNOVATE · GROW* (Revenue & Operations Engineering)  
 **Headquarters:** Vadodara, Gujarat, India (Serving B2B & B2C/D2C clients across India and globally)
 
 ---
@@ -9,7 +9,7 @@
 **Aurexon Technologies** is an end-to-end growth, web engineering, and business automation partner. We help companies bring in qualified customers, convert them online, and automate their daily operations under one roof.
 
 - **What Aurexon Solves for Clients:**
-  1. **Disconnected Growth & Operations:** Most businesses hire separate freelancers or agencies for ads, websites, branding, and software—causing leads to slip through the cracks. Aurexon connects marketing, web, and backend systems into one seamless pipeline.
+  1. **Disconnected Growth & Operations:** Most businesses hire separate freelancers or agencies for ads, websites, branding, and software, causing leads to slip through the cracks. Aurexon connects marketing, web, and backend systems into one seamless pipeline.
   2. **Low Ad Conversion & Slow Follow-Ups:** Running Meta or Google Ads without strong brand creative, fast landing pages, or instant WhatsApp responses wastes budget. We pair paid traffic with high-converting websites and automated WhatsApp lead capture.
   3. **Manual Operational Bottlenecks:** Growing businesses quickly outgrow spreadsheets. We replace manual tracking with custom executive dashboards and centralized ERP management for inventory, billing, and workflows.
 

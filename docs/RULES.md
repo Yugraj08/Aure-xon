@@ -4,7 +4,7 @@
 ### 4. `RULES.md` (Agent Execution Protocol, Coding Standards & Hard Limits)
 
 ```markdown
-# RULES.md — Agent Execution Protocol & Engineering Guardrails
+# RULES.md - Agent Execution Protocol & Engineering Guardrails
 
 ---
 
@@ -37,7 +37,7 @@
 - **LCP:** `< 2.5s` (Hero image must use `priority`, `fetchPriority="high"`, `loading="eager"`, and `< 180 KB` WebP/AVIF; 3D Three.js canvas mounts asynchronously via `next/dynamic` with `ssr: false` at `z-0` behind LCP content).
 - **TBT:** `< 200ms` (Pause WebGL `requestAnimationFrame` via `IntersectionObserver` when hero is off-screen; respect `prefers-reduced-motion`).
 - **CLS:** `< 0.1` (Every `<img>` or `<svg>` must declare explicit `width` and `height`).
-- **Crawlable Links:** Always use Next.js `<Link href="...">` (`<a href>`) for navigation—never `onClick={() => router.push(...)}` for site links.
+- **Crawlable Links:** Always use Next.js `<Link href="...">` (`<a href>`) for navigation; never `onClick={() => router.push(...)}` for site links.
 
 ## 5. Anti-Box Layout Principles (Zero Generic Card Grids)
 - 1. No Enclosed Card Grids: Never wrap services, metrics, or case studies in 2×2 or 3×2 rounded rectangular boxes.

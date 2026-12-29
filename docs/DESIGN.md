@@ -1,4 +1,4 @@
-# DESIGN.md — Visual Identity, Color Tokens & Typography System
+# DESIGN.md - Visual Identity, Color Tokens & Typography System
 **Benchmark:** Luxury Editorial Architectural Dark UI (Inspired by official Aurexon Logo)
 
 ---
