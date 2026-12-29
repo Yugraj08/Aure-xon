@@ -13,6 +13,7 @@ export interface CompanyPrinciple {
 }
 
 export interface OpenRole {
+  datePosted: string;
   index: string;
   slug: string;
   title: string;
@@ -90,38 +91,73 @@ export const COMPANY_PRINCIPLES: readonly CompanyPrinciple[] = [
 export const OPEN_ROLES: readonly OpenRole[] = [
   {
     index: '01',
-    slug: 'lead-generator',
-    title: 'Lead Generator',
-    department: 'Business Development',
+    datePosted: '2026-12-30',
+    slug: 'backend-developer',
+    title: 'Backend Developer',
+    department: 'Backend Engineering',
     location: 'Vadodara / Hybrid',
     type: 'Full-time',
     summary:
-      'Identify qualified B2B and SMB software prospects, run targeted outbound outreach, and book qualified discovery calls for custom software, web, ERP, and automation projects.',
+      'Build APIs and background jobs that keep orders, inventory, and customer records in sync across client systems.',
     requirements: [
-      'Hands-on experience generating B2B leads via LinkedIn, email outreach, directories, or outbound calling',
-      'Strong communication skills to qualify client needs for websites, custom ERP/CRM, and automation services',
-      'Disciplined CRM follow-up hygiene, daily outreach tracking, and reliable coordination with engineering leads',
+      'Experience building and documenting REST APIs with a server-side framework',
+      'Ability to design relational schemas, write SQL queries, and manage database migrations',
+      'Experience testing integrations and using logs to diagnose failed requests and retries',
+    ],
+  },
+  {
+    index: '02',
+    datePosted: '2026-12-30',
+    slug: 'social-media-post-creator',
+    title: 'Social Media Post Creator',
+    department: 'Social Media',
+    location: 'Vadodara / Hybrid',
+    type: 'Full-time',
+    summary:
+      'Turn campaign briefs into static posts, carousels, and captions that reflect each client’s brand and speak to their audience.',
+    requirements: [
+      'A portfolio of social posts and carousels showing strong typography and visual hierarchy',
+      'Ability to adapt designs for different platforms using Figma, Canva, or similar tools',
+      'Clear caption writing and an eye for consistency across a series of posts',
+    ],
+  },
+  {
+    index: '03',
+    datePosted: '2026-12-30',
+    slug: 'social-media-video-creator',
+    title: 'Social Media Video Creator',
+    department: 'Social Media',
+    location: 'Vadodara / Hybrid',
+    type: 'Full-time',
+    summary:
+      'Plan, shoot, and edit short vertical videos for Instagram Reels and YouTube Shorts, from the opening shot to the final cut.',
+    requirements: [
+      'A portfolio of short videos demonstrating storytelling, pacing, and sound editing',
+      'Ability to turn a brief into a script and shot list, then capture well-lit footage and clear audio',
+      'Experience editing vertical video with readable captions and platform-specific framing',
     ],
   },
 ];
 
+export const OPEN_ROLE_TITLES = new Intl.ListFormat('en').format(OPEN_ROLES.map((role) => role.title));
+
 export const HIRING_PROCESS: readonly HiringStep[] = [
   {
     index: '01',
-    title: 'Profile & Track Record Review',
+    title: 'Work & Portfolio Review',
     detail:
-      'Share your LinkedIn, portfolio, or prior lead-generation experience—no generic cover letters required.',
+      'Send your portfolio, GitHub profile, or links to published work—no generic cover letters required.',
   },
   {
     index: '02',
-    title: 'Practical Prospecting Task',
+    title: 'Practical Task',
     detail:
-      'A focused, real-world exercise on researching B2B prospects, drafting clear outreach notes, and qualifying software enquiries.',
+      'Complete a short exercise based on the role, such as debugging an API, drafting a carousel, or editing a clip.',
   },
   {
     index: '03',
     title: 'Founder Alignment & Offer',
     detail:
-      'Direct conversation on role ownership, outreach targets, and growth path—with fast turnaround within 5 business days.',
+      'Direct conversation on role ownership, expectations, and growth path—with fast turnaround within 5 business days.',
   },
 ];

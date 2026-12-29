@@ -1,16 +1,15 @@
 import { JsonLd } from '@/components/ui/JsonLd';
-import { OPEN_ROLES } from '@/data/company';
+import { OPEN_ROLES, OPEN_ROLE_TITLES } from '@/data/company';
 import { SITE_CONFIG } from '@/data/navigation';
 import { CareersView } from '@/features/careers/CareersView';
 import { buildPageMetadata } from '@/lib/pageMetadata';
 
+const careersTitle = 'Careers at Aurexon Technologies | Open Positions';
+
 export const metadata = buildPageMetadata({
   path: '/careers/',
-  title: 'Careers at Aurexon | Lead Generator Opening in Vadodara',
-  description:
-    'Explore current careers at Aurexon Technologies in Vadodara. Open role for a Lead Generator supporting custom software, ERP, web application, and automation growth.',
-  ogDescription:
-    'Join Aurexon Technologies in Vadodara as a Lead Generator driving qualified B2B software, web engineering, ERP, and automation conversations.',
+  title: careersTitle,
+  description: `Explore openings at Aurexon Technologies in Vadodara for ${OPEN_ROLE_TITLES}. Apply online.`,
   imageAlt: 'Careers at Aurexon Technologies',
 });
 
@@ -18,7 +17,7 @@ const CAREERS_SCHEMA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   url: `${SITE_CONFIG.siteUrl}/careers/`,
-  name: 'Careers at Aurexon | Lead Generator Opening in Vadodara',
+  name: careersTitle,
   isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
   mainEntity: {
     '@type': 'ItemList',
@@ -29,7 +28,7 @@ const CAREERS_SCHEMA: Record<string, unknown> = {
         '@type': 'JobPosting',
         title: role.title,
         description: `${role.summary} Requirements: ${role.requirements.join('; ')}.`,
-        datePosted: '2026-12-28',
+        datePosted: role.datePosted,
         validThrough: '2027-06-30',
         employmentType: role.type.toLowerCase().includes('intern') ? 'INTERN' : 'FULL_TIME',
         hiringOrganization: {
