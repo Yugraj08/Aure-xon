@@ -110,7 +110,7 @@ export const HIRING_PROCESS: readonly HiringStep[] = [
     index: '01',
     title: 'Profile & Track Record Review',
     detail:
-      'Share your LinkedIn, portfolio, or prior lead-generation experience—no generic cover letters required.',
+      'Share your LinkedIn, portfolio, or prior lead-generation experience, no generic cover letters required.',
   },
   {
     index: '02',
@@ -122,6 +122,6 @@ export const HIRING_PROCESS: readonly HiringStep[] = [
     index: '03',
     title: 'Founder Alignment & Offer',
     detail:
-      'Direct conversation on role ownership, outreach targets, and growth path—with fast turnaround within 5 business days.',
+      'Direct conversation on role ownership, outreach targets, and growth path with fast turnaround within 5 business days.',
   },
 ];

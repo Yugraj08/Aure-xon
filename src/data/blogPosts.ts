@@ -39,7 +39,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     readTime: '6 min read',
     category: 'Automation',
     excerpt:
-      'Why fast-growing SMEs and D2C brands outgrow phone-bound WhatsApp Business apps—and how official Meta Cloud API bots automate qualification, bookings, and ERP sync.',
+      'Why fast-growing SMEs and D2C brands outgrow phone-bound WhatsApp Business apps, and how official Meta Cloud API bots automate qualification, bookings, and ERP sync.',
     keywords: [
       'WhatsApp Business API integration',
       'WhatsApp bot for business',
@@ -51,7 +51,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
         heading: 'Where the Free WhatsApp Business App Breaks at Scale',
         paragraphs: [
           'Most founders start customer communication on the free WhatsApp Business mobile app. For fewer than fifteen conversations a day handled by a single person, it works well. Once Meta Click-to-WhatsApp ads or website enquiries cross thirty to fifty threads daily, the single-device architecture becomes a revenue leak.',
-          'Without structured routing or automated qualification, sales reps manually ask the same five questions—budget, city, SKU interest, timeline—hours after the prospect has already messaged a competitor.',
+          'Without structured routing or automated qualification, sales reps manually ask the same five questions (budget, city, SKU interest, timeline) hours after the prospect has already messaged a competitor.',
         ],
         bullets: [
           'Tied to physical handsets with fragile multi-device session limits.',
@@ -109,7 +109,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
         heading: 'The Hidden Ad Tax Inside Slow Websites',
         paragraphs: [
           'Many teams attribute rising cost per acquisition solely to audience fatigue. Yet slow mobile rendering caused by heavy scripts and unoptimized media frequently drops Largest Contentful Paint (LCP) into multi-second delays before visitors ever interact with the page.',
-          'On Meta Ads, bounced clicks starve your pixel of conversion events. On Google Search, slow landing page experience lowers Quality Score—forcing you to bid higher per click for the exact same ad position.',
+          'On Meta Ads, bounced clicks starve your pixel of conversion events. On Google Search, slow landing page experience lowers Quality Score, forcing you to bid higher per click for the exact same ad position.',
         ],
       },
       {
@@ -252,7 +252,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       {
         heading: 'Using Organic Social & Reels as a Zero-Waste Creative Lab',
         paragraphs: [
-          'Instead of guessing which angles to put paid budget behind, strong social media management publishes weekly Reels and LinkedIn carousels first—then scales the highest-retention organic winners directly into paid campaigns.',
+          'Instead of guessing which angles to put paid budget behind, strong social media management publishes weekly Reels and LinkedIn carousels first, then scales the highest-retention organic winners directly into paid campaigns.',
         ],
         inlineLink: {
           label: 'Explore Social Media Marketing & Reels Strategy',

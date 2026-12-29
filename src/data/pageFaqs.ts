@@ -9,7 +9,7 @@ export const PRODUCTS_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'Are Aurexon products built from real client deployments or standalone concepts?',
     answer:
-      'Every product originates directly from recurring bottlenecks solved in live B2B and D2C environments—such as sub-3-second WhatsApp lead routing, web-to-ERP order sync, and multi-channel ROAS telemetry.',
+      'Every product originates directly from recurring bottlenecks solved in live B2B and D2C environments, such as sub-3-second WhatsApp lead routing, web-to-ERP order sync, and multi-channel ROAS telemetry.',
   },
   {
     question: 'Can we deploy custom-tailored versions of these modules before public launch?',
@@ -24,7 +24,7 @@ export const PRODUCTS_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'How does Aurexon Flow API handle WhatsApp Cloud API compliance?',
     answer:
-      'Flow API runs strictly on Meta-approved Cloud API webhooks, opt-in workflows, and pre-verified utility templates—eliminating ban risks associated with unofficial phone-bound tools.',
+      'Flow API runs strictly on Meta-approved Cloud API webhooks, opt-in workflows, and pre-verified utility templates, eliminating ban risks associated with unofficial phone-bound tools.',
   },
   {
     question: 'Which platforms does Aurexon Core Sync integrate with?',
@@ -47,7 +47,7 @@ export const CASE_STUDIES_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'Can we start with a single bottleneck before consolidating our full stack?',
     answer:
-      'Yes. Most clients begin with their highest-leverage constraint—such as a sub-2-second storefront, official WhatsApp cart recovery, or spreadsheet-to-ERP migration—and layer adjacent pillars in structured sprints.',
+      'Yes. Most clients begin with their highest-leverage constraint, such as a sub-2-second storefront, official WhatsApp cart recovery, or spreadsheet-to-ERP migration, and layer adjacent pillars in structured sprints.',
   },
   {
     question: 'What industries do your transformation blueprints cover?',
@@ -67,7 +67,7 @@ export const CASE_STUDIES_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'Do you provide ongoing optimization after the initial blueprint ships?',
     answer:
-      'Yes. Teams can retain Aurexon for weekly ad creative testing, CRO sprints, WhatsApp flow tuning, and ERP feature extensions—or run independently with full documentation and SOP training.',
+      'Yes. Teams can retain Aurexon for weekly ad creative testing, CRO sprints, WhatsApp flow tuning, and ERP feature extensions, or run independently with full documentation and SOP training.',
   },
   {
     question: 'How can we request a blueprint tailored to our current bottlenecks?',
@@ -143,7 +143,7 @@ export const BLOG_ARTICLE_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'Do you support scoped AI workflow automation with human review?',
     answer:
-      'Yes. Where AI steps fit a workflow—such as extracting fields from uploaded documents or routing incoming requests—we enforce strict data privacy boundaries and human approval checkpoints.',
+      'Yes. Where AI steps fit a workflow, such as extracting fields from uploaded documents or routing incoming requests, we enforce strict data privacy boundaries and human approval checkpoints.',
   },
   {
     question: 'What happens after initial production launch?',
@@ -156,7 +156,7 @@ export const ABOUT_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'What does Aurexon Technologies specialize in as a software company in Vadodara?',
     answer:
-      'Aurexon Technologies focuses primarily on custom software engineering—building business websites and web applications, backend REST APIs, custom ERP and CRM modules, official WhatsApp Business API integrations, scoped AI workflows, and executive dashboards, supported by digital growth services.',
+      'Aurexon Technologies focuses primarily on custom software engineering, building business websites and web applications, backend REST APIs, custom ERP and CRM modules, official WhatsApp Business API integrations, scoped AI workflows, and executive dashboards, supported by digital growth services.',
   },
   {
     question: 'Where is Aurexon Technologies located and who do you work with?',
@@ -171,7 +171,7 @@ export const ABOUT_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'How does Aurexon structure software delivery?',
     answer:
-      'Projects progress through five clear stages—Discover, Strategise, Engineer, Deploy, and Evolve—with written scope milestones, schema documentation, and clean code handover.',
+      'Projects progress through five clear stages (Discover, Strategise, Engineer, Deploy, and Evolve) with written scope milestones, schema documentation, and clean code handover.',
   },
   {
     question: 'Can you connect new web apps or AI workflows to our existing ERP or legacy database?',
@@ -209,7 +209,7 @@ export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'How does the Aurexon hiring process work?',
     answer:
-      'Our process is fast and practical: an initial LinkedIn, portfolio, or track-record review, a focused real-world prospecting or role exercise, and a direct founder conversation—with zero multi-week committee delays.',
+      'Our process is fast and practical: an initial LinkedIn, portfolio, or track-record review, a focused real-world prospecting or role exercise, and a direct founder conversation, with zero multi-week committee delays.',
   },
   {
     question: 'Is the Lead Generator role remote, hybrid, or on-site in Vadodara?',
@@ -219,7 +219,7 @@ export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'How quickly do applicants hear back after applying?',
     answer:
-      'Every application sent via the Careers form goes directly to our hiring desk—shortlisted candidates typically receive a response within 5 business days.',
+      'Every application sent via the Careers form goes directly to our hiring desk; shortlisted candidates typically receive a response within 5 business days.',
   },
   {
     question: 'What should I include in my application?',
@@ -232,7 +232,7 @@ export const CONTACT_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'What happens after I submit a software or project brief on this page?',
     answer:
-      'Our engineering leads review your selected capabilities—custom software, ERP/CRM modules, API integrations, web applications, AI workflows, or dashboards—and follow up to schedule a practical scoping conversation and milestone outline.',
+      'Our engineering leads review your selected capabilities (custom software, ERP/CRM modules, API integrations, web applications, AI workflows, or dashboards) and follow up to schedule a practical scoping conversation and milestone outline.',
   },
   {
     question: 'Can I select Custom Requirement if my software project spans multiple systems?',

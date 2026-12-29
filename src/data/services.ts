@@ -265,7 +265,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       {
         question: 'How does role-based access control protect sensitive company records?',
         answer:
-          'Each staff member receives permissions scoped to their department and role—separating warehouse operations, sales follow-up, approval authorities, and financial reporting, backed by audit trails.',
+          'Each staff member receives permissions scoped to their department and role, separating warehouse operations, sales follow-up, approval authorities, and financial reporting, backed by audit trails.',
       },
       {
         question: 'How do you handle migrating historical Excel data without disrupting daily work?',
@@ -295,7 +295,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
     eyebrow: '03 · API INTEGRATIONS & AI AUTOMATION',
     headline: 'WhatsApp Business API Integration & Automation',
     summary:
-      'Official WhatsApp Business API integrations and scoped AI workflow automation—combining webhook sync, document processing, privacy controls, and human review.',
+      'Official WhatsApp Business API integrations and scoped AI workflow automation, combining webhook sync, document processing, privacy controls, and human review.',
     seoTitle: 'WhatsApp Business API Integration | Aurexon',
     seoDescription:
       'Official WhatsApp Business API integration, CRM/ERP webhook sync, and scoped AI workflow automation with document processing, privacy rules and human review.',
@@ -361,7 +361,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       {
         question: 'What kind of AI automation does Aurexon build on top of APIs and workflows?',
         answer:
-          'We focus on scoped, practical AI workflows—such as extracting structured fields from uploaded PDFs or purchase enquiries, categorizing support requests, and drafting summaries for team review—rather than unconstrained autonomous bots.',
+          'We focus on scoped, practical AI workflows, such as extracting structured fields from uploaded PDFs or purchase enquiries, categorizing support requests, and drafting summaries for team review, rather than unconstrained autonomous bots.',
       },
       {
         question: 'How do you handle privacy and prevent AI mistakes in customer or ERP workflows?',
@@ -404,7 +404,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       'Custom reporting software and BI dashboards uniting ERP operations, CRM pipelines, web metrics, and financial summaries behind role-based permissions.',
     seoTitle: 'Custom Dashboard Development & BI | Aurexon',
     seoDescription:
-      'Custom business dashboards and reporting software developed in Vadodara—connecting ERP records, CRM pipelines, automated data pipelines and role-based permissions.',
+      'Custom business dashboards and reporting software developed in Vadodara, connecting ERP records, CRM pipelines, automated data pipelines and role-based permissions.',
     keywords: [
       'custom dashboard development Vadodara',
       'custom business dashboards and reporting software',
@@ -467,7 +467,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
       {
         question: 'How do role-based permissions work inside custom BI portals?',
         answer:
-          'Authenticated users only see views and columns permitted for their role—so operations teams inspect dispatch metrics, sales managers track pipelines, and leadership reviews margin and cashflow summaries.',
+          'Authenticated users only see views and columns permitted for their role, so operations teams inspect dispatch metrics, sales managers track pipelines, and leadership reviews margin and cashflow summaries.',
       },
       {
         question: 'Why build custom reporting software instead of assembling weekly spreadsheets?',
@@ -895,7 +895,7 @@ export const HOME_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'What software development services does Aurexon provide from Vadodara?',
     answer:
-      'Aurexon builds custom websites and web applications, backend REST APIs, custom ERP and CRM software, official WhatsApp Business API and scoped AI workflow automation, and business reporting dashboards—supported by performance marketing, social media, and branding services.',
+      'Aurexon builds custom websites and web applications, backend REST APIs, custom ERP and CRM software, official WhatsApp Business API and scoped AI workflow automation, and business reporting dashboards, supported by performance marketing, social media, and branding services.',
   },
   {
     question: 'How do you scope and estimate the cost of a custom software project?',
@@ -915,7 +915,7 @@ export const HOME_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'How does Aurexon implement AI workflow automation safely for businesses?',
     answer:
-      'We scope AI strictly to bounded tasks—such as document extraction, message triage, or structured summarization—paired with clear data privacy rules, schema validation, audit trails, and human review checkpoints before external messages or database commits.',
+      'We scope AI strictly to bounded tasks, such as document extraction, message triage, or structured summarization, paired with clear data privacy rules, schema validation, audit trails, and human review checkpoints before external messages or database commits.',
   },
   {
     question: 'Where is Aurexon located and can Vadodara teams collaborate in person?',
