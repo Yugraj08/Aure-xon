@@ -11,7 +11,7 @@ export const metadata = buildPageMetadata({
     'Technical guides on custom ERP software, REST API integrations, WhatsApp Business API automation, Core Web Vitals, and supporting digital growth systems.',
   ogDescription:
     'Practical engineering and operational guides covering custom ERPs, WhatsApp Business API automation, web architecture, and supporting growth workflows.',
-  imageAlt: 'Aurexon Technologies — Software Engineering & Technology Insights',
+  imageAlt: 'Aurexon Technologies | Software Engineering & Technology Insights',
   keywords: [
     'software engineering insights blog',
     'custom ERP software guides',

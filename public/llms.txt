@@ -1,6 +1,6 @@
 # Aurexon Technologies
 
-> Aurexon Technologies is a software development company in Vadodara, India, serving B2B and D2C businesses across India, UAE, UK, and North America. Our primary capabilities include custom websites and web applications, backend REST APIs, custom ERP and CRM software, official WhatsApp Business API integrations, scoped AI workflow automation, and business reporting dashboards—supported by performance marketing, social media, and branding services.
+> Aurexon Technologies is a software development company in Vadodara, India, serving B2B and D2C businesses across India, UAE, UK, and North America. Our primary capabilities include custom websites and web applications, backend REST APIs, custom ERP and CRM software, official WhatsApp Business API integrations, scoped AI workflow automation, and business reporting dashboards, supported by performance marketing, social media, and branding services.
 
 - Website: https://www.aurexon.tech/
 - Sitemap: https://www.aurexon.tech/sitemap.xml

@@ -10,6 +10,6 @@ export function buildServiceMetadata(slug: ServiceSlug): Metadata {
     path: service.href,
     title: service.seoTitle,
     description: service.seoDescription,
-    imageAlt: `${service.name} — ${SITE_CONFIG.brandName}`,
+    imageAlt: `${service.name} | ${SITE_CONFIG.brandName}`,
   });
 }
