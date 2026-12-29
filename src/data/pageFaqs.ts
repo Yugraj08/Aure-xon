@@ -1,3 +1,4 @@
+import { OPEN_ROLE_TITLES } from './company';
 import type { ServiceFaqItem } from './services';
 
 export const PRODUCTS_FAQS: readonly ServiceFaqItem[] = [
@@ -194,27 +195,22 @@ export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'Which positions are currently open at Aurexon Technologies?',
     answer:
-      'We are currently hiring for one active opening: Lead Generator (Business Development, Vadodara / Hybrid). Previous UI/UX Designer, Java Developer, and Frontend Developer Intern openings are now closed.',
+      `We are hiring for the following positions in Vadodara: ${OPEN_ROLE_TITLES}.`,
   },
   {
-    question: 'Can I still submit my resume or portfolio if engineering or design hiring is closed?',
+    question: 'Can I apply if my role is not listed?',
     answer:
-      'Yes. Our direct application form remains active through the Open Talent Track on this page so you can still share your LinkedIn, portfolio, or GitHub for future openings.',
-  },
-  {
-    question: 'What does the Lead Generator role involve at Aurexon?',
-    answer:
-      'The Lead Generator identifies qualified B2B and SMB software prospects, manages outbound research and outreach on LinkedIn and email, qualifies requirements cleanly, and coordinates discovery calls for our engineering team.',
+      'Yes. Use the Open Talent Track to share your LinkedIn profile, portfolio, or GitHub for future openings.',
   },
   {
     question: 'How does the Aurexon hiring process work?',
     answer:
-      'Our process is fast and practical: an initial LinkedIn, portfolio, or track-record review, a focused real-world prospecting or role exercise, and a direct founder conversation, with zero multi-week committee delays.',
+      'We review your profile and work samples, then invite shortlisted applicants to complete a short task related to the role and meet with a founder.',
   },
   {
-    question: 'Is the Lead Generator role remote, hybrid, or on-site in Vadodara?',
+    question: 'Are these roles remote, hybrid, or on-site?',
     answer:
-      'The Lead Generator role is Vadodara / Hybrid, working closely with our software and growth leads on Vasna Road.',
+      'All current positions are full-time and hybrid, based at our Vadodara office on Vasna Road.',
   },
   {
     question: 'How quickly do applicants hear back after applying?',
@@ -224,7 +220,7 @@ export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'What should I include in my application?',
     answer:
-      'Include your LinkedIn profile (or portfolio/GitHub for Open Talent Track), contact details, and a brief note highlighting past outreach campaigns, client conversations, or shipped work.',
+      'Include your contact details, a link to your LinkedIn profile, portfolio, or GitHub, and a brief note about your contribution to a backend project, social post, video, or outreach campaign.',
   },
 ];
 

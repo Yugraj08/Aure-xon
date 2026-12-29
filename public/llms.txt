@@ -26,7 +26,7 @@
 - [Software Products](https://www.aurexon.tech/products/): Operational software modules including Aurexon Pulse BI, Aurexon Flow API, and Aurexon Core Sync.
 - [Case Studies](https://www.aurexon.tech/case-studies/): Bottleneck -> Architecture -> Outcome blueprints.
 - [About Us](https://www.aurexon.tech/about/): Software engineering focus, operating stages, and company overview in Vadodara.
-- [Careers](https://www.aurexon.tech/careers/): Currently hiring Lead Generator (Business Development, Vadodara / Hybrid); previous engineering and design openings are closed while the general application form remains open.
+- [Careers](https://www.aurexon.tech/careers/): Full-time hybrid openings in Vadodara for Lead Generator, Backend Developer, Social Media Post Creator, and Social Media Video Creator. General applications remain open.
 - [Contact Us](https://www.aurexon.tech/contact/): Discuss your custom software, ERP, CRM, API integration, website, dashboard, or AI automation project.
 
 ## Insights & Guides

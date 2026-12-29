@@ -194,7 +194,7 @@ export function CareersRoleExplorer() {
             </span>
           </div>
           <h2 className="!text-[clamp(24px,3vw,34px)] text-[#111111]">
-            Current opening &amp; direct application.
+            Current openings &amp; direct applications.
           </h2>
         </div>
 
@@ -348,8 +348,7 @@ export function CareersRoleExplorer() {
             Don&apos;t see your exact title listed?
           </h3>
           <p className="text-[14px] text-[#454840]">
-            Previous technical and design roles are currently closed, though strong builders and
-            business talent can still use the form below to share work for upcoming openings.
+            Share your work through the general application form for consideration when a suitable role opens.
           </p>
         </div>
 

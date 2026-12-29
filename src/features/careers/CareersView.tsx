@@ -5,7 +5,7 @@ import { ScrollRevealGroup } from '@/components/sections/ScrollRevealGroup';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { HIRING_PROCESS } from '@/data/company';
+import { HIRING_PROCESS, OPEN_ROLE_TITLES } from '@/data/company';
 import { CAREERS_FAQS } from '@/data/pageFaqs';
 import { CareersRoleExplorer } from '@/features/careers/CareersRoleExplorer';
 
@@ -16,7 +16,7 @@ export function CareersView() {
     <div className="bg-[#F3F3EC]">
       <PageHeader
         title="Careers at Aurexon Technologies"
-        description="Previous engineering, internship, and design openings are now closed. We are currently hiring a Lead Generator in Vadodara and our general application form remains open."
+        description={`We’re hiring in Vadodara for these roles: ${OPEN_ROLE_TITLES}. Our general application form remains open.`}
         meta={
           <Breadcrumbs
             items={[
