@@ -116,7 +116,7 @@ export function InsightsBentoGrid() {
 
   return (
     <div className="space-y-8">
-      {/* Category Filter Pill Strip — horizontally scrollable single-line Material bar on mobile */}
+      {/* Category Filter Pill Strip - horizontally scrollable single-line Material bar on mobile */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div
           role="tablist"

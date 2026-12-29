@@ -16,7 +16,7 @@ export function CareersView() {
     <div className="bg-[#F3F3EC]">
       <PageHeader
         title="Careers at Aurexon Technologies"
-        description="Previous engineering, internship, and design openings are now closed. We are currently hiring a Lead Generator in Vadodara—and our general application form remains open."
+        description="Previous engineering, internship, and design openings are now closed. We are currently hiring a Lead Generator in Vadodara and our general application form remains open."
         meta={
           <Breadcrumbs
             items={[

@@ -509,7 +509,7 @@ export function CapabilityLedger() {
     <section
       ref={sectionRef}
       id="capabilities"
-      aria-label="What We Do — Seven Capabilities"
+      aria-label="What We Do | Seven Capabilities"
       className="scroll-mt-16 sm:scroll-mt-20 relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/[0.12] pt-8 pb-5 sm:py-10 lg:py-12 overflow-x-clip"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-2 sm:space-y-5 lg:space-y-6">
@@ -525,7 +525,7 @@ export function CapabilityLedger() {
           </div>
 
           <p className="max-w-xl text-[14px] sm:text-[15px] text-[#111111]/80">
-            Core software engineering, API integration, and AI automation disciplines—supported by
+            Core software engineering, API integration, and AI automation disciplines, supported by
             digital growth services. Click any board to bring it forward or explore its full scope.
           </p>
         </div>

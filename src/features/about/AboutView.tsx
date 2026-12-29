@@ -30,7 +30,7 @@ const PHILOSOPHY_PILLARS = [
   {
     word: 'BUILD.',
     meaning:
-      'Clean software foundations first—structured data models, typed web applications, backend APIs, and custom ERP/CRM modules built to stay maintainable.',
+      'Clean software foundations first: structured data models, typed web applications, backend APIs, and custom ERP/CRM modules built to stay maintainable.',
   },
   {
     word: 'INNOVATE.',
@@ -86,7 +86,7 @@ const WORK_STEPS = [
     tag: 'Iterate & Support',
     icon: TrendingUp,
     detail:
-      'Extend software features cleanly as business operations change—adding custom dashboards, automations, or supporting growth campaigns.',
+      'Extend software features cleanly as business operations change by adding custom dashboards, automations, or supporting growth campaigns.',
     highlights: ['Reporting Portals', 'Workflow Extensions', 'Growth Support'],
     gridSpan: 'md:col-span-2 lg:col-span-3',
   },
@@ -411,7 +411,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
       {/* 1. Compact Case-Studies-Aligned Intro */}
       <PageHeader
         title="Building Software for Real Business Problems"
-        description="Based in Vadodara, Aurexon Technologies builds custom business software, backend APIs, ERP and CRM systems, workflow automation, and reporting dashboards—supported by digital growth services."
+        description="Based in Vadodara, Aurexon Technologies builds custom business software, backend APIs, ERP and CRM systems, workflow automation, and reporting dashboards, supported by digital growth services."
         meta={
           <Breadcrumbs
             items={[
@@ -422,7 +422,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
         }
       />
 
-      {/* 2. Mission & Vision — Modular Artistic Panels */}
+      {/* 2. Mission & Vision - Modular Artistic Panels */}
       <section aria-label="Mission and Vision" className="bg-[#E3E4DB] py-10 sm:py-14 border-b border-[#111111]/[0.12]">
         <div className="mx-auto max-w-7xl px-6 space-y-7">
           <div data-about-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -572,7 +572,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
                   className="text-[15px] leading-relaxed !text-[#F4F4EE]/90"
                 >
                   To be a trusted software engineering partner from Vadodara for teams across India
-                  and global markets—building reliable web applications, API integrations, ERP/CRM
+                  and global markets, building reliable web applications, API integrations, ERP/CRM
                   systems, and AI automation backed by growth execution when needed.
                 </p>
               </div>
@@ -640,7 +640,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
         </div>
       </section>
 
-      {/* 4. Our Philosophy — BUILD. INNOVATE. GROW. */}
+      {/* 4. Our Philosophy - BUILD. INNOVATE. GROW. */}
       <section aria-label="Our Philosophy" className="bg-[#111111] text-[#F4F4EE] py-14 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="divide-y divide-white/[0.12] border-y border-white/[0.12]">
@@ -671,7 +671,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
         </div>
       </section>
 
-      {/* 5. What Makes Us Different — Minimal Editorial Blocks */}
+      {/* 5. What Makes Us Different - Minimal Editorial Blocks */}
       <section aria-label="What makes Aurexon different" className="bg-[#E3E4DB] py-14 sm:py-24 lg:py-28 border-b border-[#111111]/[0.12]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10 sm:space-y-14">
           <div data-about-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
@@ -714,7 +714,7 @@ export function AboutView({ serifClassName }: AboutViewProps) {
         </div>
       </section>
 
-      {/* 6. How We Work — Interactive 5-Stage Bento Pipeline */}
+      {/* 6. How We Work - Interactive 5-Stage Bento Pipeline */}
       <section
         aria-label="How we work"
         className="bg-[#F4F4EE] py-14 sm:py-24 lg:py-28 border-b border-[#111111]/[0.12]"

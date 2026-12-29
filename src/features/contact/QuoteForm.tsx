@@ -241,7 +241,7 @@ export function QuoteForm() {
         <div className="space-y-2.5">
           <h2 className="!text-[26px] sm:!text-[30px] !leading-tight text-[#111111]">
             {isFallback
-              ? 'Your brief is validated—send it directly to our engineering desk.'
+              ? 'Your brief is validated. Send it directly to our engineering desk.'
               : 'Request sent! Our engineering team has received your project brief.'}
           </h2>
           <p className="text-[14.5px] leading-relaxed text-[#454840]">

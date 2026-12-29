@@ -418,13 +418,13 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Lower Centerpiece — Live Interactive Dashboard Showcase (Option B) */}
+        {/* Lower Centerpiece - Live Interactive Dashboard Showcase (Option B) */}
         <div
           ref={dashboardScrollRef}
           className="relative z-10 mx-auto max-w-[820px] pt-1 pb-8 sm:pb-10 will-change-transform"
         >
           <div className="relative">
-            {/* Floating WhatsApp Lead Qualified Card (Left margin on xl+ — clean gap) */}
+            {/* Floating WhatsApp Lead Qualified Card (Left margin on xl+ - clean gap) */}
             <div
               data-float-entrance
               className="hidden xl:block absolute right-full mr-4 top-28 z-20 will-change-transform"
@@ -447,7 +447,7 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Floating ERP Order Synced Pill (Right margin on xl+ — clean gap) */}
+            {/* Floating ERP Order Synced Pill (Right margin on xl+ - clean gap) */}
             <div
               data-float-entrance
               className="hidden xl:block absolute left-full ml-4 bottom-20 z-20 will-change-transform"
@@ -480,7 +480,7 @@ export function HeroSection() {
               <span className="h-2.5 w-2.5 rounded-full bg-[#D1D2CC]" />
             </div>
 
-            {/* Interactive Dashboard Tab Strip — exact navbar-style gliding white pill + orange text */}
+            {/* Interactive Dashboard Tab Strip - exact navbar-style gliding white pill + orange text */}
             <div className="px-3 sm:px-5 py-2.5 bg-[#FAFBF8] border-b border-[#111111]/[0.07] flex items-center justify-between gap-2.5">
               <div
                 role="tablist"
