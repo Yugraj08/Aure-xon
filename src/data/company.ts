@@ -91,6 +91,22 @@ export const COMPANY_PRINCIPLES: readonly CompanyPrinciple[] = [
 export const OPEN_ROLES: readonly OpenRole[] = [
   {
     index: '01',
+    datePosted: '2026-12-28',
+    slug: 'lead-generator',
+    title: 'Lead Generator',
+    department: 'Business Development',
+    location: 'Vadodara / Hybrid',
+    type: 'Full-time',
+    summary:
+      'Identify qualified B2B and SMB software prospects, run targeted outbound outreach, and book qualified discovery calls for custom software, web, ERP, and automation projects.',
+    requirements: [
+      'Hands-on experience generating B2B leads via LinkedIn, email outreach, directories, or outbound calling',
+      'Strong communication skills to qualify client needs for websites, custom ERP/CRM, and automation services',
+      'Disciplined CRM follow-up hygiene, daily outreach tracking, and reliable coordination with engineering leads',
+    ],
+  },
+  {
+    index: '02',
     datePosted: '2026-12-30',
     slug: 'backend-developer',
     title: 'Backend Developer',
@@ -106,7 +122,7 @@ export const OPEN_ROLES: readonly OpenRole[] = [
     ],
   },
   {
-    index: '02',
+    index: '03',
     datePosted: '2026-12-30',
     slug: 'social-media-post-creator',
     title: 'Social Media Post Creator',
@@ -122,7 +138,7 @@ export const OPEN_ROLES: readonly OpenRole[] = [
     ],
   },
   {
-    index: '03',
+    index: '04',
     datePosted: '2026-12-30',
     slug: 'social-media-video-creator',
     title: 'Social Media Video Creator',
@@ -146,13 +162,13 @@ export const HIRING_PROCESS: readonly HiringStep[] = [
     index: '01',
     title: 'Work & Portfolio Review',
     detail:
-      'Send your portfolio, GitHub profile, or links to published work—no generic cover letters required.',
+      'Send your LinkedIn profile, portfolio, GitHub profile, or links to published work—no generic cover letters required.',
   },
   {
     index: '02',
     title: 'Practical Task',
     detail:
-      'Complete a short exercise based on the role, such as debugging an API, drafting a carousel, or editing a clip.',
+      'Complete a short exercise based on the role, such as debugging an API, drafting a carousel, editing a clip, or qualifying a prospect.',
   },
   {
     index: '03',
