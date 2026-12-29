@@ -162,7 +162,7 @@ export const HIRING_PROCESS: readonly HiringStep[] = [
     index: '01',
     title: 'Work & Portfolio Review',
     detail:
-      'Send your LinkedIn profile, portfolio, GitHub profile, or links to published work—no generic cover letters required.',
+      'Send your LinkedIn profile, portfolio, GitHub profile, or links to published work, no generic cover letters required.',
   },
   {
     index: '02',
@@ -174,6 +174,6 @@ export const HIRING_PROCESS: readonly HiringStep[] = [
     index: '03',
     title: 'Founder Alignment & Offer',
     detail:
-      'Direct conversation on role ownership, expectations, and growth path—with fast turnaround within 5 business days.',
+      'Direct conversation on role ownership, expectations, and growth path with fast turnaround within 5 business days.',
   },
 ];

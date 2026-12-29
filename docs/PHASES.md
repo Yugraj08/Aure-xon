@@ -1,4 +1,4 @@
-# PHASES.md — Phased Implementation Roadmap
+# PHASES.md - Phased Implementation Roadmap
 
 ---
 

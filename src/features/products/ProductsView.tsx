@@ -31,7 +31,7 @@ export function ProductsView() {
     <>
       <PageHeader
         title="Software products built from live operations."
-        description="Standalone AI, automation, and telemetry modules extracted from our engineering work—currently in production verification."
+        description="Standalone AI, automation, and telemetry modules extracted from our engineering work, currently in production verification."
         meta={
           <Breadcrumbs
             items={[

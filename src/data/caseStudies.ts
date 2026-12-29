@@ -45,7 +45,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     region: 'Vadodara, Gujarat · Global Export',
     title: 'Excel-to-ERP Migration + Live Executive KPI Portal',
     bottleneck:
-      'Sales enquiries arrived across phone calls, WhatsApp chats, and website forms, while warehouse inventory and GST billing lived in 14 disconnected Excel sheets—causing stock discrepancies and 20+ hours of manual weekly reconciliation.',
+      'Sales enquiries arrived across phone calls, WhatsApp chats, and website forms, while warehouse inventory and GST billing lived in 14 disconnected Excel sheets, causing stock discrepancies and 20+ hours of manual weekly reconciliation.',
     architecture:
       'Sanitized legacy SKU and vendor masters into a unified custom ERP with strict role-based approval gates, connected website quote forms and official WhatsApp API qualification straight to ERP lead/order creation, and launched a real-time executive dashboard for cashflow, receivables, and multi-warehouse stock.',
     outcome:
@@ -64,7 +64,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     region: 'India · UAE · UK',
     title: 'LinkedIn Executive Demand + Conversion Identity Redesign',
     bottleneck:
-      'Outbound cold email yield was falling, brand positioning looked generic compared to regional competitors, and inbound prospects waited 6–12 hours for a sales reply—losing deals to faster responders.',
+      'Outbound cold email yield was falling, brand positioning looked generic compared to regional competitors, and inbound prospects waited 6–12 hours for a sales reply, losing deals to faster responders.',
     architecture:
       'Crafted an obsidian architectural brand identity and conversion messaging framework, launched founder-led LinkedIn B2B content and short-form video series, engineered a Next.js static authority portal, and connected an instant WhatsApp API bot that qualifies scope and books discovery slots in under 60 seconds.',
     outcome:

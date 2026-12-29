@@ -300,7 +300,7 @@ export function ServiceInteractiveShowcase({
         </div>
       </section>
 
-      {/* Execution Architecture — Animated 3-Stage Sprint Timeline */}
+      {/* Execution Architecture - Animated 3-Stage Sprint Timeline */}
       <section className="mx-auto max-w-7xl px-6 py-10 sm:py-14 hairline-t">
         <div className="pb-6 sm:pb-8 space-y-2.5 max-w-2xl">
           <div className="text-[11px] uppercase tracking-[0.2em] text-gold-primary">

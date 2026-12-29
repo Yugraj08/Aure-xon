@@ -19,7 +19,7 @@ export const metadata = buildPageMetadata({
     'Learn about Aurexon Technologies in Vadodara and how we engineer business software, backend APIs, ERP and CRM systems, AI workflow automation, and dashboards.',
   ogDescription:
     'Software engineering team in Vadodara building custom software, web applications, backend APIs, ERP/CRM integrations, workflow automation, and reporting portals.',
-  imageAlt: 'About Aurexon Technologies — Software Engineering in Vadodara',
+  imageAlt: 'About Aurexon Technologies | Software Engineering in Vadodara',
   keywords: [
     'about Aurexon Technologies',
     'software engineering in Vadodara',

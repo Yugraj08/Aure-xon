@@ -10,7 +10,7 @@ export const metadata = buildPageMetadata({
     'Explore business software products, KPI dashboards, WhatsApp API automation tools, and ERP connectors engineered by Aurexon Technologies.',
   ogDescription:
     'Purpose-built software tools, automation engines, and operational systems engineered by Aurexon Technologies.',
-  imageAlt: 'Business Software & AI Products — Aurexon Technologies',
+  imageAlt: 'Business Software & AI Products | Aurexon Technologies',
   keywords: [
     'business software products',
     'Aurexon Pulse BI dashboard',

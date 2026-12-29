@@ -59,7 +59,7 @@ export function BrandMark({
       />
       <Image
         src="/images/aurexon-wordmark.webp"
-        alt="AUREXON — Build, Innovate, Grow"
+        alt="AUREXON | Build, Innovate, Grow"
         width={dims.wordW}
         height={dims.wordH}
         style={{ width: dims.wordW, height: 'auto' }}

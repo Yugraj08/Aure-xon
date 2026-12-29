@@ -87,7 +87,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       <ContactRedirectBand
         eyebrow="Discuss Your Project"
         title={`Need ${service.name} engineered for your business?`}
-        description="Share your workflows, existing tools, and target deliverables—our Vadodara engineering team will follow up to scope architecture and next steps."
+        description="Share your workflows, existing tools, and target deliverables. Our Vadodara engineering team will follow up to scope architecture and next steps."
         href={`/contact/?service=${service.slug}`}
       />
 

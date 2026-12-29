@@ -36,7 +36,7 @@ const DIAGNOSTIC_PROMISES = [
     icon: ShieldCheck,
     title: 'Full Code & Data Ownership',
     detail:
-      'Clear milestone delivery without vendor lock-in—you retain 100% ownership of source code, repositories, infrastructure, and business data.',
+      'Clear milestone delivery without vendor lock-in. You retain 100% ownership of source code, repositories, infrastructure, and business data.',
   },
 ] as const;
 
@@ -121,7 +121,7 @@ export function ContactView() {
     <div ref={containerRef} className="bg-[#F3F3EC]">
       <PageHeader
         title="Contact Aurexon Technologies"
-        description="Contact our Vadodara engineering team to discuss your custom software, ERP, CRM, backend API integration, website, dashboard, or AI automation project—and get a clear technical scope."
+        description="Contact our Vadodara engineering team to discuss your custom software, ERP, CRM, backend API integration, website, dashboard, or AI automation project, and get a clear technical scope."
         meta={
           <Breadcrumbs
             items={[

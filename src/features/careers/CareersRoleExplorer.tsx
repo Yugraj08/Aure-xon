@@ -421,7 +421,7 @@ export function CareersRoleExplorer() {
 
                   <h4 className="font-display text-[22px] font-bold text-[#111111]">
                     {submission.mode === 'fallback'
-                      ? 'Application validated—send directly via email or WhatsApp.'
+                      ? 'Application validated. Send directly via email or WhatsApp.'
                       : 'Application received!'}
                   </h4>
                   <p className="text-[14px] leading-relaxed text-[#454840]">

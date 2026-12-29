@@ -1,4 +1,4 @@
-# TEST_PLAN.md — Core Web Vitals, SEO & Security Verification Gates
+# TEST_PLAN.md - Core Web Vitals, SEO & Security Verification Gates
 
 ---
 
@@ -8,7 +8,7 @@ Run Lighthouse (Mobile & Desktop, Simulated Throttling) and inspect `out/` asset
 - [ ] **Hero Landscape Image (`/images/hero-landscape.webp`):** `1920×1080` (`16:9`), file size `< 180 KB`, preloaded with `fetchPriority="high"`.
 - [ ] **Largest Contentful Paint (LCP):** `< 2.5s` on Mobile and `< 1.2s` on Desktop.
 - [ ] **Total Blocking Time (TBT):** `< 200ms` (target `< 80ms`).
-- [ ] **Cumulative Layout Shift (CLS):** `< 0.1` (target `0.00` — verify zero shift when fonts and hero image load).
+- [ ] **Cumulative Layout Shift (CLS):** `< 0.1` (target `0.00`, verify zero shift when fonts and hero image load).
 
 ---
 

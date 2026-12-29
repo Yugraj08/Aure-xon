@@ -11,7 +11,7 @@ export const metadata = buildPageMetadata({
     'Aurexon Technologies develops business websites, custom ERP software, AI automation and dashboards in Vadodara, supported by digital growth services.',
   ogDescription:
     'Based in Vadodara, Aurexon develops custom software, backend APIs, custom ERP and CRM systems, AI workflow automation, and business dashboards, supported by digital growth services.',
-  imageAlt: 'Aurexon Technologies — Software Development Company in Vadodara',
+  imageAlt: 'Aurexon Technologies | Software Development Company in Vadodara',
   keywords: [
     'software development company in Vadodara',
     'custom software development Vadodara',

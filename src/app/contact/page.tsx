@@ -10,7 +10,7 @@ export const metadata = buildPageMetadata({
     'Contact Aurexon Technologies in Vadodara to discuss your software, ERP, API integration, website or AI automation project.',
   ogDescription:
     'Contact Aurexon Technologies in Vadodara to discuss your software, ERP, CRM, backend API integration, website, dashboard, or AI automation project.',
-  imageAlt: 'Contact Aurexon Technologies — Discuss Your Software Project',
+  imageAlt: 'Contact Aurexon Technologies | Discuss Your Software Project',
   keywords: [
     'contact Aurexon',
     'software development company Vadodara',

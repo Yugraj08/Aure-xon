@@ -1,4 +1,4 @@
-# MEMORY.md — Project Decisions & Progress Log
+# MEMORY.md - Project Decisions & Progress Log
 
 ---
 
@@ -15,11 +15,11 @@
 ## 2. Current Build Status
 - **Active Phase:** Phase 4 Complete (Production Static Export Ready)
 - **Completed Phases:**
-  - Phase 1 — Next.js 14 Static Shell, Design System & Homepage (`/`)
-  - Phase 1.5 — Three.js Orbital Hero (`HeroOrbitalScene.tsx`), GSAP ScrollTrigger Choreography (`useGsapContext.ts`), and Lenis Smooth Scroll (`SmoothScrollProvider.tsx`)
-  - Phase 2 — Seven Dedicated SEO Service Landing Pages (`/services/*`)
-  - Phase 3 — Case Studies (`/case-studies`), 4 SEO Blog Articles (`/blog`, `/blog/[slug]`), and Interactive Quote Flow (`/contact`)
-  - Phase 4 — Sitemap (`src/app/sitemap.ts`), Robots (`public/robots.txt`), and Full `TEST_PLAN.md` Static HTML & Asset Budget QA
+  - Phase 1 - Next.js 14 Static Shell, Design System & Homepage (`/`)
+  - Phase 1.5 - Three.js Orbital Hero (`HeroOrbitalScene.tsx`), GSAP ScrollTrigger Choreography (`useGsapContext.ts`), and Lenis Smooth Scroll (`SmoothScrollProvider.tsx`)
+  - Phase 2 - Seven Dedicated SEO Service Landing Pages (`/services/*`)
+  - Phase 3 - Case Studies (`/case-studies`), 4 SEO Blog Articles (`/blog`, `/blog/[slug]`), and Interactive Quote Flow (`/contact`)
+  - Phase 4 - Sitemap (`src/app/sitemap.ts`), Robots (`public/robots.txt`), and Full `TEST_PLAN.md` Static HTML & Asset Budget QA
 - **Next Action:** Ready for deployment of `out/` to production hosting (`https://aurexon.tech`).
 
 ---

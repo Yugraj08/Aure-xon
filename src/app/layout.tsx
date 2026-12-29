@@ -64,7 +64,7 @@ export const metadata: Metadata = {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Aurexon Technologies — Software Development Company in Vadodara',
+        alt: 'Aurexon Technologies | Software Development Company in Vadodara',
       },
     ],
   },

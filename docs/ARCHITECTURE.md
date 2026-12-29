@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — Technical Architecture & Data Flow
+# ARCHITECTURE.md - Technical Architecture & Data Flow
 **Framework:** Next.js 14 (App Router) with `output: 'export'` (100% Pre-Rendered Static HTML)  
 **Language:** TypeScript (Strict Mode)  
 **Styling:** Tailwind CSS + Custom CSS Design Tokens
@@ -39,7 +39,7 @@ aurexon/
     ├── app/
     │   ├── layout.tsx               # Root HTML, fonts, AnnouncementBar, Header, Footer, Org JSON-LD
     │   ├── globals.css              # Color variables, exact typography rules, 1px hairline utilities
-    │   ├── page.tsx                 # Home (/) — Landscape Hero, KPI Strip, 7-Pillar Ledger, Cases, FAQs
+    │   ├── page.tsx                 # Home (/) - Landscape Hero, KPI Strip, 7-Pillar Ledger, Cases, FAQs
     │   ├── sitemap.ts               # Static XML sitemap generator for all 11+ routes
     │   ├── services/
     │   │   ├── performance-marketing/page.tsx

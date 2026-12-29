@@ -396,7 +396,7 @@ export async function submitQuoteRequest(
       source: 'aurexon.tech/contact',
     },
     {
-      subject: `New Aurexon Contact Enquiry (${referenceId}) — ${payload.fullName.trim()}`,
+      subject: `New Aurexon Contact Enquiry (${referenceId}) - ${payload.fullName.trim()}`,
       replyTo: payload.workEmail.trim(),
       fields: {
         referenceId,
@@ -468,7 +468,7 @@ export async function submitCareerApplication(
       source: 'aurexon.tech/careers',
     },
     {
-      subject: `Career Application (${referenceId}) — ${payload.roleTitle} — ${payload.applicantName.trim()}`,
+      subject: `Career Application (${referenceId}) - ${payload.roleTitle} - ${payload.applicantName.trim()}`,
       replyTo: payload.email.trim(),
       attachment: resumeFile,
       fields: {
