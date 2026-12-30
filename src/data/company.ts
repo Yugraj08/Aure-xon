@@ -108,22 +108,6 @@ export const OPEN_ROLES: readonly OpenRole[] = [
   {
     index: '02',
     datePosted: '2026-12-30',
-    slug: 'backend-developer',
-    title: 'Backend Developer',
-    department: 'Backend Engineering',
-    location: 'Vadodara / Hybrid',
-    type: 'Full-time',
-    summary:
-      'Build APIs and background jobs that keep orders, inventory, and customer records in sync across client systems.',
-    requirements: [
-      'Experience building and documenting REST APIs with a server-side framework',
-      'Ability to design relational schemas, write SQL queries, and manage database migrations',
-      'Experience testing integrations and using logs to diagnose failed requests and retries',
-    ],
-  },
-  {
-    index: '03',
-    datePosted: '2026-12-30',
     slug: 'social-media-post-creator',
     title: 'Social Media Post Creator',
     department: 'Social Media',
@@ -138,7 +122,7 @@ export const OPEN_ROLES: readonly OpenRole[] = [
     ],
   },
   {
-    index: '04',
+    index: '03',
     datePosted: '2026-12-30',
     slug: 'social-media-video-creator',
     title: 'Social Media Video Creator',
@@ -168,7 +152,7 @@ export const HIRING_PROCESS: readonly HiringStep[] = [
     index: '02',
     title: 'Practical Task',
     detail:
-      'Complete a short exercise based on the role, such as debugging an API, drafting a carousel, editing a clip, or qualifying a prospect.',
+      'Complete a short exercise based on the role, such as drafting a carousel, editing a clip, or qualifying a prospect.',
   },
   {
     index: '03',

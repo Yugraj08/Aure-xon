@@ -220,7 +220,7 @@ export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'What should I include in my application?',
     answer:
-      'Include your contact details, a link to your LinkedIn profile, portfolio, or GitHub, and a brief note about your contribution to a backend project, social post, video, or outreach campaign.',
+      'Include your contact details, a link to your LinkedIn profile, portfolio, or GitHub, and a brief note about your contribution to a social post, video, or outreach campaign.',
   },
 ];
 
