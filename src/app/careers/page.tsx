@@ -9,7 +9,7 @@ const careersTitle = 'Careers at Aurexon Technologies | Open Positions';
 export const metadata = buildPageMetadata({
   path: '/careers/',
   title: careersTitle,
-  description: `Explore openings at Aurexon Technologies in Vadodara for ${OPEN_ROLE_TITLES}. Apply online.`,
+  description: `Explore remote internship openings at Aurexon Technologies for ${OPEN_ROLE_TITLES}. Apply online.`,
   imageAlt: 'Careers at Aurexon Technologies',
 });
 
@@ -37,17 +37,27 @@ const CAREERS_SCHEMA: Record<string, unknown> = {
           name: SITE_CONFIG.brandName,
           sameAs: SITE_CONFIG.siteUrl,
         },
-        jobLocation: {
-          '@type': 'Place',
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: '401, Shreeji, 4th Floor, Vasna Road',
-            addressLocality: 'Vadodara',
-            addressRegion: 'Gujarat',
-            postalCode: '391410',
-            addressCountry: 'IN',
-          },
-        },
+        ...(role.location.toLowerCase().includes('remote')
+          ? {
+              jobLocationType: 'TELECOMMUTE',
+              applicantLocationRequirements: {
+                '@type': 'Country',
+                name: 'IN',
+              },
+            }
+          : {
+              jobLocation: {
+                '@type': 'Place',
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: '401, Shreeji, 4th Floor, Vasna Road',
+                  addressLocality: 'Vadodara',
+                  addressRegion: 'Gujarat',
+                  postalCode: '391410',
+                  addressCountry: 'IN',
+                },
+              },
+            }),
       },
     })),
   },

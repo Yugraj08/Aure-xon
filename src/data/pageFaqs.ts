@@ -195,7 +195,7 @@ export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'Which positions are currently open at Aurexon Technologies?',
     answer:
-      `We are hiring for the following positions in Vadodara: ${OPEN_ROLE_TITLES}.`,
+      `We are hiring remote interns for the following positions: ${OPEN_ROLE_TITLES}.`,
   },
   {
     question: 'Can I apply if my role is not listed?',
@@ -210,7 +210,7 @@ export const CAREERS_FAQS: readonly ServiceFaqItem[] = [
   {
     question: 'Are these roles remote, hybrid, or on-site?',
     answer:
-      'All current positions are full-time and hybrid, based at our Vadodara office on Vasna Road.',
+      'All current positions are remote internships, so you can collaborate with our Vadodara team from anywhere.',
   },
   {
     question: 'How quickly do applicants hear back after applying?',

@@ -16,7 +16,7 @@ export function CareersView() {
     <div className="bg-[#F3F3EC]">
       <PageHeader
         title="Careers at Aurexon Technologies"
-        description={`We’re hiring in Vadodara for these roles: ${OPEN_ROLE_TITLES}. Our general application form remains open.`}
+        description={`We’re hiring remote interns for these roles: ${OPEN_ROLE_TITLES}. Our general application form remains open.`}
         meta={
           <Breadcrumbs
             items={[

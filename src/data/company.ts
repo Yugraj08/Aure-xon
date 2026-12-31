@@ -95,8 +95,8 @@ export const OPEN_ROLES: readonly OpenRole[] = [
     slug: 'lead-generator',
     title: 'Lead Generator',
     department: 'Business Development',
-    location: 'Vadodara / Hybrid',
-    type: 'Full-time',
+    location: 'Remote',
+    type: 'Internship',
     summary:
       'Identify qualified B2B and SMB software prospects, run targeted outbound outreach, and book qualified discovery calls for custom software, web, ERP, and automation projects.',
     requirements: [
@@ -111,8 +111,8 @@ export const OPEN_ROLES: readonly OpenRole[] = [
     slug: 'social-media-post-creator',
     title: 'Social Media Post Creator',
     department: 'Social Media',
-    location: 'Vadodara / Hybrid',
-    type: 'Full-time',
+    location: 'Remote',
+    type: 'Internship',
     summary:
       'Turn campaign briefs into static posts, carousels, and captions that reflect each client’s brand and speak to their audience.',
     requirements: [
@@ -127,8 +127,8 @@ export const OPEN_ROLES: readonly OpenRole[] = [
     slug: 'social-media-video-creator',
     title: 'Social Media Video Creator',
     department: 'Social Media',
-    location: 'Vadodara / Hybrid',
-    type: 'Full-time',
+    location: 'Remote',
+    type: 'Internship',
     summary:
       'Plan, shoot, and edit short vertical videos for Instagram Reels and YouTube Shorts, from the opening shot to the final cut.',
     requirements: [
