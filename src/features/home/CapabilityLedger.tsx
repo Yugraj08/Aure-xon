@@ -404,9 +404,9 @@ export function CapabilityLedger() {
   };
 
   const getStackZIndex = (slug: ServiceSlug): number => {
-    if (activeSlug === slug) return 40;
+    if (activeSlug === slug) return 20;
     const recencyIdx = recentOrder.indexOf(slug);
-    if (recencyIdx !== -1) return 30 - recencyIdx;
+    if (recencyIdx !== -1) return 15 - recencyIdx;
     return CARD_PLACEMENTS[slug].baseZ;
   };
 
@@ -510,7 +510,7 @@ export function CapabilityLedger() {
       ref={sectionRef}
       id="capabilities"
       aria-label="What We Do | Seven Capabilities"
-      className="scroll-mt-16 sm:scroll-mt-20 relative w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/[0.12] pt-8 pb-5 sm:py-10 lg:py-12 overflow-x-clip"
+      className="scroll-mt-16 sm:scroll-mt-20 relative isolate z-0 w-full bg-[#E3E4DB] text-[#111111] border-y border-[#111111]/[0.12] pt-8 pb-5 sm:py-10 lg:py-12 overflow-x-clip"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-2 sm:space-y-5 lg:space-y-6">
         {/* Swiss Editorial Section Header */}
